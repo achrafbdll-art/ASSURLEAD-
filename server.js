@@ -2,89 +2,128 @@ import http from 'http';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { handleOmarChat } from './src/server/omarService.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
-const PORT = process.env.PORT || 3000;
+const PORT = Number(process.env.PORT || 3000);
 const DIST_DIR = path.join(__dirname, 'dist');
+
+const LEGACY_HTML_REDIRECTS = new Map([
+  ['/index.html', '/'],
+  ['/creation-site-web-casablanca.html', '/creation-site-web-casablanca'],
+  ['/expertise', '/creation-site-web-maroc'],
+  ['/expertise.html', '/creation-site-web-maroc'],
+  ['/creation-site-web-maroc.html', '/creation-site-web-maroc'],
+  ['/referencement-seo-casablanca.html', '/referencement-seo-casablanca'],
+  ['/rabat', '/creation-site-web-rabat'],
+  ['/rabat.html', '/creation-site-web-rabat'],
+  ['/marrakech', '/creation-site-web-marrakech'],
+  ['/marrakech.html', '/creation-site-web-marrakech'],
+  ['/tanger', '/creation-site-web-tanger'],
+  ['/tanger.html', '/creation-site-web-tanger'],
+  ['/fes', '/creation-site-web-fes'],
+  ['/fes.html', '/creation-site-web-fes'],
+  ['/agadir', '/creation-site-web-agadir'],
+  ['/agadir.html', '/creation-site-web-agadir'],
+  ['/generation-leads-assurance-maroc', '/secteurs/assurance'],
+  ['/generation-leads-assurance-maroc.html', '/secteurs/assurance'],
+  ['/realisations.html', '/realisations'],
+  ['/realisation-el-omrani', '/realisations/assurances-el-omrani'],
+  ['/realisation-el-omrani.html', '/realisations/assurances-el-omrani'],
+  ['/realisation-sechkili', '/realisations'],
+  ['/realisation-sechkili.html', '/realisations'],
+  ['/approche', '/a-propos'],
+  ['/approche.html', '/a-propos'],
+  ['/diagnostic', '/contact'],
+  ['/diagnostic.html', '/contact'],
+  ['/audit-geo-local', '/referencement-seo-casablanca'],
+  ['/audit-geo-local.html', '/referencement-seo-casablanca'],
+  ['/seo-optimisation', '/creation-site-web-maroc'],
+  ['/seo-optimisation.html', '/creation-site-web-maroc'],
+  ['/referencement-google', '/referencement-seo-casablanca'],
+  ['/referencement-google.html', '/referencement-seo-casablanca'],
+  ['/targeting-reseaux-sociaux', '/creation-site-web-maroc'],
+  ['/targeting-reseaux-sociaux.html', '/creation-site-web-maroc'],
+  ['/simulateur-roi-3d', '/prix-creation-site-web-maroc'],
+  ['/simulateur-roi-3d.html', '/prix-creation-site-web-maroc'],
+]);
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
-  '.json': 'application/json',
+  '.json': 'application/json; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.webp': 'image/webp',
-  '.woff2': 'font/woff2'
+  '.avif': 'image/avif',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+  '.webmanifest': 'application/manifest+json',
 };
 
-const server = http.createServer(async (req, res) => {
-  // CORS headers
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+function sendRedirect(res, location) {
+  res.statusCode = 301;
+  res.setHeader('Location', location);
+  res.end();
+}
 
-  if (req.method === 'OPTIONS') {
-    res.statusCode = 204;
-    res.end();
-    return;
+const server = http.createServer((req, res) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+
+  const rawPath = (req.url || '/').split('?')[0];
+  const decodedPath = decodeURIComponent(rawPath);
+
+  if (LEGACY_HTML_REDIRECTS.has(decodedPath)) {
+    return sendRedirect(res, LEGACY_HTML_REDIRECTS.get(decodedPath));
   }
 
-  // Handle Omar Chatbot API
-  if (req.url === '/api/omar' && req.method === 'POST') {
-    let body = '';
-    req.on('data', chunk => {
-      body += chunk;
-    });
-
-    req.on('end', async () => {
-      try {
-        const data = JSON.parse(body || '{}');
-        const result = await handleOmarChat({
-          message: data.message || '',
-          history: data.history || [],
-          lang: data.lang || 'fr'
-        });
-        res.statusCode = 200;
-        res.setHeader('Content-Type', 'application/json');
-        res.end(JSON.stringify(result));
-      } catch (err) {
-        res.statusCode = 500;
-        res.setHeader('Content-Type', 'application/json');
-        res.end(JSON.stringify({ error: 'Server error', details: err.message }));
-      }
-    });
-    return;
+  if (decodedPath.length > 1 && decodedPath.endsWith('/')) {
+    return sendRedirect(res, decodedPath.slice(0, -1));
   }
 
-  // Serve static files from /dist
-  let safePath = path.normalize(req.url.split('?')[0]);
-  if (safePath === '/') safePath = '/index.html';
-  if (!path.extname(safePath)) safePath += '.html';
+  if (decodedPath.endsWith('.html') && decodedPath !== '/404.html') {
+    const cleanTarget = decodedPath.slice(0, -5) || '/';
+    return sendRedirect(res, cleanTarget);
+  }
 
-  let filePath = path.join(DIST_DIR, safePath);
+  const normalized = path.posix.normalize(decodedPath);
+  const candidates = [];
 
-  if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
-    const ext = path.extname(filePath);
-    res.setHeader('Content-Type', MIME_TYPES[ext] || 'application/octet-stream');
-    fs.createReadStream(filePath).pipe(res);
+  if (normalized === '/') {
+    candidates.push(path.join(DIST_DIR, 'index.html'));
+  } else if (path.extname(normalized)) {
+    candidates.push(path.join(DIST_DIR, normalized));
   } else {
-    // SPA fallback to index.html
-    const indexPath = path.join(DIST_DIR, 'index.html');
-    if (fs.existsSync(indexPath)) {
-      res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      fs.createReadStream(indexPath).pipe(res);
-    } else {
-      res.statusCode = 404;
-      res.end('File not found');
+    candidates.push(path.join(DIST_DIR, `${normalized}.html`));
+    candidates.push(path.join(DIST_DIR, normalized, 'index.html'));
+  }
+
+  for (const candidate of candidates) {
+    if (candidate.startsWith(DIST_DIR) && fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+      const ext = path.extname(candidate).toLowerCase();
+      res.statusCode = 200;
+      res.setHeader('Content-Type', MIME_TYPES[ext] || 'application/octet-stream');
+      fs.createReadStream(candidate).pipe(res);
+      return;
     }
+  }
+
+  const notFoundPath = path.join(DIST_DIR, '404.html');
+  res.statusCode = 404;
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  if (fs.existsSync(notFoundPath)) {
+    fs.createReadStream(notFoundPath).pipe(res);
+  } else {
+    res.end('404 - Page introuvable');
   }
 });
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`[ASSURLEAD Server] Running on http://0.0.0.0:${PORT}`);
+  console.log(`[AssurLeadCom Server] Running on http://0.0.0.0:${PORT}`);
 });

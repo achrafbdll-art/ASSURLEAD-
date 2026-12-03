@@ -4,6 +4,8 @@
     "useDefineForClassFields": true,
     "module": "ESNext",
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": ["vite/client"],
     "skipLibCheck": true,
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
@@ -17,5 +19,5 @@
     "allowJs": true,
     "checkJs": false
   },
-  "include": ["script.js"]
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
 }

@@ -1,0 +1,211 @@
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { HEADER_NAV_LINKS } from '../../data/routesMeta';
+import {
+  getFrBasePath,
+  getLocalizedPath,
+  SITE_CONFIG,
+  type Locale,
+} from '../../config/site';
+
+interface HeaderProps {
+  locale: Locale;
+}
+
+const HOME_LABELS: Record<Locale, string> = {
+  fr: 'Accueil',
+  ar: 'الرئيسية',
+  en: 'Home',
+};
+
+const AUDIT_LABELS: Record<Locale, string> = {
+  fr: 'Audit gratuit',
+  ar: 'تدقيق مجاني',
+  en: 'Free Audit',
+};
+
+const NAV_ARIA: Record<Locale, string> = {
+  fr: 'Navigation principale',
+  ar: 'التنقل الرئيسي',
+  en: 'Main navigation',
+};
+
+const MENU_ARIA: Record<Locale, string> = {
+  fr: 'Menu mobile',
+  ar: 'القائمة',
+  en: 'Mobile menu',
+};
+
+const LANG_SWITCHER_ITEMS: ReadonlyArray<{
+  code: Locale;
+  shortLabel: string;
+  hrefLang: string;
+  ariaLabel: string;
+}> = [
+  { code: 'fr', shortLabel: 'FR', hrefLang: 'fr-MA', ariaLabel: 'Version française' },
+  { code: 'ar', shortLabel: 'العربية', hrefLang: 'ar-MA', ariaLabel: 'النسخة العربية' },
+  { code: 'en', shortLabel: 'EN', hrefLang: 'en', ariaLabel: 'English version' },
+];
+
+export function Header({ locale }: HeaderProps) {
+  const location = useLocation();
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    document.documentElement.classList.remove('theme-light');
+    document.body.classList.remove('theme-light');
+    try {
+      window.localStorage.removeItem('alc_theme');
+    } catch {
+      // Ignore storage errors
+    }
+
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const currentFrBase = getFrBasePath(location.pathname);
+  const homePath = getLocalizedPath('/', locale);
+  const auditPath = getLocalizedPath('/contact', locale);
+
+  const navLinks = [
+    {
+      label: HOME_LABELS[locale],
+      to: homePath,
+    },
+    ...HEADER_NAV_LINKS.map((item) => ({
+      label: item.labels[locale],
+      to: getLocalizedPath(item.to, locale),
+    })),
+  ];
+
+  return (
+    <nav
+      id="navbar"
+      className={scrolled ? 'scrolled' : undefined}
+      aria-label={NAV_ARIA[locale]}
+    >
+      <div className="container nav-container">
+        <Link
+          to={homePath}
+          className="logo"
+          aria-label={`${SITE_CONFIG.brandName} — ${HOME_LABELS[locale]}`}
+        >
+          <div className="logo-icon">
+            <img
+              src="/logo-premium.svg"
+              alt=""
+              className="logo-emblem"
+              width={22}
+              height={24}
+              decoding="async"
+            />
+          </div>
+          <span className="logo-text alc-brand-wordmark">
+            Assur<span className="neon">Lead</span>Com
+          </span>
+        </Link>
+
+        <ul
+          className={`nav-links${menuOpen ? ' active' : ''}`}
+          id="nav-links-menu"
+        >
+          {navLinks.map((item) => {
+            const isActive =
+              location.pathname === item.to ||
+              (item.to.endsWith('/expertise') &&
+                location.pathname.includes('/expertise/'));
+            return (
+              <li key={item.to}>
+                <Link
+                  to={item.to}
+                  className={isActive ? 'active' : undefined}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
+          <li>
+            <Link to={auditPath} className="btn btn-primary btn-sm">
+              {AUDIT_LABELS[locale]}
+            </Link>
+          </li>
+        </ul>
+
+        <div className="nav-right">
+          <a
+            href={SITE_CONFIG.facebookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="alc-header-social"
+            aria-label={`${SITE_CONFIG.brandName} Facebook`}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+            </svg>
+          </a>
+
+          <div
+            className="alc-lang-switcher"
+            role="navigation"
+            aria-label={
+              locale === 'ar'
+                ? 'اختيار اللغة'
+                : locale === 'en'
+                  ? 'Language selector'
+                  : 'Choix de la langue'
+            }
+          >
+            {LANG_SWITCHER_ITEMS.map((langItem) => {
+              const targetUrl = getLocalizedPath(currentFrBase, langItem.code);
+              const isCurrent = locale === langItem.code;
+              return (
+                <Link
+                  key={langItem.code}
+                  to={targetUrl}
+                  hrefLang={langItem.hrefLang}
+                  className={`alc-lang-link${isCurrent ? ' is-current' : ''}`}
+                  aria-label={langItem.ariaLabel}
+                  aria-current={isCurrent ? 'true' : undefined}
+                >
+                  {langItem.shortLabel}
+                </Link>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            className={`mobile-menu-toggle${menuOpen ? ' active' : ''}`}
+            aria-label={MENU_ARIA[locale]}
+            aria-expanded={menuOpen}
+            aria-controls="nav-links-menu"
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
+      </div>
+    </nav>
+  );
+}

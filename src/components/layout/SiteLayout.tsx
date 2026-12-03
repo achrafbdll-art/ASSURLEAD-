@@ -1,0 +1,62 @@
+import { useEffect, type ReactNode } from 'react';
+import type { BreadcrumbItem } from '../../types/seo';
+import type { Locale } from '../../config/site';
+import { Header } from './Header';
+import { Breadcrumbs } from './Breadcrumbs';
+import { Footer } from './Footer';
+import { FloatingContactActions } from './FloatingContactActions';
+import { CookieBanner } from './CookieBanner';
+
+interface SiteLayoutProps {
+  children: ReactNode;
+  locale?: Locale;
+  pageSlug: string;
+  whatsappText: string;
+  breadcrumbs?: BreadcrumbItem[];
+}
+
+const SKIP_LABELS: Record<Locale, string> = {
+  fr: 'Aller au contenu principal',
+  ar: 'انتقل إلى المحتوى الرئيسي',
+  en: 'Skip to main content',
+};
+
+export function SiteLayout({
+  children,
+  locale = 'fr',
+  pageSlug,
+  whatsappText,
+  breadcrumbs,
+}: SiteLayoutProps) {
+  useEffect(() => {
+    const dir = locale === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.setAttribute('lang', locale);
+    document.documentElement.setAttribute('dir', dir);
+    document.body.setAttribute('dir', dir);
+  }, [locale]);
+
+  return (
+    <>
+      <a href="#main-content" className="skip-to-content">
+        {SKIP_LABELS[locale]}
+      </a>
+
+      <Header locale={locale} />
+
+      <main id="main-content" tabIndex={-1}>
+        <Breadcrumbs items={breadcrumbs} locale={locale} />
+        {children}
+      </main>
+
+      <Footer locale={locale} pageSlug={pageSlug} />
+
+      <FloatingContactActions
+        whatsappText={whatsappText}
+        pageSlug={pageSlug}
+        locale={locale}
+      />
+
+      <CookieBanner locale={locale} />
+    </>
+  );
+}

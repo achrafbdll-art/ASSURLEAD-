@@ -5,67 +5,72 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    {
-      "source": "/creation-site-web-maroc(:?\\.html)?",
-      "destination": "/expertise.html",
-      "permanent": true
-    }
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/creation-site-web-casablanca.html", "destination": "/creation-site-web-casablanca", "permanent": true },
+    { "source": "/expertise", "destination": "/creation-site-web-maroc", "permanent": true },
+    { "source": "/expertise.html", "destination": "/creation-site-web-maroc", "permanent": true },
+    { "source": "/creation-site-web-maroc.html", "destination": "/creation-site-web-maroc", "permanent": true },
+    { "source": "/referencement-seo-casablanca.html", "destination": "/referencement-seo-casablanca", "permanent": true },
+    { "source": "/rabat", "destination": "/creation-site-web-rabat", "permanent": true },
+    { "source": "/rabat.html", "destination": "/creation-site-web-rabat", "permanent": true },
+    { "source": "/marrakech", "destination": "/creation-site-web-marrakech", "permanent": true },
+    { "source": "/marrakech.html", "destination": "/creation-site-web-marrakech", "permanent": true },
+    { "source": "/tanger", "destination": "/creation-site-web-tanger", "permanent": true },
+    { "source": "/tanger.html", "destination": "/creation-site-web-tanger", "permanent": true },
+    { "source": "/fes", "destination": "/creation-site-web-fes", "permanent": true },
+    { "source": "/fes.html", "destination": "/creation-site-web-fes", "permanent": true },
+    { "source": "/agadir", "destination": "/creation-site-web-agadir", "permanent": true },
+    { "source": "/agadir.html", "destination": "/creation-site-web-agadir", "permanent": true },
+    { "source": "/generation-leads-assurance-maroc", "destination": "/secteurs/assurance", "permanent": true },
+    { "source": "/generation-leads-assurance-maroc.html", "destination": "/secteurs/assurance", "permanent": true },
+    { "source": "/realisations.html", "destination": "/realisations", "permanent": true },
+    { "source": "/realisation-el-omrani", "destination": "/realisations/assurances-el-omrani", "permanent": true },
+    { "source": "/realisation-el-omrani.html", "destination": "/realisations/assurances-el-omrani", "permanent": true },
+    { "source": "/realisation-sechkili", "destination": "/realisations", "permanent": true },
+    { "source": "/realisation-sechkili.html", "destination": "/realisations", "permanent": true },
+    { "source": "/approche", "destination": "/a-propos", "permanent": true },
+    { "source": "/approche.html", "destination": "/a-propos", "permanent": true },
+    { "source": "/diagnostic", "destination": "/contact", "permanent": true },
+    { "source": "/diagnostic.html", "destination": "/contact", "permanent": true },
+    { "source": "/audit-geo-local", "destination": "/referencement-seo-casablanca", "permanent": true },
+    { "source": "/audit-geo-local.html", "destination": "/referencement-seo-casablanca", "permanent": true },
+    { "source": "/seo-optimisation", "destination": "/creation-site-web-maroc", "permanent": true },
+    { "source": "/seo-optimisation.html", "destination": "/creation-site-web-maroc", "permanent": true },
+    { "source": "/referencement-google", "destination": "/referencement-seo-casablanca", "permanent": true },
+    { "source": "/referencement-google.html", "destination": "/referencement-seo-casablanca", "permanent": true },
+    { "source": "/targeting-reseaux-sociaux", "destination": "/creation-site-web-maroc", "permanent": true },
+    { "source": "/targeting-reseaux-sociaux.html", "destination": "/creation-site-web-maroc", "permanent": true },
+    { "source": "/simulateur-roi-3d", "destination": "/prix-creation-site-web-maroc", "permanent": true },
+    { "source": "/simulateur-roi-3d.html", "destination": "/prix-creation-site-web-maroc", "permanent": true }
   ],
   "headers": [
     {
       "source": "/api/(.*)",
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store, max-age=0"
-        }
+        { "key": "Cache-Control", "value": "no-store, max-age=0" }
       ]
     },
     {
       "source": "/assets/(.*)",
       "headers": [
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
     },
     {
-      "source": "/(.*)\\.(css|js|woff2|svg|png|jpg|webp|ico)",
+      "source": "/(.*)\\.(css|js|woff2|svg|png|jpg|webp|avif|ico)",
       "headers": [
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=86400, stale-while-revalidate=604800"
-        }
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
       ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "SAMEORIGIN"
-        },
-        {
-          "key": "X-XSS-Protection",
-          "value": "1; mode=block"
-        }
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
       ]
     }
   ]

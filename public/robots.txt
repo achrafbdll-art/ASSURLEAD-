@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
 Sitemap: https://www.assurleadcom.com/sitemap.xml
-
