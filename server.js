@@ -9,9 +9,12 @@ const DIST_DIR = path.join(__dirname, 'dist');
 
 const LEGACY_HTML_REDIRECTS = new Map([
   ['/index.html', '/'],
+  ['/ar/index.html', '/ar'],
+  ['/en/index.html', '/en'],
   ['/creation-site-web-casablanca.html', '/creation-site-web-casablanca'],
-  ['/expertise', '/creation-site-web-maroc'],
-  ['/expertise.html', '/creation-site-web-maroc'],
+  ['/expertise.html', '/expertise'],
+  ['/ar/expertise.html', '/ar/expertise'],
+  ['/en/expertise.html', '/en/expertise'],
   ['/creation-site-web-maroc.html', '/creation-site-web-maroc'],
   ['/referencement-seo-casablanca.html', '/referencement-seo-casablanca'],
   ['/rabat', '/creation-site-web-rabat'],

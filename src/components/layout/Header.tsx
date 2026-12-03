@@ -57,6 +57,24 @@ export function Header({ locale }: HeaderProps) {
   }, [location.pathname]);
 
   useEffect(() => {
+    const dir = locale === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.lang = locale;
+    document.documentElement.dir = dir;
+    document.body.dir = dir;
+  }, [locale]);
+
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [menuOpen]);
+
+  useEffect(() => {
     document.documentElement.classList.remove('theme-light');
     document.body.classList.remove('theme-light');
     try {

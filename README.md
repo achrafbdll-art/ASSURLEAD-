@@ -1,79 +1,45 @@
-# ASSURLEAD - Growth Engine (Vite + 3D Three.js + Gemini AI)
+# AssurLeadCom — Site Web Officiel (React + Vite + SSG)
 
-Ce dépôt contient l'application **ASSURLEAD**, une plateforme d'acquisition d'assurance haut de gamme intégrant des visualisations 3D interactives de pointe et un agent conversationnel propulsé par Gemini AI.
+Site web trilingue (**Français `/`** · **العربية RTL `/ar`** · **English `/en`**) d’**AssurLeadCom**, conçu pour la création de sites web professionnels, l’optimisation SEO locale au Maroc et la capture de leads par WhatsApp, téléphone et formulaire court.
 
-## 🚀 Fonctionnalités Clés
-- **Visualisation 3D Interactive (Three.js)** : Scènes Three.js hautement fluides pour le Header (Hero), le simulateur ROI interactif (Pilliers Hexagonaux Neon, Tornade de symboles monétaires), et l'arrière-plan Zellij 3D défilant et réactif au défilement utilisateur (scroll).
-- **Yacine AI (Gemini Agent)** : Un assistant intelligent intégré propulsé par le SDK officiel `@google/genai` (modèle `gemini-3.5-flash`), fournissant des conseils sur mesure pour les agents d'assurance.
-- **Lead Ticker Dynamique** : Flux simulé de leads en temps réel pour accroître les taux de conversion.
-- **Formulaire Multi-étapes (Questionnaire)** : Un entonnoir d'avis stratégique fluide avec validation de saisies et transitions visuelles soignées.
+## Stack technique
 
-## 🛠️ Démarrage Local
+- **Frontend** : React 18, TypeScript, Vite, Tailwind CSS
+- **Rendu statique (SSG)** : `vite-react-ssg` (pré-rendu HTML complet par route)
+- **Visuels 2D** : Canvas 2D léger sans WebGL (`ObsidianSpheresCanvas`, `ZelligeTechCanvas`)
+- **Polices** : `@fontsource/inter` & `@fontsource/cairo` embarquées localement
+- **SEO** : `sitemap.xml`, `robots.txt`, `llms.txt`, balises `canonical`, `hreflang` (`fr-MA`, `ar-MA`, `en`, `x-default`) et schémas JSON-LD vérifiés automatiquement à chaque build
 
-Pour exécuter ce projet localement :
+## Prérequis & démarrage local
 
-1. **Cloner le dépôt** :
-   ```bash
-   git clone <URL_DU_DEPOT_GITHUB>
-   cd assurlead
-   ```
-
-2. **Installer les dépendances** :
-   ```bash
-   npm install
-   ```
-
-3. **Configurer les variables d'environnement** :
-   Créez un fichier `.env` à la racine à partir du modèle fourni :
-   ```bash
-   cp .env.example .env
-   ```
-   Remplissez votre clé API Gemini :
-   ```env
-   VITE_GEMINI_API_KEY=votre_cle_api_ici
-   ```
-
-4. **Lancer le serveur de développement** :
-   ```bash
-   npm run dev
-   ```
-   Ouvrez [http://localhost:3000](http://localhost:3000) dans votre navigateur.
-
-## 📦 Production & Déploiement
-
-Pour générer les fichiers statiques optimisés pour la production (par exemple, pour héberger sur GitHub Pages, Vercel, Netlify, ou Cloud Run) :
+- **Node.js** `>= 20.0.0`
 
 ```bash
-npm run build
+npm install
+cp .env.example .env
+npm run dev
 ```
 
-Les fichiers de sortie hautement optimisés seront générés dans le dossier `/dist`. Vous pouvez déployer directement ce répertoire sur n'importe quel service d'hébergement statique de votre choix.
+L’application est accessible sur `http://localhost:3000`.
 
-### Déploiement GitHub Pages
-Pour déployer le dossier `/dist` construit sur GitHub Pages :
-- Vous pouvez utiliser des outils comme la commande `gh-pages` ou configurer un workflow GitHub Actions pour construire et déployer automatiquement à chaque commit sur la branche principale.
+## Scripts disponibles
 
-### 🔑 Configuration de la Clé API Gemini sur GitHub Pages
-Puisque GitHub Pages est un hébergement purement statique, l'assistant **Yacine AI** offre 3 méthodes flexibles de paramétrage de clé sans nécessiter de serveur backend :
+- `npm run dev` — Démarre le serveur de développement Vite sur le port `3000`
+- `npm run lint` — Vérifie le typage TypeScript (`tsc --noEmit`)
+- `npm run build` — Génère le site statique pré-rendu dans `dist/`, crée `sitemap.xml` / `robots.txt` / `llms.txt` et exécute l’audit SEO et poids JS (`scripts/verify-seo-build.mjs`)
+- `npm run start` — Sert le dossier `dist/` en production via Node (`server.js`)
 
-1. **Via Paramètre d'URL (Idéal pour des démo rapides)** :
-   Ajoutez simplement `?api_key=VOTRE_CLE` à la fin de l'URL de votre site :
-   `https://votre-pseudo.github.io/assurlead/?api_key=AIzaSyD...`
+## Déploiement GitHub & Vercel
 
-2. **Via LocalStorage (Persistant et sécurisé localement)** :
-   Ouvrez la console de votre navigateur (F12) sur votre site et exécutez de façon unique :
-   ```javascript
-   localStorage.setItem('VITE_GEMINI_API_KEY', 'votre_cle_api_ici');
-   ```
-   Rafraîchissez la page. L'assistant fonctionnera de manière permanente pour vous sans exposer publiquement votre clé dans le code source de votre dépôt.
+1. Pousser le dépôt sur **GitHub** (le workflow `.github/workflows/ci.yml` vérifie automatiquement `npm run lint` et `npm run build`).
+2. Importer le dépôt dans **Vercel** :
+   - **Framework Preset** : Vite (`vercel.json` préconfiguré)
+   - **Build Command** : `npm run build`
+   - **Output Directory** : `dist`
+   - **Variables d’environnement optionnelles** : `VITE_GA4_ID` (uniquement si un identifiant Google Analytics 4 réel est configuré)
+3. `vercel.json` gère automatiquement les URL propres (`cleanUrls: true`), les redirections 301 d’anciennes URLs `.html`, le cache des assets `/assets/*` et les en-têtes de sécurité HTTP.
 
-3. **Intégration Directe (Build-time)** :
-   Définissez la variable `VITE_GEMINI_API_KEY` dans vos variables d'environnement au moment du lancement de la commande `npm run build`. Notez que cela inclura la clé dans le bundle JavaScript compilé, ce qui est déconseillé si votre dépôt GitHub est public.
+## Responsive Ordinateur, Tablette & Mobile
 
-## 📁 Structure du Projet
-- `index.html` : Point d'entrée de l'application.
-- `script.js` : Logique applicative, gestion interactive de l'assistant IA et scènes 3D Three.js.
-- `style.css` : Styles CSS hautement peaufinés basés sur la charte graphique premium.
-- `vite.config.js` : Configuration de compilation pour résoudre correctement les dépendances et exporter l'application.
-- `package.json` : Définition des scripts et dépendances tiers (`three`, `@google/genai`, etc.).
-
+- Affichage adaptatif complet de `320px` (mobile portrait) jusqu’aux grands écrans bureau (`1440px+`).
+- Bascule directionnelle automatique `LTR` (`fr`, `en`) et `RTL` (`ar`) avec menu tiroir mobile natif, tableaux comparatifs à défilement tactile, carrousel tactile et barre d’actions flottante compatible `safe-area-inset-bottom`.

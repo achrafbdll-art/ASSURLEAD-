@@ -1,14 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm install --no-audit --no-fund",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
     { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/ar/index.html", "destination": "/ar", "permanent": true },
+    { "source": "/en/index.html", "destination": "/en", "permanent": true },
+    { "source": "/expertise.html", "destination": "/expertise", "permanent": true },
+    { "source": "/ar/expertise.html", "destination": "/ar/expertise", "permanent": true },
+    { "source": "/en/expertise.html", "destination": "/en/expertise", "permanent": true },
     { "source": "/creation-site-web-casablanca.html", "destination": "/creation-site-web-casablanca", "permanent": true },
-    { "source": "/expertise", "destination": "/creation-site-web-maroc", "permanent": true },
-    { "source": "/expertise.html", "destination": "/creation-site-web-maroc", "permanent": true },
     { "source": "/creation-site-web-maroc.html", "destination": "/creation-site-web-maroc", "permanent": true },
     { "source": "/referencement-seo-casablanca.html", "destination": "/referencement-seo-casablanca", "permanent": true },
     { "source": "/rabat", "destination": "/creation-site-web-rabat", "permanent": true },
@@ -58,6 +63,12 @@
       ]
     },
     {
+      "source": "/(sitemap\\.xml|robots\\.txt|llms\\.txt|site\\.webmanifest)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
+      ]
+    },
+    {
       "source": "/(.*)\\.(css|js|woff2|svg|png|jpg|webp|avif|ico)",
       "headers": [
         { "key": "Access-Control-Allow-Origin", "value": "*" },
@@ -67,10 +78,10 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Access-Control-Allow-Origin", "value": "*" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
       ]
     }
   ]
