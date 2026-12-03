@@ -166,15 +166,17 @@ export function ObsidianSpheresCanvas({ subtle = false }: ObsidianSpheresCanvasP
       const rect = canvas.parentElement?.getBoundingClientRect();
       width = Math.max(rect?.width || window.innerWidth, 320);
       height = Math.max(rect?.height || 520, 320);
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const isMobile = width < 768;
+      dpr = isMobile
+        ? Math.min(window.devicePixelRatio || 1, 1.5)
+        : Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const isMobile = width < 768;
-      // Calibrage exact du nombre de sphères et de la perspective (horizon ~38px -> premier plan ~76px)
-      cols = isMobile ? (subtle ? 16 : 24) : subtle ? 30 : 44;
-      rows = isMobile ? (subtle ? 10 : 15) : subtle ? 14 : 22;
+      // Calibrage exact du nombre de sphères et de la perspective (desktop ~38px -> ~76px, mobile optimisé 60fps)
+      cols = isMobile ? (subtle ? 14 : 20) : subtle ? 30 : 44;
+      rows = isMobile ? (subtle ? 9 : 13) : subtle ? 14 : 22;
       const total = cols * rows;
       if (waveH.length !== total) {
         waveH = new Float32Array(total);

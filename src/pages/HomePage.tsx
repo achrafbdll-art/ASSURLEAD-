@@ -123,6 +123,33 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
       : c.techShowcase.works.filter((w) => w.categories.includes(activeFilter));
 
   const cardCount = c.techShowcase.cards.length;
+  const scrollRafRef = useRef<number | null>(null);
+
+  const handleCarouselScroll = () => {
+    if (scrollRafRef.current !== null) return;
+    scrollRafRef.current = window.requestAnimationFrame(() => {
+      scrollRafRef.current = null;
+      const viewport = carouselViewportRef.current;
+      if (!viewport) return;
+      const track = viewport.firstElementChild as HTMLElement | null;
+      if (!track) return;
+      const vpRect = viewport.getBoundingClientRect();
+      const vpCenter = vpRect.left + vpRect.width * 0.5;
+      let closestIdx = 0;
+      let minDist = Number.POSITIVE_INFINITY;
+      for (let i = 0; i < track.children.length; i++) {
+        const card = track.children[i] as HTMLElement;
+        const rect = card.getBoundingClientRect();
+        const cardCenter = rect.left + rect.width * 0.5;
+        const dist = Math.abs(cardCenter - vpCenter);
+        if (dist < minDist) {
+          minDist = dist;
+          closestIdx = i;
+        }
+      }
+      setCarouselIndex((prev) => (prev === closestIdx ? prev : closestIdx));
+    });
+  };
 
   const scrollToCard = (nextIdx: number) => {
     const clamped = Math.max(0, Math.min(cardCount - 1, nextIdx));
@@ -553,6 +580,7 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
                   type="button"
                   className="me-swiper-btn"
                   aria-label={c.techShowcase.prevLabel}
+                  disabled={carouselIndex <= 0}
                   onClick={() => scrollToCard(carouselIndex - 1)}
                 >
                   <ArrowLeft size={16} aria-hidden="true" />
@@ -561,6 +589,7 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
                   type="button"
                   className="me-swiper-btn"
                   aria-label={c.techShowcase.nextLabel}
+                  disabled={carouselIndex >= cardCount - 1}
                   onClick={() => scrollToCard(carouselIndex + 1)}
                 >
                   <ArrowRight size={16} aria-hidden="true" />
@@ -573,6 +602,7 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
               ref={carouselViewportRef}
               tabIndex={0}
               aria-label={c.techShowcase.carouselAria}
+              onScroll={handleCarouselScroll}
             >
               <div className="me-swiper-track">
                 {c.techShowcase.cards.map((card) => (
@@ -604,7 +634,8 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
                 <button
                   key={card.num}
                   type="button"
-                  aria-label={`${card.title}`}
+                  aria-label={card.title}
+                  aria-current={carouselIndex === idx ? 'true' : undefined}
                   className={`me-swiper-dot${carouselIndex === idx ? ' is-active' : ''}`}
                   onClick={() => scrollToCard(idx)}
                 />

@@ -64,13 +64,20 @@ export function Header({ locale }: HeaderProps) {
   }, [locale]);
 
   useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
+    if (!menuOpen) {
       document.body.style.overflow = '';
+      return;
     }
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
     };
   }, [menuOpen]);
 
@@ -148,6 +155,7 @@ export function Header({ locale }: HeaderProps) {
                   to={item.to}
                   className={isActive ? 'active' : undefined}
                   aria-current={isActive ? 'page' : undefined}
+                  onClick={() => setMenuOpen(false)}
                 >
                   {item.label}
                 </Link>
@@ -155,7 +163,11 @@ export function Header({ locale }: HeaderProps) {
             );
           })}
           <li>
-            <Link to={auditPath} className="btn btn-primary btn-sm">
+            <Link
+              to={auditPath}
+              className="btn btn-primary btn-sm"
+              onClick={() => setMenuOpen(false)}
+            >
               {AUDIT_LABELS[locale]}
             </Link>
           </li>

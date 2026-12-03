@@ -12,6 +12,17 @@ button {
   touch-action: manipulation;
 }
 
+section[id],
+form[id],
+#formulaire-audit {
+  scroll-margin-top: 86px;
+}
+
+.hero,
+.contact {
+  touch-action: pan-y;
+}
+
 .alc-brand-wordmark {
   text-transform: none;
 }
@@ -655,7 +666,7 @@ html[dir="rtl"] .alc-cookie-banner {
 .alc-short-form textarea {
   margin-bottom: 0;
   padding: 10px 0;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   text-transform: none;
 }
@@ -818,6 +829,12 @@ html[dir="rtl"] .alc-floating-actions {
   -webkit-overflow-scrolling: touch;
 }
 
+.me-swiper-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 @media (max-width: 1180px) and (min-width: 1025px) {
   .nav-links {
     gap: 10px;
@@ -829,6 +846,11 @@ html[dir="rtl"] .alc-floating-actions {
 }
 
 @media (max-width: 1024px) {
+  .nav-links {
+    padding-top: calc(84px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+  }
+
   html[dir="rtl"] .nav-links {
     right: auto;
     left: 0;
@@ -848,8 +870,19 @@ html[dir="rtl"] .alc-floating-actions {
 }
 
 @media (max-width: 768px) {
+  section[id],
+  form[id],
+  #formulaire-audit {
+    scroll-margin-top: 74px;
+  }
+
   .hero {
-    padding: 94px 0 42px;
+    padding: 92px 0 40px;
+  }
+
+  .alc-subpage-hero {
+    padding-top: 24px;
+    padding-bottom: 44px;
   }
 
   .bf-tape-hero-container {
@@ -860,6 +893,34 @@ html[dir="rtl"] .alc-floating-actions {
     padding: 14px 16px;
     font-size: 14px;
     line-height: 1.55;
+  }
+
+  .me-filter-bar {
+    gap: 8px;
+  }
+
+  .me-filter-btn {
+    min-height: 40px;
+    padding: 8px 14px;
+  }
+
+  .faq-trigger {
+    min-height: 52px;
+    padding: 16px 18px;
+    font-size: 15px;
+  }
+
+  .moroccan-cities-cluster-wrapper {
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .city-interactive-prompt {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    border-radius: 12px;
+    padding: 8px 14px;
   }
 
   .alc-breadcrumb-shell {
@@ -876,7 +937,7 @@ html[dir="rtl"] .alc-floating-actions {
   }
 
   #footer {
-    padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   }
 
   .alc-floating-actions {
@@ -888,20 +949,33 @@ html[dir="rtl"] .alc-floating-actions {
 
   .alc-float-btn {
     flex: 1;
+    min-height: 46px;
     justify-content: center;
     padding: 12px 10px;
-    border-radius: 8px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
   }
 
   .alc-cookie-banner {
     left: 12px;
     right: 12px;
-    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
     max-width: none;
   }
 }
 
 @media (max-width: 640px) {
+  html:not([dir="rtl"]) .hero-content h1 {
+    font-size: clamp(23px, 6vw, 30px);
+    line-height: 1.18;
+  }
+
+  html[dir="rtl"] .hero-content h1 {
+    font-size: clamp(23px, 5.8vw, 31px);
+    line-height: 1.28;
+  }
+
   .hero-mechanism-strip {
     max-width: 340px;
     margin: 18px auto 22px auto;
@@ -918,22 +992,43 @@ html[dir="rtl"] .alc-floating-actions {
 
   .hero-btns .btn {
     width: 100%;
+    min-height: 46px;
     justify-content: center;
+  }
+
+  .alc-sibling-pill,
+  .seo-tag {
+    min-height: 38px;
   }
 }
 
 @media (max-width: 480px) {
   .nav-container {
     gap: 6px;
+    padding-inline: 10px;
+  }
+
+  .logo {
+    gap: 6px;
+  }
+
+  .logo-icon {
+    width: 17px;
   }
 
   .logo-text {
-    font-size: 16.5px;
+    font-size: 15.5px;
   }
 
   .alc-lang-switcher {
     gap: 2px;
     padding: 2px;
+  }
+
+  .alc-lang-link {
+    padding: 0 5px;
+    font-size: 10px;
+    min-height: 26px;
   }
 
   .mobile-menu-toggle {
