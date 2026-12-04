@@ -73,9 +73,11 @@ export function Header({ locale }: HeaderProps) {
   useEffect(() => {
     if (!menuOpen) {
       document.body.style.overflow = '';
+      document.body.classList.remove('alc-menu-open');
       return;
     }
     document.body.style.overflow = 'hidden';
+    document.body.classList.add('alc-menu-open');
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMenuOpen(false);
@@ -84,6 +86,7 @@ export function Header({ locale }: HeaderProps) {
     window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = '';
+      document.body.classList.remove('alc-menu-open');
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [menuOpen]);
@@ -120,6 +123,10 @@ export function Header({ locale }: HeaderProps) {
     })),
   ];
 
+  const normalizeNavPath = (p: string) =>
+    p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p;
+  const currentPathNormalized = normalizeNavPath(location.pathname);
+
   return (
     <nav
       id="navbar"
@@ -152,10 +159,14 @@ export function Header({ locale }: HeaderProps) {
           id="nav-links-menu"
         >
           {navLinks.map((item) => {
+            const targetNorm = normalizeNavPath(item.to);
+            const isSectionParent =
+              targetNorm.endsWith('/expertise') ||
+              targetNorm.endsWith('/realisations');
             const isActive =
-              location.pathname === item.to ||
-              (item.to.endsWith('/expertise') &&
-                location.pathname.includes('/expertise/'));
+              currentPathNormalized === targetNorm ||
+              (isSectionParent &&
+                currentPathNormalized.startsWith(`${targetNorm}/`));
             return (
               <li key={item.to}>
                 <Link
@@ -232,6 +243,7 @@ export function Header({ locale }: HeaderProps) {
                   className={`alc-lang-link${isCurrent ? ' is-current' : ''}`}
                   aria-label={langItem.ariaLabel}
                   aria-current={isCurrent ? 'true' : undefined}
+                  onClick={() => setMenuOpen(false)}
                 >
                   {langItem.shortLabel}
                 </Link>

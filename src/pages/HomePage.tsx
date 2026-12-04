@@ -4,7 +4,6 @@ import {
   Accessibility,
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   Award,
   BarChart3,
   Building2,
@@ -53,22 +52,8 @@ import {
 import { trackEvent } from '../config/analytics';
 import {
   HOME_CONTENT,
-  type ShowcaseCategory,
-  type ShowcaseWorkItem,
   type TechStackCardItem,
 } from '../data/homeContent';
-
-import showcaseSechkiliImg from '../assets/images/showcase_sechkili_marrakech_1795736968376.jpg';
-import showcaseElOmraniImg from '../assets/images/showcase_elomrani_casa_1795736969024.jpg';
-import showcaseNordAirImg from '../assets/images/showcase_nordair_tanger_1795736970111.jpg';
-import showcaseAnfaImg from '../assets/images/showcase_anfa_dental_1795736970533.jpg';
-
-const SHOWCASE_IMAGES: Record<ShowcaseWorkItem['imageKey'], string> = {
-  sechkili: showcaseSechkiliImg,
-  elomrani: showcaseElOmraniImg,
-  nordair: showcaseNordAirImg,
-  anfa: showcaseAnfaImg,
-};
 
 interface HomePageProps {
   locale?: Locale;
@@ -117,14 +102,8 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
   const c = HOME_CONTENT[locale];
   const offerTiers = getOfferTiers(locale);
 
-  const [activeFilter, setActiveFilter] = useState<'all' | ShowcaseCategory>('all');
   const [carouselIndex, setCarouselIndex] = useState(0);
   const carouselViewportRef = useRef<HTMLDivElement | null>(null);
-
-  const filteredWorks =
-    activeFilter === 'all'
-      ? c.techShowcase.works
-      : c.techShowcase.works.filter((w) => w.categories.includes(activeFilter));
 
   const cardCount = c.techShowcase.cards.length;
   const scrollRafRef = useRef<number | null>(null);
@@ -525,56 +504,6 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
               </h2>
             </div>
             <p className="me-tech-lead">{c.techShowcase.lead}</p>
-          </div>
-
-          <div
-            className="me-filter-bar"
-            role="tablist"
-            aria-label={c.techShowcase.filterAria}
-          >
-            {c.techShowcase.filters.map((filter) => {
-              const isSelected = activeFilter === filter.id;
-              return (
-                <button
-                  key={filter.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  className={`me-filter-btn${isSelected ? ' active' : ''}`}
-                  onClick={() => setActiveFilter(filter.id)}
-                >
-                  {filter.label}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="me-work-list">
-            {filteredWorks.map((work) => (
-              <Link key={work.id} to={work.to} className="me-work-row">
-                <div className="me-work-index">{work.index}</div>
-                <div className="me-work-main">
-                  <div className="me-work-meta">
-                    <span>{work.meta}</span>
-                  </div>
-                  <h3 className="me-work-title">{work.title}</h3>
-                </div>
-                <div className="me-work-metric">{work.metric}</div>
-                <div className="me-work-thumb">
-                  <img
-                    src={SHOWCASE_IMAGES[work.imageKey]}
-                    alt={work.imageAlt}
-                    width={160}
-                    height={100}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <span className="me-work-arrow" aria-hidden="true">
-                  <ArrowUpRight size={17} />
-                </span>
-              </Link>
-            ))}
           </div>
 
           <div className="me-swiper-section">

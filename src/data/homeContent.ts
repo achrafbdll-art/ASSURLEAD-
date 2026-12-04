@@ -358,8 +358,8 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
     techShowcase: {
       badge: 'Architecture 360° & Dispositifs Terrain',
       titlePart1: 'Technologies Déployées',
-      titlePart2Neon: '& Preuves à Documenter.',
-      lead: 'Filtrez nos dispositifs au Maroc et parcourez notre pile technique : performance mobile Core Web Vitals, SEO local et tunnels WhatsApp.',
+      titlePart2Neon: '& Pile 360°.',
+      lead: 'Parcourez notre pile technique déployée au Maroc : performance mobile Core Web Vitals, SEO local et tunnels WhatsApp.',
       filterAria: 'Filtrer les réalisations par technologie',
       filters: [
         { id: 'all', label: 'Tout voir' },
@@ -782,10 +782,10 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
       ],
     },
     techShowcase: {
-      badge: 'هندسة 360° ومشاريع قابلة للتحقق',
+      badge: 'هندسة 360° وبنية رقمية متكاملة',
       titlePart1: 'التقنيات المعتمدة',
-      titlePart2Neon: 'ونماذج القطاعات بالمغرب.',
-      lead: 'صفّ المشاريع حسب المجال التقني واستكشف منظومتنا: سرعة الأداء على الهاتف، السيو المحلي، ومسارات التواصل عبر واتساب.',
+      titlePart2Neon: 'والمنظومة الهندسية 360°.',
+      lead: 'استكشف منظومتنا التقنية المعتمدة في المغرب: سرعة الأداء على الهاتف، السيو المحلي، ومسارات التواصل عبر واتساب.',
       filterAria: 'تصفية المشاريع حسب التقنية',
       filters: [
         { id: 'all', label: 'عرض الكل' },
@@ -1221,8 +1221,8 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
     techShowcase: {
       badge: '360° Architecture & Field Deployments',
       titlePart1: 'Deployed Technologies',
-      titlePart2Neon: '& Sector Blueprints.',
-      lead: 'Filter our Moroccan deployments by technology and explore our stack: Core Web Vitals speed, local SEO, and WhatsApp lead routing.',
+      titlePart2Neon: '& 360° Stack.',
+      lead: 'Explore our technical stack deployed across Morocco: Core Web Vitals speed, local SEO, and WhatsApp lead routing.',
       filterAria: 'Filter projects by technology',
       filters: [
         { id: 'all', label: 'Show All' },

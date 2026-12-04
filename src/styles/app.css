@@ -215,12 +215,12 @@ html[dir="rtl"] .hero-headline-single {
 
 @media (max-width: 480px) {
   .alc-header-google {
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 340px) {
   .alc-header-google {
     display: none;
   }
@@ -317,7 +317,7 @@ html[dir="rtl"] .hero-headline-single {
 
 /* Fil d'Ariane sur les pages internes */
 .alc-breadcrumb-shell {
-  padding-top: 86px;
+  padding-top: 88px;
   padding-bottom: 10px;
 }
 
@@ -325,8 +325,14 @@ html[dir="rtl"] .hero-headline-single {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 6px 8px;
   margin-bottom: 0;
+  color: var(--zinc-300);
+}
+
+.alc-breadcrumb-nav a {
+  color: var(--zinc-300);
+  padding: 2px 0;
 }
 
 .alc-breadcrumb-item {
@@ -796,15 +802,51 @@ html[dir="rtl"] .alc-cookie-banner {
   margin-top: 20px;
 }
 
+/* Barre de navigation supérieure (#navbar) optimisée sur toutes les pages */
+nav#navbar {
+  z-index: 9992;
+  padding: 12px 0;
+}
+
+nav#navbar.scrolled {
+  padding: 9px 0;
+}
+
+nav#navbar .nav-container {
+  gap: clamp(10px, 1.4vw, 24px);
+  padding-inline: clamp(14px, 2vw, 28px);
+}
+
+nav#navbar .logo {
+  gap: 8px;
+}
+
+nav#navbar .logo-text {
+  font-size: clamp(17px, 1.55vw, 22px);
+}
+
+nav#navbar .nav-right {
+  flex-shrink: 0;
+  gap: clamp(6px, 0.8vw, 12px);
+}
+
 /* Barre flottante sobre d'appel et WhatsApp */
 .alc-floating-actions {
   position: fixed;
   right: 18px;
   bottom: 18px;
-  z-index: 9990;
+  z-index: 9980;
   display: flex;
   align-items: center;
   gap: 10px;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+body.alc-menu-open .alc-floating-actions,
+body.alc-menu-open .alc-cookie-banner {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px);
 }
 
 html[dir="rtl"] .alc-floating-actions {
@@ -822,23 +864,29 @@ html[dir="rtl"] .alc-floating-actions {
   font-weight: 800;
   text-decoration: none;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
 }
 
 .alc-float-btn:hover {
   transform: translateY(-2px);
 }
 
+.alc-float-btn:active {
+  transform: scale(0.98);
+}
+
 .alc-float-call {
-  background: #141416;
+  background: rgba(20, 20, 24, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: #f9fafb;
-  border: 1px solid rgba(0, 255, 65, 0.28);
+  border: 1px solid rgba(0, 255, 65, 0.32);
 }
 
 .alc-float-wa {
   background: var(--brand-neon);
   color: #09090b;
-  border: 1px solid rgba(0, 255, 65, 0.4);
+  border: 1px solid rgba(0, 255, 65, 0.45);
 }
 
 /* Bannière cookies GA4 (uniquement si VITE_GA4_ID est défini) */
@@ -846,7 +894,7 @@ html[dir="rtl"] .alc-floating-actions {
   position: fixed;
   left: 18px;
   bottom: 18px;
-  z-index: 9995;
+  z-index: 9985;
   max-width: 420px;
   padding: 16px 18px;
   border-radius: 10px;
@@ -859,6 +907,7 @@ html[dir="rtl"] .alc-floating-actions {
   gap: 12px;
   font-size: 13px;
   line-height: 1.5;
+  transition: opacity 0.22s ease, transform 0.22s ease;
 }
 
 .alc-cookie-banner a {
@@ -888,20 +937,91 @@ html[dir="rtl"] .alc-floating-actions {
   pointer-events: none;
 }
 
-@media (max-width: 1180px) and (min-width: 1025px) {
+@media (min-width: 1025px) {
   .nav-links {
-    gap: 10px;
+    flex: 1 1 auto;
+    justify-content: center;
+    min-width: 0;
+    gap: clamp(8px, 1.05vw, 18px);
   }
+
   .nav-links a:not(.btn) {
+    position: relative;
+    padding: 6px 2px;
+  }
+
+  .nav-links a:not(.btn).active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--brand-neon);
+    box-shadow: 0 0 8px rgba(0, 255, 65, 0.55);
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1380px) {
+  nav#navbar .nav-container {
+    gap: 10px;
+    padding-inline: 14px;
+  }
+
+  nav#navbar .logo-text {
+    font-size: clamp(16px, 1.4vw, 19px);
+  }
+
+  .nav-links {
+    gap: clamp(7px, 0.85vw, 13px);
+  }
+
+  .nav-links a:not(.btn) {
+    font-size: clamp(9.5px, 0.78vw, 11px);
+    letter-spacing: 0.03em;
+  }
+
+  .nav-links .btn-sm {
+    padding: 7px 12px;
+    font-size: 9.5px;
+    white-space: nowrap;
+  }
+
+  .alc-lang-link {
+    padding: 0 7px;
     font-size: 10.5px;
-    letter-spacing: 0.04em;
+  }
+
+  .alc-header-google,
+  .alc-header-social {
+    width: 30px;
+    height: 30px;
   }
 }
 
 @media (max-width: 1024px) {
+  nav#navbar {
+    padding: 10px 0;
+  }
+
+  nav#navbar .nav-container {
+    padding-inline: 16px;
+    gap: 8px;
+  }
+
   .nav-links {
-    padding-top: calc(84px + env(safe-area-inset-top, 0px));
+    padding-top: calc(82px + env(safe-area-inset-top, 0px));
     padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    gap: 8px;
+    z-index: 1001;
+  }
+
+  .nav-links li {
+    width: 100%;
+    max-width: 360px;
+    display: flex;
+    justify-content: center;
   }
 
   html[dir="rtl"] .nav-links {
@@ -917,8 +1037,23 @@ html[dir="rtl"] .alc-floating-actions {
   }
 
   .nav-links.active a:not(.btn) {
-    font-size: 16px;
+    font-size: 15.5px;
     letter-spacing: 0.02em;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .nav-links.active a:not(.btn).active {
+    border-color: rgba(0, 255, 65, 0.42);
+    background: rgba(0, 255, 65, 0.1);
+  }
+
+  #footer {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   }
 
   .contact-grid {
@@ -1362,30 +1497,37 @@ html[dir="rtl"] .alc-floating-actions {
 
   #footer {
     padding-top: 48px;
-    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   }
 
   .alc-floating-actions {
-    left: 12px;
-    right: 12px;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    padding: 6px;
+    gap: 8px;
+    border-radius: 14px;
+    background: rgba(9, 10, 14, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     justify-content: space-between;
   }
 
   .alc-float-btn {
     flex: 1;
-    min-height: 46px;
+    min-height: 44px;
     justify-content: center;
-    padding: 12px 10px;
-    border-radius: 10px;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    padding: 10px 12px;
+    border-radius: 9px;
+    box-shadow: none;
   }
 
   .alc-cookie-banner {
-    left: 12px;
-    right: 12px;
-    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    left: 10px;
+    right: 10px;
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
     max-width: none;
   }
 }
@@ -1571,21 +1713,29 @@ html[dir="rtl"] .alc-floating-actions {
 }
 
 @media (max-width: 480px) {
-  .nav-container {
-    gap: 6px;
-    padding-inline: 12px;
+  nav#navbar {
+    padding: 8px 0;
   }
 
-  .logo {
+  nav#navbar .nav-container {
     gap: 6px;
+    padding-inline: 10px;
+  }
+
+  nav#navbar .logo {
+    gap: 5px;
   }
 
   .logo-icon {
     width: 17px;
   }
 
-  .logo-text {
-    font-size: 15px;
+  nav#navbar .logo-text {
+    font-size: 14.5px;
+  }
+
+  nav#navbar .nav-right {
+    gap: 4px;
   }
 
   .alc-lang-switcher {
@@ -1594,17 +1744,21 @@ html[dir="rtl"] .alc-floating-actions {
   }
 
   .alc-lang-link {
-    padding: 0 6px;
-    font-size: 10px;
-    min-height: 28px;
+    padding: 0 5.5px;
+    font-size: 9.8px;
+    min-height: 27px;
   }
 
   .mobile-menu-toggle {
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    min-height: 42px;
-    padding: 11px 9px;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+    padding: 10px 8px;
+  }
+
+  .alc-breadcrumb-shell {
+    padding-top: 66px;
   }
 
   .difference-section,
@@ -1654,13 +1808,19 @@ html[dir="rtl"] .alc-floating-actions {
     font-size: clamp(20px, 5.6vw, 24px);
   }
 
-  .logo-text {
-    font-size: 14px;
+  nav#navbar .logo-text {
+    font-size: 13.5px;
   }
 
   .alc-header-google {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
+  }
+
+  .alc-lang-link {
+    padding: 0 4.5px;
+    font-size: 9.2px;
+    min-height: 25px;
   }
 }
 
