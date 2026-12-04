@@ -180,11 +180,11 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
   fr: {
     pageSlug: 'accueil',
     seo: {
-      title: 'Création site internet Maroc, SEO, leads | AssurLeadCom',
+      title: 'Création site internet Casablanca et leads | AssurLeadCom',
       description:
-        'Création site internet Casablanca et Maroc : référencement Google, WhatsApp intégré et génération de leads. Audit gratuit sous 48 h ouvrées.',
+        'Création site internet Casablanca, assurance Maroc et génération de leads : SEO Google et WhatsApp intégré pour PME et courtiers. Audit gratuit 48 h.',
       keywords:
-        'création site internet Maroc, création site internet Casablanca, référencement, génération de leads, assurance Maroc, AssurLeadCom',
+        'assurance Maroc, création site internet Casablanca, génération de leads, création site internet Maroc, référencement, AssurLeadCom',
       canonicalPath: '/',
     },
     blackFriday: {
@@ -611,11 +611,11 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
   ar: {
     pageSlug: 'accueil-ar',
     seo: {
-      title: 'تصميم مواقع الويب المغرب والسيو والعملاء | AssurLeadCom',
+      title: 'تصميم مواقع الدار البيضاء واستقطاب العملاء | AssurLeadCom',
       description:
-        'تصميم مواقع الويب في الدار البيضاء والمغرب: سيو محلي، تأمين المغرب واستقطاب العملاء عبر واتساب. تدقيق مجاني خلال 48 ساعة عمل.',
+        'تصميم مواقع الدار البيضاء، تأمين المغرب واستقطاب العملاء عبر السيو وواتساب للشركات ووكلاء التأمين. تدقيق مجاني خلال 48 ساعة عمل.',
       keywords:
-        'تصميم مواقع الويب الدار البيضاء, تصميم مواقع الويب المغرب, السيو المحلي, استقطاب العملاء, تأمين المغرب, AssurLeadCom',
+        'تأمين المغرب, تصميم مواقع الدار البيضاء, استقطاب العملاء, تصميم مواقع المغرب, السيو المحلي, AssurLeadCom',
       canonicalPath: '/ar',
     },
     blackFriday: {
@@ -1043,11 +1043,11 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
   en: {
     pageSlug: 'accueil-en',
     seo: {
-      title: 'Website Design Morocco, SEO & Leads | AssurLeadCom',
+      title: 'Website Design Casablanca, SEO, Leads | AssurLeadCom',
       description:
-        'Website design in Casablanca and Morocco: Google SEO, insurance broker growth, and WhatsApp lead generation. Free 48h audit.',
+        'Website design Casablanca, insurance Morocco, and lead generation: Google SEO and WhatsApp conversion for SMEs and brokers. Free 48h audit.',
       keywords:
-        'website design Casablanca, website design Morocco, local SEO Morocco, lead generation, insurance Morocco, AssurLeadCom',
+        'insurance Morocco, website design Casablanca, lead generation, website design Morocco, local SEO, AssurLeadCom',
       canonicalPath: '/en',
     },
     blackFriday: {

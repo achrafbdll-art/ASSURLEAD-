@@ -14,7 +14,7 @@ const NOT_FOUND_COPY = {
   fr: {
     seoTitle: 'Page introuvable (404) | AssurLeadCom',
     seoDesc:
-      'La page demandée est introuvable sur AssurLeadCom. Retrouvez nos services de création de site web au Maroc et à Casablanca.',
+      'Page introuvable sur AssurLeadCom : retrouvez nos offres création site internet Casablanca, assurance Maroc, SEO et génération de leads.',
     home: 'Accueil',
     crumb: 'Page introuvable',
     h1Start: 'Page introuvable',
@@ -27,7 +27,7 @@ const NOT_FOUND_COPY = {
   ar: {
     seoTitle: 'الصفحة غير موجودة (404) | AssurLeadCom',
     seoDesc:
-      'الصفحة المطلوبة غير متوفرة حالياً على موقع AssurLeadCom. تصفح خدمات تصميم المواقع في الدار البيضاء والمغرب.',
+      'الصفحة غير متوفرة حالياً: تصفح خدمات تصميم مواقع الدار البيضاء، تأمين المغرب واستقطاب العملاء لدى AssurLeadCom.',
     home: 'الرئيسية',
     crumb: 'صفحة غير موجودة',
     h1Start: 'الصفحة غير موجودة',
@@ -40,7 +40,7 @@ const NOT_FOUND_COPY = {
   en: {
     seoTitle: 'Page Not Found (404) | AssurLeadCom',
     seoDesc:
-      'The requested page could not be found on AssurLeadCom. Explore our website design and local SEO services in Casablanca and Morocco.',
+      'Page not found on AssurLeadCom: explore website design Casablanca, insurance Morocco SEO, and WhatsApp lead generation.',
     home: 'Home',
     crumb: 'Page not found',
     h1Start: 'Page not found',
