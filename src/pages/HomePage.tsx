@@ -31,7 +31,9 @@ import { SiteLayout } from '../components/layout/SiteLayout';
 import { SeoHead } from '../components/seo/SeoHead';
 import {
   buildFaqSchema,
+  buildLocalBusinessSchema,
   buildOrganizationSchema,
+  buildServiceSchema,
   buildWebSiteSchema,
 } from '../components/seo/jsonLd';
 import { FaqAccordion } from '../components/blocks/FaqAccordion';
@@ -177,6 +179,7 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
       <SeoHead
         title={c.seo.title}
         description={c.seo.description}
+        keywords={c.seo.keywords}
         canonicalPath={c.seo.canonicalPath}
         locale={locale}
         frPath="/"
@@ -185,6 +188,15 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
         schemas={[
           buildOrganizationSchema(),
           buildWebSiteSchema(),
+          buildLocalBusinessSchema('Casablanca'),
+          buildServiceSchema({
+            name: c.seo.title.replace(/\s*\|\s*AssurLeadCom$/, ''),
+            description: c.seo.description,
+            urlPath: c.seo.canonicalPath,
+            locale,
+            areaServed: 'Casablanca',
+            keywords: c.seo.keywords,
+          }),
           buildFaqSchema(c.faq.items),
         ]}
       />

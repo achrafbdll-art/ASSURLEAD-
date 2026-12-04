@@ -11,6 +11,7 @@ import {
 import { SiteLayout } from '../components/layout/SiteLayout';
 import { SeoHead } from '../components/seo/SeoHead';
 import {
+  buildBlogSchema,
   buildFaqSchema,
   buildLocalBusinessSchema,
   buildOrganizationSchema,
@@ -114,13 +115,28 @@ export function AgencyHubPage({
         <SeoHead
           title={localizedMeta.title}
           description={localizedMeta.description}
+          keywords={localizedMeta.keywords}
+          pageType="Blog"
           canonicalPath={canonicalPath}
           locale={locale}
           frPath={meta.path}
           arPath={meta.arPath}
           enPath={meta.enPath}
           breadcrumbs={breadcrumbs}
-          schemas={[buildOrganizationSchema()]}
+          schemas={[
+            buildOrganizationSchema(),
+            buildBlogSchema({
+              urlPath: canonicalPath,
+              name: localizedMeta.title,
+              description: localizedMeta.description,
+              locale,
+              posts: c.articles.map((a) => ({
+                id: a.id,
+                title: a.title,
+                excerpt: a.excerpt,
+              })),
+            }),
+          ]}
         />
 
         <section className="hero alc-hero-static-bg alc-subpage-hero">
@@ -271,13 +287,15 @@ export function AgencyHubPage({
         <SeoHead
           title={localizedMeta.title}
           description={localizedMeta.description}
+          keywords={localizedMeta.keywords}
+          pageType="AboutPage"
           canonicalPath={canonicalPath}
           locale={locale}
           frPath={meta.path}
           arPath={meta.arPath}
           enPath={meta.enPath}
           breadcrumbs={breadcrumbs}
-          schemas={[buildOrganizationSchema()]}
+          schemas={[buildOrganizationSchema(), buildLocalBusinessSchema('Casablanca')]}
         />
 
         <section className="hero alc-hero-static-bg alc-subpage-hero">
@@ -380,6 +398,8 @@ export function AgencyHubPage({
       <SeoHead
         title={localizedMeta.title}
         description={localizedMeta.description}
+        keywords={localizedMeta.keywords}
+        pageType="ContactPage"
         canonicalPath={canonicalPath}
         locale={locale}
         frPath={meta.path}

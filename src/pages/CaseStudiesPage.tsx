@@ -10,7 +10,10 @@ import {
 import { SiteLayout } from '../components/layout/SiteLayout';
 import { SeoHead } from '../components/seo/SeoHead';
 import {
+  buildCaseStudyArticleSchema,
   buildFaqSchema,
+  buildItemListSchema,
+  buildLocalBusinessSchema,
   buildOrganizationSchema,
 } from '../components/seo/jsonLd';
 import { FaqAccordion } from '../components/blocks/FaqAccordion';
@@ -121,13 +124,27 @@ export function CaseStudiesPage({
         <SeoHead
           title={localizedMeta.title}
           description={localizedMeta.description}
+          keywords={localizedMeta.keywords}
+          ogType="article"
           canonicalPath={canonicalPath}
           locale={locale}
           frPath={meta.path}
           arPath={meta.arPath}
           enPath={meta.enPath}
           breadcrumbs={breadcrumbs}
-          schemas={[buildOrganizationSchema(), buildFaqSchema(c.faq)]}
+          schemas={[
+            buildOrganizationSchema(),
+            buildLocalBusinessSchema('Casablanca'),
+            buildCaseStudyArticleSchema({
+              urlPath: canonicalPath,
+              headline: `${c.h1} — ${c.h1Highlight}`,
+              description: localizedMeta.description,
+              locale,
+              aboutName: 'Assurances El Omrani',
+              keywords: localizedMeta.keywords,
+            }),
+            buildFaqSchema(c.faq),
+          ]}
         />
 
         <section className="hero alc-hero-static-bg alc-subpage-hero">
@@ -268,13 +285,29 @@ export function CaseStudiesPage({
       <SeoHead
         title={localizedMeta.title}
         description={localizedMeta.description}
+        keywords={localizedMeta.keywords}
+        pageType="CollectionPage"
         canonicalPath={canonicalPath}
         locale={locale}
         frPath={meta.path}
         arPath={meta.arPath}
         enPath={meta.enPath}
         breadcrumbs={breadcrumbs}
-        schemas={[buildOrganizationSchema(), buildFaqSchema(c.faq)]}
+        schemas={[
+          buildOrganizationSchema(),
+          buildItemListSchema({
+            urlPath: canonicalPath,
+            name: `${c.h1} ${c.h1Highlight}`,
+            items: c.works.map((w) => ({
+              name: w.title,
+              urlPath:
+                w.id === 'elomrani'
+                  ? getLocalizedPath('/realisations/assurances-el-omrani', locale)
+                  : canonicalPath,
+            })),
+          }),
+          buildFaqSchema(c.faq),
+        ]}
       />
 
       <section className="hero alc-hero-static-bg alc-subpage-hero">

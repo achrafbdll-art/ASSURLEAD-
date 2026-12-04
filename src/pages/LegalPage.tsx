@@ -64,6 +64,7 @@ export function LegalPage({ slug, meta, locale = 'fr' }: LegalPageProps) {
       <SeoHead
         title={localizedMeta.title}
         description={localizedMeta.description}
+        keywords={localizedMeta.keywords}
         canonicalPath={canonicalPath}
         locale={locale}
         frPath={meta.path}

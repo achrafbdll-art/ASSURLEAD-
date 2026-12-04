@@ -6,15 +6,21 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/',
     arPath: '/ar',
     enPath: '/en',
-    title: 'Création de site web au Maroc & SEO local | AssurLeadCom',
+    title: 'Création site internet Maroc, SEO, leads | AssurLeadCom',
     description:
-      'Agence de création de site web à Casablanca et partout au Maroc : site rapide, SEO local, WhatsApp intégré. Audit gratuit sous 48 h ouvrées.',
-    arTitle: 'تصميم مواقع الويب في المغرب والسيو المحلي | AssurLeadCom',
+      'Création site internet Casablanca et Maroc : référencement Google, WhatsApp intégré et génération de leads. Audit gratuit sous 48 h ouvrées.',
+    keywords:
+      'création site internet Maroc, création site internet Casablanca, référencement, génération de leads, assurance Maroc, AssurLeadCom',
+    arTitle: 'تصميم مواقع الويب المغرب والسيو والعملاء | AssurLeadCom',
     arDescription:
-      'وكالة تصميم مواقع الويب في الدار البيضاء والمغرب: موقع سريع متوافق مع الجوال، سيو محلي وربط واتساب. تدقيق مجاني خلال 48 ساعة عمل.',
-    enTitle: 'Web Design Morocco & Local SEO | AssurLeadCom',
+      'تصميم مواقع الويب في الدار البيضاء والمغرب: سيو محلي، تأمين المغرب واستقطاب العملاء عبر واتساب. تدقيق مجاني خلال 48 ساعة عمل.',
+    arKeywords:
+      'تصميم مواقع الويب الدار البيضاء, تصميم مواقع الويب المغرب, السيو المحلي, استقطاب العملاء, تأمين المغرب, AssurLeadCom',
+    enTitle: 'Website Design Morocco, SEO & Leads | AssurLeadCom',
     enDescription:
-      'Web design agency in Casablanca and across Morocco: fast websites, local SEO, and WhatsApp integration. Free audit within 48 business hours.',
+      'Website design in Casablanca and Morocco: Google SEO, insurance broker growth, and WhatsApp lead generation. Free 48h audit.',
+    enKeywords:
+      'website design Casablanca, website design Morocco, local SEO Morocco, lead generation, insurance Morocco, AssurLeadCom',
     priority: 1.0,
     changefreq: 'weekly',
     inSitemap: true,
@@ -23,15 +29,21 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/ar',
     arPath: '/ar',
     enPath: '/en',
-    title: 'تصميم مواقع الويب في المغرب والسيو المحلي | AssurLeadCom',
+    title: 'تصميم مواقع الويب المغرب والسيو والعملاء | AssurLeadCom',
     description:
-      'وكالة تصميم مواقع الويب في الدار البيضاء والمغرب: موقع سريع متوافق مع الجوال، سيو محلي وربط واتساب. تدقيق مجاني خلال 48 ساعة عمل.',
-    arTitle: 'تصميم مواقع الويب في المغرب والسيو المحلي | AssurLeadCom',
+      'تصميم مواقع الويب في الدار البيضاء والمغرب: سيو محلي، تأمين المغرب واستقطاب العملاء عبر واتساب. تدقيق مجاني خلال 48 ساعة عمل.',
+    keywords:
+      'تصميم مواقع الويب الدار البيضاء, تصميم مواقع الويب المغرب, السيو المحلي, استقطاب العملاء, تأمين المغرب, AssurLeadCom',
+    arTitle: 'تصميم مواقع الويب المغرب والسيو والعملاء | AssurLeadCom',
     arDescription:
-      'وكالة تصميم مواقع الويب في الدار البيضاء والمغرب: موقع سريع متوافق مع الجوال، سيو محلي وربط واتساب. تدقيق مجاني خلال 48 ساعة عمل.',
-    enTitle: 'Web Design Morocco & Local SEO | AssurLeadCom',
+      'تصميم مواقع الويب في الدار البيضاء والمغرب: سيو محلي، تأمين المغرب واستقطاب العملاء عبر واتساب. تدقيق مجاني خلال 48 ساعة عمل.',
+    arKeywords:
+      'تصميم مواقع الويب الدار البيضاء, تصميم مواقع الويب المغرب, السيو المحلي, استقطاب العملاء, تأمين المغرب, AssurLeadCom',
+    enTitle: 'Website Design Morocco, SEO & Leads | AssurLeadCom',
     enDescription:
-      'Web design agency in Casablanca and across Morocco: fast websites, local SEO, and WhatsApp integration. Free audit within 48 business hours.',
+      'Website design in Casablanca and Morocco: Google SEO, insurance broker growth, and WhatsApp lead generation. Free 48h audit.',
+    enKeywords:
+      'website design Casablanca, website design Morocco, local SEO Morocco, lead generation, insurance Morocco, AssurLeadCom',
     priority: 0.9,
     changefreq: 'weekly',
     inSitemap: true,
@@ -40,15 +52,21 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/en',
     arPath: '/ar',
     enPath: '/en',
-    title: 'Web Design Morocco & Local SEO | AssurLeadCom',
+    title: 'Website Design Morocco, SEO & Leads | AssurLeadCom',
     description:
-      'Web design agency in Casablanca and across Morocco: fast websites, local SEO, and WhatsApp integration. Free audit within 48 business hours.',
-    arTitle: 'تصميم مواقع الويب في المغرب والسيو المحلي | AssurLeadCom',
+      'Website design in Casablanca and Morocco: Google SEO, insurance broker growth, and WhatsApp lead generation. Free 48h audit.',
+    keywords:
+      'website design Casablanca, website design Morocco, local SEO Morocco, lead generation, insurance Morocco, AssurLeadCom',
+    arTitle: 'تصميم مواقع الويب المغرب والسيو والعملاء | AssurLeadCom',
     arDescription:
-      'وكالة تصميم مواقع الويب في الدار البيضاء والمغرب: موقع سريع متوافق مع الجوال، سيو محلي وربط واتساب. تدقيق مجاني خلال 48 ساعة عمل.',
-    enTitle: 'Web Design Morocco & Local SEO | AssurLeadCom',
+      'تصميم مواقع الويب في الدار البيضاء والمغرب: سيو محلي، تأمين المغرب واستقطاب العملاء عبر واتساب. تدقيق مجاني خلال 48 ساعة عمل.',
+    arKeywords:
+      'تصميم مواقع الويب الدار البيضاء, تصميم مواقع الويب المغرب, السيو المحلي, استقطاب العملاء, تأمين المغرب, AssurLeadCom',
+    enTitle: 'Website Design Morocco, SEO & Leads | AssurLeadCom',
     enDescription:
-      'Web design agency in Casablanca and across Morocco: fast websites, local SEO, and WhatsApp integration. Free audit within 48 business hours.',
+      'Website design in Casablanca and Morocco: Google SEO, insurance broker growth, and WhatsApp lead generation. Free 48h audit.',
+    enKeywords:
+      'website design Casablanca, website design Morocco, local SEO Morocco, lead generation, insurance Morocco, AssurLeadCom',
     priority: 0.9,
     changefreq: 'weekly',
     inSitemap: true,
@@ -57,15 +75,21 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/creation-site-web-casablanca',
     arPath: '/ar/creation-site-web-casablanca',
     enPath: '/en/creation-site-web-casablanca',
-    title: 'Création de site web Casablanca | AssurLeadCom',
+    title: 'Création site internet Casablanca, SEO | AssurLeadCom',
     description:
-      'Agence de création de site web à Casablanca : site vitrine ou e-commerce rapide, SEO local et WhatsApp intégré. Audit gratuit sous 48 h.',
-    arTitle: 'تصميم مواقع الويب الدار البيضاء | AssurLeadCom',
+      'Création site internet Casablanca : vitrine ou e-commerce rapide, référencement local Google et génération de leads WhatsApp. Audit gratuit 48 h.',
+    keywords:
+      'création site internet Casablanca, création site web Casablanca, référencement Casablanca, génération de leads Casablanca, AssurLeadCom',
+    arTitle: 'تصميم مواقع الويب الدار البيضاء والسيو | AssurLeadCom',
     arDescription:
-      'وكالة تصميم مواقع الويب في الدار البيضاء: موقع تعريفي أو متجر إلكتروني سريع مع سيو محلي وربط واتساب. تدقيق مجاني خلال 48 ساعة عمل.',
-    enTitle: 'Website Design Casablanca | AssurLeadCom',
+      'تصميم مواقع الويب في الدار البيضاء: موقع سريع أو متجر إلكتروني مع السيو المحلي واستقطاب العملاء عبر واتساب. تدقيق مجاني خلال 48 ساعة.',
+    arKeywords:
+      'تصميم مواقع الويب الدار البيضاء, سيو الدار البيضاء, استقطاب العملاء الدار البيضاء, AssurLeadCom',
+    enTitle: 'Website Design Casablanca, SEO & Leads | AssurLeadCom',
     enDescription:
-      'Website design agency in Casablanca: fast business or e-commerce websites with local SEO and WhatsApp integration. Free 48h business audit.',
+      'Website design in Casablanca: high-speed corporate or e-commerce sites, local SEO ranking, and WhatsApp lead generation. Free 48h audit.',
+    enKeywords:
+      'website design Casablanca, Casablanca local SEO, lead generation Casablanca, AssurLeadCom',
     priority: 0.95,
     changefreq: 'weekly',
     inSitemap: true,
@@ -74,15 +98,21 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/creation-site-web-maroc',
     arPath: '/ar/creation-site-web-maroc',
     enPath: '/en/creation-site-web-maroc',
-    title: 'Création site web Maroc : vitrine & SEO | AssurLeadCom',
+    title: 'Création site internet Maroc et leads | AssurLeadCom',
     description:
-      'Création de site web au Maroc pour PME et cabinets : devis clair, livraison en 10 à 14 jours, SEO local et WhatsApp. Audit gratuit sous 48 h.',
-    arTitle: 'تصميم موقع إلكتروني في المغرب: تعريفي ومتاجر | AssurLeadCom',
+      'Création site internet Maroc pour PME et cabinets : référencement naturel, WhatsApp et génération de leads. Livraison 10–14 jours ouvrés.',
+    keywords:
+      'création site internet Maroc, création site web Maroc, génération de leads Maroc, référencement Maroc, AssurLeadCom',
+    arTitle: 'تصميم مواقع الويب المغرب واستقطاب العملاء | AssurLeadCom',
     arDescription:
-      'إنشاء مواقع الويب في المغرب للشركات والمكاتب: تسليم خلال 10 إلى 14 يوم عمل، سيو محلي وربط واتساب. تدقيق مجاني خلال 48 ساعة عمل.',
-    enTitle: 'Web Design Morocco: Corporate SEO | AssurLeadCom',
+      'إنشاء مواقع الويب في المغرب للشركات والمكاتب: سيو محلي ووطني واستقطاب العملاء عبر واتساب. التسليم خلال 10 إلى 14 يوم عمل.',
+    arKeywords:
+      'تصميم مواقع الويب المغرب, سيو المغرب, استقطاب العملاء المغرب, AssurLeadCom',
+    enTitle: 'Website Design Morocco & Lead Engine | AssurLeadCom',
     enDescription:
-      'Website design in Morocco for SMEs and practices: transparent quotes, 10–14 business day delivery, local SEO & WhatsApp. Free 48h audit.',
+      'Website design across Morocco for SMEs and practices: technical SEO, WhatsApp conversion, and qualified lead generation in 10–14 business days.',
+    enKeywords:
+      'website design Morocco, SEO agency Morocco, lead generation Morocco, AssurLeadCom',
     priority: 0.95,
     changefreq: 'weekly',
     inSitemap: true,
@@ -91,15 +121,21 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/prix-creation-site-web-maroc',
     arPath: '/ar/prix-creation-site-web-maroc',
     enPath: '/en/prix-creation-site-web-maroc',
-    title: 'Prix création site web Maroc : tarifs clairs | AssurLeadCom',
+    title: 'Prix création site internet Maroc | AssurLeadCom',
     description:
-      'Découvrez les tarifs de création de site web au Maroc de 2 000 DH à 12 000 DH+ avec maintenance transparente. Audit gratuit sous 48 h ouvrées.',
+      'Tarifs création site internet Maroc de 2 000 DH à 12 000 DH+ : référencement inclus, génération de leads et maintenance transparente.',
+    keywords:
+      'prix création site internet Maroc, tarif création site web Maroc, devis site internet Casablanca, référencement Maroc, génération de leads',
     arTitle: 'أسعار تصميم مواقع الويب في المغرب | AssurLeadCom',
     arDescription:
-      'اكتشف أسعار إنشاء المواقع في المغرب من 2 000 إلى 12 000+ درهم مع صيانة شهرية شفافة. تدقيق مجاني خلال 48 ساعة عمل.',
-    enTitle: 'Website Design Pricing in Morocco | AssurLeadCom',
+      'أسعار تصميم مواقع الويب في المغرب من 2 000 إلى 12 000+ درهم شاملة السيو واستقطاب العملاء وصيانة شهرية شفافة.',
+    arKeywords:
+      'أسعار تصميم المواقع المغرب, تكلفة موقع إلكتروني الدار البيضاء, سيو المغرب, AssurLeadCom',
+    enTitle: 'Website Design Pricing Morocco & SEO | AssurLeadCom',
     enDescription:
-      'Transparent website design pricing in Morocco from 2,000 MAD to 12,000 MAD+ with clear monthly maintenance. Free audit within 48h.',
+      'Transparent website design pricing in Morocco from 2,000 MAD to 12,000 MAD+ with local SEO, lead generation setup, and clear maintenance.',
+    enKeywords:
+      'website design pricing Morocco, web agency prices Casablanca, SEO pricing Morocco, AssurLeadCom',
     priority: 0.9,
     changefreq: 'monthly',
     inSitemap: true,
@@ -108,15 +144,21 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/creation-site-vitrine-maroc',
     arPath: '/ar/creation-site-vitrine-maroc',
     enPath: '/en/creation-site-vitrine-maroc',
-    title: 'Création site vitrine Maroc rapide et SEO | AssurLeadCom',
+    title: 'Site vitrine Maroc, référencement, leads | AssurLeadCom',
     description:
-      'Création de site vitrine professionnel au Maroc livré en 10 à 14 jours ouvrés avec WhatsApp direct et structure SEO locale.',
-    arTitle: 'تصميم موقع تعريفي احترافي في المغرب | AssurLeadCom',
+      'Création site internet vitrine au Maroc livré en 10 à 14 jours ouvrés : référencement Google, WhatsApp direct et génération de leads.',
+    keywords:
+      'création site vitrine Maroc, création site internet Maroc, référencement Google, génération de leads, AssurLeadCom',
+    arTitle: 'تصميم موقع تعريفي في المغرب والسيو | AssurLeadCom',
     arDescription:
-      'تصميم موقع تعريفي سريع في المغرب يُسلم خلال 10 إلى 14 يوم عمل مع ربط مباشر بواتساب وبنية سيو محلية.',
-    enTitle: 'Business Website Design Morocco | AssurLeadCom',
+      'تصميم موقع تعريفي احترافي في المغرب خلال 10 إلى 14 يوم عمل مع سيو محلي وربط واتساب المباشر لاستقطاب العملاء.',
+    arKeywords:
+      'تصميم موقع تعريفي المغرب, إنشاء موقع إلكتروني المغرب, سيو محلي, استقطاب العملاء',
+    enTitle: 'Business Website Design Morocco & SEO | AssurLeadCom',
     enDescription:
-      'Professional business website in Morocco delivered in 10–14 business days with direct WhatsApp click-to-chat and local SEO architecture.',
+      'Professional business website in Morocco delivered in 10–14 business days with technical SEO, direct WhatsApp, and lead generation.',
+    enKeywords:
+      'business website Morocco, corporate web design Casablanca, local SEO, lead generation',
     priority: 0.85,
     changefreq: 'monthly',
     inSitemap: true,
@@ -125,15 +167,21 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/creation-site-ecommerce-maroc',
     arPath: '/ar/creation-site-ecommerce-maroc',
     enPath: '/en/creation-site-ecommerce-maroc',
-    title: 'Création site e-commerce Maroc performant | AssurLeadCom',
+    title: 'Site e-commerce Maroc, SEO et ventes | AssurLeadCom',
     description:
-      'Développement de boutique e-commerce au Maroc rapide sur mobile, paiement local, fiches SEO et commande WhatsApp.',
-    arTitle: 'إنشاء متجر إلكتروني سريع في المغرب | AssurLeadCom',
+      'Création site internet e-commerce au Maroc rapide sur mobile : référencement fiches produits, paiement CMI et génération de leads WhatsApp.',
+    keywords:
+      'création site e-commerce Maroc, création site internet Maroc, référencement e-commerce, génération de leads, Casablanca',
+    arTitle: 'إنشاء متجر إلكتروني المغرب والسيو | AssurLeadCom',
     arDescription:
-      'تطوير متاجر إلكترونية في المغرب سريعة على الجوال مع وسائل الدفع المحلية وصفحات سيو والطلب عبر واتساب.',
-    enTitle: 'E-Commerce Website Development Morocco | AssurLeadCom',
+      'تطوير متجر إلكتروني سريع في المغرب متوافق مع الجوال: سيو صفحات المنتجات، الدفع المحلي والطلب الفوري عبر واتساب.',
+    arKeywords:
+      'إنشاء متجر إلكتروني المغرب, تصميم متاجر الدار البيضاء, سيو المتاجر, AssurLeadCom',
+    enTitle: 'E-Commerce Website Morocco & Sales SEO | AssurLeadCom',
     enDescription:
-      'High-speed e-commerce store development in Morocco for mobile shoppers: local checkout, SEO product pages, and WhatsApp ordering.',
+      'Fast mobile e-commerce website development in Morocco: product SEO architecture, local CMI checkout, and WhatsApp order capture.',
+    enKeywords:
+      'ecommerce website Morocco, online store Casablanca, product SEO Morocco, lead generation',
     priority: 0.85,
     changefreq: 'monthly',
     inSitemap: true,
@@ -142,16 +190,22 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/referencement-seo-casablanca',
     arPath: '/ar/referencement-seo-casablanca',
     enPath: '/en/referencement-seo-casablanca',
-    title: 'SEO Casablanca & Google Maps | AssurLeadCom',
+    title: 'Référencement SEO Casablanca et Maroc | AssurLeadCom',
     description:
-      'Optimisation SEO technique et locale à Casablanca : structure sémantique, fiche Google Business Profile et suivi mensuel.',
+      'Référencement Google et SEO local à Casablanca et au Maroc : première page locale, Google Maps et génération de leads. Audit gratuit 48 h.',
+    keywords:
+      'référencement, référencement SEO Casablanca, SEO Maroc, génération de leads, Google Business Profile, AssurLeadCom',
     arTitle: 'تحسين محركات البحث سيو الدار البيضاء | AssurLeadCom',
     arDescription:
-      'تحسين السيو التقني والمحلي في الدار البيضاء: بنية دلالية نظيفة، تهيئة ملف Google Business Profile ومتابعة شهرية.',
-    enTitle: 'Local SEO Casablanca & Google Maps | AssurLeadCom',
+      'خدمات السيو وتحسين محركات البحث في الدار البيضاء والمغرب: الصفحة الأولى محلياً، خرائط جوجل واستقطاب العملاء. تدقيق مجاني 48 ساعة.',
+    arKeywords:
+      'سيو الدار البيضاء, تحسين محركات البحث المغرب, خرائط جوجل, استقطاب العملاء',
+    enTitle: 'SEO Agency Casablanca & Local Ranking | AssurLeadCom',
     enDescription:
-      'Technical and local SEO in Casablanca: semantic structure, Google Business Profile alignment, and transparent monthly reporting.',
-    priority: 0.85,
+      'Technical and local SEO in Casablanca and Morocco: first-page visibility, Google Maps alignment, and qualified lead generation. Free 48h audit.',
+    enKeywords:
+      'SEO Casablanca, SEO agency Morocco, local SEO Google Maps, lead generation Morocco',
+    priority: 0.9,
     changefreq: 'monthly',
     inSitemap: true,
   },
@@ -159,15 +213,19 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/creation-site-web-rabat',
     arPath: '/ar/creation-site-web-rabat',
     enPath: '/en/creation-site-web-rabat',
-    title: 'Création site web Rabat & SEO local | AssurLeadCom',
+    title: 'Création site internet Rabat et SEO | AssurLeadCom',
     description:
-      'Création de site web à Rabat rapide, structuré pour le SEO local et l’intégration WhatsApp. Audit gratuit sous 48 h ouvrées.',
-    arTitle: 'تصميم مواقع الويب في الرباط للمكاتب والشركات | AssurLeadCom',
+      'Création site internet à Rabat et référencement local pour cabinets et PME : vitesse mobile, WhatsApp et génération de leads. Audit gratuit 48 h.',
+    keywords:
+      'création site internet Rabat, création site internet Maroc, référencement Rabat, génération de leads, AssurLeadCom',
+    arTitle: 'تصميم مواقع الويب في الرباط والسيو | AssurLeadCom',
     arDescription:
-      'إنشاء مواقع ويب سريعة في الرباط مهيكلة للسيو المحلي وربط واتساب المباشر. تدقيق مجاني خلال 48 ساعة عمل.',
-    enTitle: 'Website Design Rabat & Local SEO | AssurLeadCom',
+      'إنشاء مواقع الويب في الرباط للشركات والمكاتب مع سيو محلي واستقطاب العملاء عبر واتساب. تدقيق مجاني خلال 48 ساعة عمل.',
+    arKeywords: 'تصميم مواقع الويب الرباط, سيو الرباط, استقطاب العملاء المغرب',
+    enTitle: 'Website Design Rabat, SEO & Lead Capture | AssurLeadCom',
     enDescription:
-      'Fast website design in Rabat built for local SEO visibility and direct WhatsApp inquiries. Free audit within 48 business hours.',
+      'Fast website design in Rabat built for Google SEO ranking, WhatsApp lead generation, and institutional credibility. Free 48h audit.',
+    enKeywords: 'website design Rabat, Rabat SEO, lead generation Morocco',
     priority: 0.8,
     changefreq: 'monthly',
     inSitemap: true,
@@ -176,15 +234,19 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/creation-site-web-marrakech',
     arPath: '/ar/creation-site-web-marrakech',
     enPath: '/en/creation-site-web-marrakech',
-    title: 'Site web Marrakech rapide & SEO | AssurLeadCom',
+    title: 'Création site internet Marrakech, SEO | AssurLeadCom',
     description:
-      'Agence création de site web à Marrakech pour hôtellerie, immobilier, santé et PME. Livraison en 10 à 14 jours ouvrés.',
-    arTitle: 'تصميم مواقع الويب في مراكش سريع ومهيأ للسيو | AssurLeadCom',
+      'Création site internet à Marrakech pour assurance Maroc, santé, immobilier et tourisme : référencement local et génération de leads 10–14 j.',
+    keywords:
+      'création site internet Marrakech, création site internet Maroc, référencement Marrakech, assurance Maroc, génération de leads',
+    arTitle: 'تصميم مواقع الويب في مراكش والسيو | AssurLeadCom',
     arDescription:
-      'وكالة تصميم مواقع الويب في مراكش لقطاعات الضيافة والعقار والصحة والشركات. التسليم خلال 10 إلى 14 يوم عمل.',
-    enTitle: 'Website Design in Marrakech: Fast & SEO | AssurLeadCom',
+      'تصميم مواقع الويب في مراكش لقطاعات التأمين والصحة والعقار والضيافة مع سيو محلي واستقطاب العملاء خلال 10 إلى 14 يوم عمل.',
+    arKeywords: 'تصميم مواقع الويب مراكش, سيو مراكش, استقطاب العملاء المغرب',
+    enTitle: 'Website Design Marrakech, SEO & Leads | AssurLeadCom',
     enDescription:
-      'Website design agency in Marrakech for hospitality, real estate, healthcare, and SMEs. Delivered in 10 to 14 business days.',
+      'Website design agency in Marrakech for insurance, clinics, real estate, and hospitality: local SEO and lead generation in 10–14 business days.',
+    enKeywords: 'website design Marrakech, Marrakech SEO, lead generation Morocco',
     priority: 0.8,
     changefreq: 'monthly',
     inSitemap: true,
@@ -193,15 +255,19 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/creation-site-web-tanger',
     arPath: '/ar/creation-site-web-tanger',
     enPath: '/en/creation-site-web-tanger',
-    title: 'Site web Tanger B2B & services | AssurLeadCom',
+    title: 'Création site internet Tanger, SEO B2B | AssurLeadCom',
     description:
-      'Conception de sites web rapides à Tanger pour entreprises B2B, logistique et services locaux avec WhatsApp intégré.',
-    arTitle: 'تصميم مواقع الويب في طنجة للشركات والخدمات | AssurLeadCom',
+      'Création site internet à Tanger pour entreprises B2B et industrie : référencement Google, WhatsApp intégré et génération de leads qualifiés.',
+    keywords:
+      'création site internet Tanger, création site internet Maroc, référencement Tanger, génération de leads B2B, AssurLeadCom',
+    arTitle: 'تصميم مواقع الويب في طنجة للشركات | AssurLeadCom',
     arDescription:
-      'تصميم مواقع سريعة في طنجة لشركات B2B واللوجستيك والخدمات المحلية مع ربط واتساب المباشر.',
-    enTitle: 'Website Design Tangier B2B & SEO | AssurLeadCom',
+      'تصميم مواقع الويب في طنجة لشركات B2B واللوجستيك والخدمات مع تحسين محركات البحث واستقطاب العملاء عبر واتساب.',
+    arKeywords: 'تصميم مواقع الويب طنجة, سيو طنجة, استقطاب العملاء B2B المغرب',
+    enTitle: 'Website Design Tangier B2B, SEO & Leads | AssurLeadCom',
     enDescription:
-      'Fast website design in Tangier for B2B companies, logistics, and local service providers with integrated WhatsApp routing.',
+      'High-speed B2B website design in Tangier for industrial, logistics, and service firms with local SEO and WhatsApp lead generation.',
+    enKeywords: 'website design Tangier, Tangier B2B SEO, lead generation Morocco',
     priority: 0.8,
     changefreq: 'monthly',
     inSitemap: true,
@@ -210,15 +276,19 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/creation-site-web-fes',
     arPath: '/ar/creation-site-web-fes',
     enPath: '/en/creation-site-web-fes',
-    title: 'Création site web Fès & SEO local | AssurLeadCom',
+    title: 'Création site internet Fès et SEO local | AssurLeadCom',
     description:
-      'Création de site web à Fès pour cabinets, artisans et PME : vitesse mobile, SEO local et formulaire court.',
-    arTitle: 'تصميم مواقع الويب في فاس باحترافية وسيو محلي | AssurLeadCom',
+      'Création site internet à Fès pour cabinets et PME : vitesse mobile, référencement local Google et génération de leads par WhatsApp et appel.',
+    keywords:
+      'création site internet Fès, création site internet Maroc, référencement Fès, génération de leads, AssurLeadCom',
+    arTitle: 'تصميم مواقع الويب في فاس والسيو | AssurLeadCom',
     arDescription:
-      'إنشاء مواقع الويب في فاس للمكاتب والحرفيين والشركات: سرعة عالية على الهاتف، سيو محلي ونموذج تواصل سريع.',
-    enTitle: 'Website Design in Fez: Fast Mobile & SEO | AssurLeadCom',
+      'إنشاء مواقع الويب في فاس للمكاتب والمهنيين والشركات: سرعة الهاتف، سيو محلي واستقطاب العملاء عبر الهاتف وواتساب.',
+    arKeywords: 'تصميم مواقع الويب فاس, سيو فاس, استقطاب العملاء المغرب',
+    enTitle: 'Website Design Fez, Mobile SEO & Leads | AssurLeadCom',
     enDescription:
-      'Professional website design in Fez for practices, craftsmen, and SMEs: fast mobile loading, local SEO, and concise lead forms.',
+      'Professional website design in Fez for practices and SMEs: fast mobile UX, local SEO visibility, and direct WhatsApp lead capture.',
+    enKeywords: 'website design Fez, Fez local SEO, lead generation Morocco',
     priority: 0.8,
     changefreq: 'monthly',
     inSitemap: true,
@@ -227,15 +297,19 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/creation-site-web-agadir',
     arPath: '/ar/creation-site-web-agadir',
     enPath: '/en/creation-site-web-agadir',
-    title: 'Site web Agadir tourisme & PME | AssurLeadCom',
+    title: 'Création site internet Agadir, SEO | AssurLeadCom',
     description:
-      'Création de site internet à Agadir : présence locale Google, parcours mobile rapide et prise de contact WhatsApp.',
-    arTitle: 'تصميم مواقع الويب في أكادير للسياحة والشركات | AssurLeadCom',
+      'Création site internet à Agadir et Souss-Massa : référencement local Google Maps, parcours mobile fluide et génération de leads WhatsApp.',
+    keywords:
+      'création site internet Agadir, création site internet Maroc, référencement Agadir, génération de leads, AssurLeadCom',
+    arTitle: 'تصميم مواقع الويب في أكادير والسيو | AssurLeadCom',
     arDescription:
-      'إنشاء موقع إلكتروني في أكادير: حضور قوي في بحث جوجل المحلي، تصفح سريع عبر الهاتف وتواصل مباشر عبر واتساب.',
-    enTitle: 'Website Design Agadir Tourism & SEO | AssurLeadCom',
+      'إنشاء مواقع الويب في أكادير وسوس ماسة: سيو محلي وخرائط جوجل وتجربة جوال سريعة لاستقطاب العملاء عبر واتساب.',
+    arKeywords: 'تصميم مواقع الويب أكادير, سيو أكادير, استقطاب العملاء المغرب',
+    enTitle: 'Website Design Agadir, Maps SEO & Leads | AssurLeadCom',
     enDescription:
-      'Website creation in Agadir built for local Google visibility, fast mobile navigation, and instant WhatsApp client contact.',
+      'Website creation in Agadir built for local Google Maps SEO, smooth mobile navigation, and fast WhatsApp lead generation.',
+    enKeywords: 'website design Agadir, Agadir local SEO, lead generation Morocco',
     priority: 0.8,
     changefreq: 'monthly',
     inSitemap: true,
@@ -244,16 +318,22 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/secteurs/assurance',
     arPath: '/ar/secteurs/assurance',
     enPath: '/en/secteurs/assurance',
-    title: 'Site web cabinet assurance Maroc & devis | AssurLeadCom',
+    title: 'Assurance Maroc : site web, SEO, leads | AssurLeadCom',
     description:
-      'Création de site web pour courtiers et agents d’assurance au Maroc : parcours devis, WhatsApp par branche et SEO local.',
-    arTitle: 'موقع لمكاتب ووسطاء التأمين في المغرب | AssurLeadCom',
+      'Assurance Maroc pour courtiers et agents : création site internet Casablanca et Maroc, référencement local et génération de leads devis auto/santé.',
+    keywords:
+      'assurance Maroc, courtier assurance Casablanca, création site internet assurance Maroc, génération de leads assurance, référencement assurance Maroc',
+    arTitle: 'تأمين المغرب: موقع وسيو واستقطاب العملاء | AssurLeadCom',
     arDescription:
-      'تصميم مواقع ويب لوسطاء ووكلاء التأمين في المغرب: مسار واضح لطلب عروض الأسعار، واتساب حسب الفرع وسيو محلي.',
-    enTitle: 'Insurance Broker Websites in Morocco | AssurLeadCom',
+      'تأمين المغرب لوكلاء ووسطاء التأمين: تصميم موقع ويب، سيو محلي بالدار البيضاء والمغرب واستقطاب عملاء تأمين السيارات والصحة.',
+    arKeywords:
+      'تأمين المغرب, وسيط تأمين الدار البيضاء, تسويق التأمين بالمغرب, استقطاب عملاء التأمين',
+    enTitle: 'Insurance Morocco: Web, SEO & Leads | AssurLeadCom',
     enDescription:
-      'Website design for insurance brokers and agents in Morocco: dedicated quote flows, WhatsApp per coverage line, and local SEO.',
-    priority: 0.8,
+      'Insurance Morocco digital systems for brokers and agents: fast website design, local Google SEO, and auto/health quote lead generation.',
+    enKeywords:
+      'insurance Morocco, Casablanca insurance broker SEO, insurance lead generation Morocco',
+    priority: 0.9,
     changefreq: 'monthly',
     inSitemap: true,
   },
@@ -261,15 +341,19 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/secteurs/cabinet-medical',
     arPath: '/ar/secteurs/cabinet-medical',
     enPath: '/en/secteurs/cabinet-medical',
-    title: 'Site web cabinet médical Maroc | AssurLeadCom',
+    title: 'Site internet cabinet médical Maroc, SEO | AssurLeadCom',
     description:
-      'Site web sobre et rapide pour médecins et cliniques au Maroc : prise de rendez-vous WhatsApp, appel direct et Google Maps.',
-    arTitle: 'تصميم موقع عيادة طبية في المغرب | AssurLeadCom',
+      'Création site internet pour médecins et cliniques au Maroc : référencement local Google Maps, prise de rendez-vous WhatsApp et génération de leads.',
+    keywords:
+      'création site internet cabinet médical Maroc, référencement médecin Casablanca, génération de leads santé Maroc, AssurLeadCom',
+    arTitle: 'موقع عيادة طبية المغرب والسيو المحلي | AssurLeadCom',
     arDescription:
-      'موقع طبي رصين وسريع للأطباء والعيادات في المغرب: حجز المواعيد عبر واتساب، اتصال مباشر وربط بخرائط جوجل.',
-    enTitle: 'Medical Practice Websites in Morocco | AssurLeadCom',
+      'تصميم موقع طبي احترافي للأطباء والعيادات في المغرب: السيو المحلي، خرائط جوجل وحجز المواعيد واستقطاب المرضى عبر واتساب.',
+    arKeywords: 'موقع عيادة طبية المغرب, سيو طبيب الدار البيضاء, حجز مواعيد واتساب',
+    enTitle: 'Medical Practice Web Design & SEO Morocco | AssurLeadCom',
     enDescription:
-      'Fast, dignified websites for doctors and clinics in Morocco: WhatsApp appointment booking, direct calls, and Google Maps.',
+      'Fast, trusted websites for doctors and clinics in Morocco: local Google Maps SEO, WhatsApp appointment booking, and patient lead generation.',
+    enKeywords: 'medical website Morocco, Casablanca clinic SEO, patient lead generation',
     priority: 0.8,
     changefreq: 'monthly',
     inSitemap: true,
@@ -278,15 +362,19 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/secteurs/avocat',
     arPath: '/ar/secteurs/avocat',
     enPath: '/en/secteurs/avocat',
-    title: 'Site web cabinet avocat Maroc | AssurLeadCom',
+    title: 'Site internet cabinet avocat Maroc, SEO | AssurLeadCom',
     description:
-      'Création de site institutionnel pour cabinets d’avocats au Maroc dans le respect déontologique et SEO local.',
-    arTitle: 'تصميم موقع مكتب محاماة في المغرب | AssurLeadCom',
+      'Création site internet institutionnel pour cabinets d’avocats au Maroc : référencement par spécialité juridique et génération de leads qualifiés.',
+    keywords:
+      'création site internet avocat Maroc, référencement cabinet avocat Casablanca, génération de leads juridique Maroc',
+    arTitle: 'تصميم موقع مكتب محاماة المغرب والسيو | AssurLeadCom',
     arDescription:
-      'تصميم مواقع مؤسساتية لمكاتب المحاماة في المغرب بما يحترم أخلاقيات المهنة مع تحسين السيو المحلي حسب التخصص.',
-    enTitle: 'Law Firm Website Design in Morocco | AssurLeadCom',
+      'تصميم موقع مؤسساتي لمكاتب المحاماة في المغرب وفق الضوابط المهنية مع السيو المحلي حسب التخصص واستقطاب الاستشارات.',
+    arKeywords: 'موقع مكتب محاماة المغرب, سيو محامي الدار البيضاء, استشارات قانونية',
+    enTitle: 'Law Firm Website Design & SEO Morocco | AssurLeadCom',
     enDescription:
-      'Institutional websites for law firms in Morocco compliant with professional standards and structured for local practice-area SEO.',
+      'Institutional websites for law firms in Morocco built to bar standards with practice-area SEO and qualified consultation leads.',
+    enKeywords: 'law firm website Morocco, Casablanca lawyer SEO, legal lead generation',
     priority: 0.8,
     changefreq: 'monthly',
     inSitemap: true,
@@ -295,15 +383,19 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/secteurs/immobilier',
     arPath: '/ar/secteurs/immobilier',
     enPath: '/en/secteurs/immobilier',
-    title: 'Site web agence immobilière Casablanca Maroc | AssurLeadCom',
+    title: 'Site web immobilier Casablanca Maroc, SEO | AssurLeadCom',
     description:
-      'Site web pour agences immobilières et promoteurs au Maroc : recherche mobile fluide, pages quartiers et contact WhatsApp.',
-    arTitle: 'تصميم موقع وكالة عقارية في المغرب | AssurLeadCom',
+      'Création site internet immobilier à Casablanca et au Maroc : référencement par quartier, fiches biens rapides et génération de leads WhatsApp.',
+    keywords:
+      'création site internet immobilier Casablanca, création site web Maroc, référencement immobilier Maroc, génération de leads immobilier',
+    arTitle: 'تصميم موقع وكالة عقارية المغرب والسيو | AssurLeadCom',
     arDescription:
-      'موقع احترافي للوكالات العقارية والمنعشين في المغرب: بحث سلس عبر الجوال، صفحات للأحياء وتواصل فوري عبر واتساب.',
-    enTitle: 'Real Estate Agency Websites in Morocco | AssurLeadCom',
+      'تصميم مواقع الوكالات العقارية والمنعشين في الدار البيضاء والمغرب: سيو الأحياء واستقطاب طلبات الزيارة عبر واتساب.',
+    arKeywords: 'موقع وكالة عقارية المغرب, سيو العقار الدار البيضاء, تسويق عقاري المغرب',
+    enTitle: 'Real Estate Web Design Casablanca, SEO | AssurLeadCom',
     enDescription:
-      'Websites for real estate agencies and developers in Morocco: smooth mobile browsing, neighborhood pages, and WhatsApp tour booking.',
+      'Websites for real estate agencies and developers in Casablanca and Morocco: neighborhood SEO, fast mobile listings, and WhatsApp lead generation.',
+    enKeywords: 'real estate website Morocco, Casablanca property SEO, real estate leads',
     priority: 0.8,
     changefreq: 'monthly',
     inSitemap: true,
@@ -312,15 +404,19 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/secteurs/restaurant',
     arPath: '/ar/secteurs/restaurant',
     enPath: '/en/secteurs/restaurant',
-    title: 'Site web restaurant Maroc & SEO | AssurLeadCom',
+    title: 'Site internet restaurant Maroc et SEO | AssurLeadCom',
     description:
-      'Création de site web pour restaurants au Maroc : menu mobile ultra-rapide, réservation WhatsApp et fiche Google Maps.',
-    arTitle: 'تصميم موقع مطعم في المغرب وربط الخرائط | AssurLeadCom',
+      'Création site internet restaurant au Maroc : menu mobile rapide, référencement Google Maps et génération de leads réservations par WhatsApp.',
+    keywords:
+      'création site internet restaurant Maroc, référencement restaurant Casablanca, Google Maps restaurant, génération de leads',
+    arTitle: 'تصميم موقع مطعم في المغرب وخرائط جوجل | AssurLeadCom',
     arDescription:
-      'إنشاء مواقع للمطاعم في المغرب: قائمة طعام سريعة التصفح على الهاتف، حجز مباشر عبر واتساب وتهيئة ملف خرائط جوجل.',
-    enTitle: 'Restaurant Website Design in Morocco | AssurLeadCom',
+      'إنشاء مواقع للمطاعم في المغرب: قائمة طعام سريعة على الجوال، سيو خرائط جوجل وحجوزات الطاولات المباشرة عبر واتساب.',
+    arKeywords: 'موقع مطعم المغرب, سيو مطعم الدار البيضاء, حجز مطعم واتساب',
+    enTitle: 'Restaurant Web Design Morocco & Maps SEO | AssurLeadCom',
     enDescription:
-      'Website design for restaurants in Morocco: ultra-fast mobile menus, direct WhatsApp table booking, and Google Maps optimization.',
+      'Restaurant website design in Morocco: ultra-fast mobile menus, local Google Maps SEO, and instant WhatsApp table reservations.',
+    enKeywords: 'restaurant website Morocco, Casablanca dining SEO, WhatsApp reservations',
     priority: 0.8,
     changefreq: 'monthly',
     inSitemap: true,
@@ -329,15 +425,19 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/realisations',
     arPath: '/ar/realisations',
     enPath: '/en/realisations',
-    title: 'Réalisations & études de cas web Maroc | AssurLeadCom',
+    title: 'Réalisations site internet Maroc et leads | AssurLeadCom',
     description:
-      'Consultez nos déploiements web et SEO local au Maroc avec suivi mesurable des demandes de devis et appels.',
-    arTitle: 'الأعمال ودراسات الحالة في المغرب | AssurLeadCom',
+      'Études de cas en création site internet Casablanca et Maroc, assurance Maroc, référencement première page et génération de leads mesurable.',
+    keywords:
+      'réalisations site internet Maroc, assurance Maroc, génération de leads, référencement Casablanca, AssurLeadCom',
+    arTitle: 'الأعمال ودراسات الحالة المغرب والعملاء | AssurLeadCom',
     arDescription:
-      'اطلع على مشاريعنا في تصميم المواقع والسيو المحلي في المغرب مع تتبع موثق للمكالمات وطلبات عروض الأسعار.',
-    enTitle: 'Portfolio & Client Case Studies Morocco | AssurLeadCom',
+      'نماذج أعمالنا في تصميم مواقع الويب بالدار البيضاء والمغرب وتأمين المغرب مع السيو المحلي وتتبع طلبات عروض الأسعار.',
+    arKeywords: 'أعمال تصميم المواقع المغرب, تأمين المغرب, دراسات حالة سيو المغرب',
+    enTitle: 'Portfolio Morocco: SEO, Insurance & Leads | AssurLeadCom',
     enDescription:
-      'Explore our web and local SEO deployments in Morocco with measurable tracking of calls, WhatsApp messages, and quote requests.',
+      'Client deployments across Casablanca and Morocco covering insurance SEO, corporate websites, and measurable WhatsApp lead generation.',
+    enKeywords: 'web design portfolio Morocco, insurance SEO case study, lead generation',
     priority: 0.75,
     changefreq: 'monthly',
     inSitemap: true,
@@ -346,16 +446,20 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/realisations/assurances-el-omrani',
     arPath: '/ar/realisations/assurances-el-omrani',
     enPath: '/en/realisations/assurances-el-omrani',
-    title: 'Étude de cas Assurances El Omrani | AssurLeadCom',
+    title: 'Assurance Maroc : cas El Omrani Casablanca | AssurLeadCom',
     description:
-      'Présentation du dispositif web, SEO local et WhatsApp conçu pour le cabinet Assurances El Omrani à Casablanca.',
-    arTitle: 'دراسة حالة مكتب التأمينات العمراني | AssurLeadCom',
+      'Étude de cas assurance Maroc à Casablanca : référencement première page Google AXA et génération de leads WhatsApp pour Assurances El Omrani.',
+    keywords:
+      'assurance Maroc, Assurances El Omrani Casablanca, assurances axa casablanca, référencement assurance Maroc, génération de leads',
+    arTitle: 'دراسة حالة تأمين المغرب: العمراني | AssurLeadCom',
     arDescription:
-      'عرض المنظومة الرقمية والسيو المحلي وربط واتساب المصممة لمكتب التأمينات العمراني في الدار البيضاء.',
-    enTitle: 'Assurances El Omrani Case Study | AssurLeadCom',
+      'مشروع تأمين المغرب بالدار البيضاء: الصفحة الأولى في جوجل ومنظومة استقطاب عملاء التأمين عبر واتساب لمكتب العمراني.',
+    arKeywords: 'تأمين المغرب, تأمينات العمراني الدار البيضاء, سيو التأمين المغرب',
+    enTitle: 'Insurance Morocco: El Omrani Case Study | AssurLeadCom',
     enDescription:
-      'Overview of the web architecture, local SEO, and WhatsApp lead flow built for Assurances El Omrani in Casablanca.',
-    priority: 0.7,
+      'Insurance Morocco case study in Casablanca: first-page Google ranking and WhatsApp quote lead generation for Assurances El Omrani.',
+    enKeywords: 'insurance Morocco case study, Assurances El Omrani, Casablanca insurance SEO',
+    priority: 0.75,
     changefreq: 'monthly',
     inSitemap: true,
   },
@@ -363,15 +467,19 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/blog',
     arPath: '/ar/blog',
     enPath: '/en/blog',
-    title: 'Blog SEO local & site web Maroc | AssurLeadCom',
+    title: 'Blog référencement, site web et leads | AssurLeadCom',
     description:
-      'Guides pratiques pour dirigeants au Maroc : coûts réels d’un site web, SEO local Casablanca et conversion WhatsApp.',
-    arTitle: 'مدونة السيو المحلي وتصميم المواقع بالمغرب | AssurLeadCom',
+      'Guides création site internet Maroc, référencement SEO Casablanca, assurance Maroc et génération de leads par AssurLeadCom.',
+    keywords:
+      'blog référencement Maroc, création site internet Casablanca, génération de leads Maroc, assurance Maroc, AssurLeadCom',
+    arTitle: 'مدونة السيو وتصميم المواقع واستقطاب العملاء | AssurLeadCom',
     arDescription:
-      'أدلة عملية لمديري الشركات في المغرب: التكلفة الحقيقية لتصميم موقع، السيو المحلي بالدار البيضاء والتحويل عبر واتساب.',
-    enTitle: 'Local SEO & Web Design Blog Morocco | AssurLeadCom',
+      'أدلة عملية في المغرب حول تكلفة تصميم المواقع، السيو المحلي بالدار البيضاء، قطاع التأمين واستقطاب العملاء عبر واتساب.',
+    arKeywords: 'مدونة سيو المغرب, تكلفة تصميم موقع, استقطاب العملاء المغرب',
+    enTitle: 'Blog: Morocco Web Design, SEO & Leads | AssurLeadCom',
     enDescription:
-      'Practical guides for business owners in Morocco: real website costs, Casablanca local SEO, and WhatsApp lead conversion.',
+      'Practical guides on Morocco website pricing, Casablanca local SEO, insurance broker growth, and WhatsApp lead generation.',
+    enKeywords: 'Morocco SEO blog, Casablanca web design costs, lead generation guides',
     priority: 0.75,
     changefreq: 'monthly',
     inSitemap: true,
@@ -380,15 +488,19 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/a-propos',
     arPath: '/ar/a-propos',
     enPath: '/en/a-propos',
-    title: 'À propos d’AssurLeadCom : méthode & agence Maroc',
+    title: 'Agence site internet Maroc et SEO | AssurLeadCom',
     description:
-      'Découvrez l’équipe, la méthode en 4 étapes et les engagements d’AssurLeadCom pour la création de sites web au Maroc.',
-    arTitle: 'عن وكالة AssurLeadCom: المنهجية والالتزامات بالمغرب',
+      'AssurLeadCom : agence spécialisée en création site internet Casablanca et Maroc, référencement Google, assurance Maroc et génération de leads.',
+    keywords:
+      'AssurLeadCom, agence création site internet Casablanca, agence SEO Maroc, génération de leads, assurance Maroc',
+    arTitle: 'عن وكالة AssurLeadCom: المواقع والسيو بالمغرب | AssurLeadCom',
     arDescription:
-      'تعرف على فريق AssurLeadCom، ومنهجية العمل في 4 خطوات، والتزاماتنا الواضحة في تصميم المواقع والسيو بالمغرب.',
-    enTitle: 'About AssurLeadCom: Method & Agency Morocco',
+      'تعرف على AssurLeadCom: وكالة متخصصة في تصميم مواقع الويب بالدار البيضاء والمغرب، السيو المحلي واستقطاب العملاء لقطاع التأمين والشركات.',
+    arKeywords: 'AssurLeadCom, وكالة تصميم مواقع المغرب, سيو الدار البيضاء, تأمين المغرب',
+    enTitle: 'About AssurLeadCom: Morocco Web & SEO | AssurLeadCom',
     enDescription:
-      'Meet the AssurLeadCom team, explore our 4-step workflow, and review our commitments for website creation across Morocco.',
+      'Meet AssurLeadCom: the Casablanca and Morocco agency engineering fast websites, local SEO visibility, and insurance & SME lead generation.',
+    enKeywords: 'About AssurLeadCom, Casablanca web agency, Morocco SEO specialists',
     priority: 0.7,
     changefreq: 'monthly',
     inSitemap: true,
@@ -397,15 +509,19 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/contact',
     arPath: '/ar/contact',
     enPath: '/en/contact',
-    title: 'Contact & audit gratuit sous 48 h ouvrées | AssurLeadCom',
+    title: 'Audit SEO gratuit 48h, site web Maroc | AssurLeadCom',
     description:
-      'Demandez votre audit gratuit sous 48 h ouvrées ou contactez AssurLeadCom directement par WhatsApp, téléphone ou formulaire court.',
-    arTitle: 'اتصل بنا وطلب تدقيق مجاني خلال 48 ساعة | AssurLeadCom',
+      'Demandez votre audit gratuit sous 48 h ouvrées : création site internet Casablanca et Maroc, référencement, assurance Maroc et génération de leads.',
+    keywords:
+      'audit SEO gratuit Casablanca, contact création site internet Maroc, devis référencement, génération de leads, assurance Maroc',
+    arTitle: 'اتصل بنا: تدقيق سيو وموقع مجاني 48 ساعة | AssurLeadCom',
     arDescription:
-      'اطلب تدقيقك المجاني خلال 48 ساعة عمل أو تواصل مع AssurLeadCom مباشرة عبر واتساب أو الهاتف أو النموذج السريع.',
-    enTitle: 'Contact & Free 48h Business Audit | AssurLeadCom',
+      'اطلب تدقيقك المجاني خلال 48 ساعة عمل لتصميم موقع ويب بالدار البيضاء والمغرب وتحسين السيو واستقطاب العملاء.',
+    arKeywords: 'تدقيق سيو مجاني المغرب, اتصل بنا تصميم مواقع الدار البيضاء, استقطاب العملاء',
+    enTitle: 'Contact & Free 48h SEO Audit Morocco | AssurLeadCom',
     enDescription:
-      'Request your free audit within 48 business hours or reach AssurLeadCom directly via WhatsApp, phone, or our short inquiry form.',
+      'Request your free 48h audit for website design in Casablanca and Morocco, local SEO ranking, insurance growth, or lead generation.',
+    enKeywords: 'free SEO audit Morocco, contact Casablanca web agency, lead generation quote',
     priority: 0.85,
     changefreq: 'monthly',
     inSitemap: true,
@@ -415,11 +531,15 @@ export const ROUTES_META: RouteMetaEntry[] = [
     arPath: '/ar/mentions-legales',
     enPath: '/en/mentions-legales',
     title: 'Mentions légales | AssurLeadCom',
-    description: 'Informations légales et éditeur du site AssurLeadCom au Maroc.',
+    description:
+      'Informations légales, éditeur et coordonnées officielles d’AssurLeadCom au Maroc.',
+    keywords: 'mentions légales AssurLeadCom, éditeur site internet Maroc, Casablanca',
     arTitle: 'الإشعارات القانونية | AssurLeadCom',
     arDescription: 'البيانات القانونية ومعلومات الناشر الرسمية الخاصة بموقع AssurLeadCom في المغرب.',
+    arKeywords: 'الإشعارات القانونية AssurLeadCom, الدار البيضاء, المغرب',
     enTitle: 'Legal Notice | AssurLeadCom',
     enDescription: 'Official legal information and publisher details for AssurLeadCom in Morocco.',
+    enKeywords: 'AssurLeadCom legal notice, Morocco web agency',
     priority: 0.4,
     changefreq: 'monthly',
     inSitemap: true,
@@ -431,12 +551,15 @@ export const ROUTES_META: RouteMetaEntry[] = [
     title: 'Politique de confidentialité (Loi 09-08) | AssurLeadCom',
     description:
       'Politique de protection des données personnelles d’AssurLeadCom conforme à la loi marocaine 09-08.',
+    keywords: 'politique de confidentialité Maroc, Loi 09-08 CNDP, AssurLeadCom',
     arTitle: 'سياسة الخصوصية وحماية البيانات 09-08 | AssurLeadCom',
     arDescription:
       'سياسة حماية المعطيات الشخصية لدى AssurLeadCom المطابقة لمقتضيات القانون المغربي رقم 09-08.',
+    arKeywords: 'سياسة الخصوصية المغرب, القانون 09-08, AssurLeadCom',
     enTitle: 'Privacy Policy (Moroccan Law 09-08) | AssurLeadCom',
     enDescription:
       'AssurLeadCom personal data protection policy compliant with Moroccan Law 09-08.',
+    enKeywords: 'AssurLeadCom privacy policy, Moroccan Law 09-08',
     priority: 0.4,
     changefreq: 'monthly',
     inSitemap: true,
@@ -447,13 +570,16 @@ export const ROUTES_META: RouteMetaEntry[] = [
     enPath: '/en/cgv',
     title: 'Conditions générales de vente | AssurLeadCom',
     description:
-      'Conditions générales de prestation, délais de livraison et maintenance d’AssurLeadCom.',
+      'Conditions générales de prestation, délais de livraison et maintenance d’AssurLeadCom au Maroc.',
+    keywords: 'conditions générales de vente AssurLeadCom, création site internet Maroc',
     arTitle: 'الشروط العامة للبيع والخدمات | AssurLeadCom',
     arDescription:
       'الشروط العامة لتقديم الخدمات وآجال التسليم والصيانة الشهرية لدى وكالة AssurLeadCom.',
-    enTitle: 'Terms & Conditions of Service | AssurLeadCom',
+    arKeywords: 'الشروط العامة للبيع AssurLeadCom, تصميم مواقع المغرب',
+    enTitle: 'Terms of Service and Delivery | AssurLeadCom',
     enDescription:
       'General terms of service, delivery timelines, and monthly maintenance policy for AssurLeadCom.',
+    enKeywords: 'AssurLeadCom terms of service, website delivery Morocco',
     priority: 0.4,
     changefreq: 'monthly',
     inSitemap: true,
@@ -462,15 +588,19 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/expertise',
     arPath: '/ar/expertise',
     enPath: '/en/expertise',
-    title: 'Expertise Web, SEO & Conversion Maroc | AssurLeadCom',
+    title: 'Expertise site web, référencement, leads | AssurLeadCom',
     description:
-      'Découvrez la pile technologique AssurLeadCom : Core Web Vitals, SEO local Maroc, WhatsApp intégré, Canvas 2D et suivi mensuel. Audit gratuit sous 48 h.',
-    arTitle: 'الخبرة التقنية والسيو والتحويل بالمغرب | AssurLeadCom',
+      'Pile technologique AssurLeadCom : Core Web Vitals, création site internet Maroc, référencement SEO, assurance Maroc et génération de leads.',
+    keywords:
+      'expertise création site internet Maroc, référencement SEO, génération de leads, Core Web Vitals, assurance Maroc',
+    arTitle: 'الخبرة التقنية والسيو واستقطاب العملاء | AssurLeadCom',
     arDescription:
-      'اكتشف التقنيات المعتمدة لدى AssurLeadCom: سرعة Core Web Vitals، السيو المحلي بالمغرب، مسارات واتساب، Canvas 2D والتتبع الشهري. تدقيق مجاني خلال 48 ساعة.',
+      'اكتشف البنية التقنية لدى AssurLeadCom: سرعة Core Web Vitals، السيو المحلي بالمغرب، تأمين المغرب واستقطاب العملاء عبر واتساب.',
+    arKeywords: 'خبرة تصميم المواقع المغرب, السيو المحلي, استقطاب العملاء, Core Web Vitals',
     enTitle: 'Web Engineering, SEO & Lead Tech | AssurLeadCom',
     enDescription:
-      'Explore AssurLeadCom’s technical stack: Core Web Vitals speed, Morocco local SEO, WhatsApp routing, 2D Canvas, and monthly tracking. Free 48h audit.',
+      'Explore AssurLeadCom engineering stack: Core Web Vitals speed, Morocco local SEO, WhatsApp lead routing, and monthly tracking.',
+    enKeywords: 'Morocco web engineering, Core Web Vitals, local SEO stack, lead generation',
     priority: 0.85,
     changefreq: 'monthly',
     inSitemap: true,
@@ -479,15 +609,18 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/ar/expertise',
     arPath: '/ar/expertise',
     enPath: '/en/expertise',
-    title: 'الخبرة التقنية والسيو والتحويل بالمغرب | AssurLeadCom',
+    title: 'الخبرة التقنية والسيو واستقطاب العملاء | AssurLeadCom',
     description:
-      'اكتشف التقنيات المعتمدة لدى AssurLeadCom: سرعة Core Web Vitals، السيو المحلي بالمغرب، مسارات واتساب، Canvas 2D والتتبع الشهري. تدقيق مجاني خلال 48 ساعة.',
-    arTitle: 'الخبرة التقنية والسيو والتحويل بالمغرب | AssurLeadCom',
+      'اكتشف البنية التقنية لدى AssurLeadCom: سرعة Core Web Vitals، السيو المحلي بالمغرب، تأمين المغرب واستقطاب العملاء عبر واتساب.',
+    keywords: 'خبرة تصميم المواقع المغرب, السيو المحلي, استقطاب العملاء, Core Web Vitals',
+    arTitle: 'الخبرة التقنية والسيو واستقطاب العملاء | AssurLeadCom',
     arDescription:
-      'اكتشف التقنيات المعتمدة لدى AssurLeadCom: سرعة Core Web Vitals، السيو المحلي بالمغرب، مسارات واتساب، Canvas 2D والتتبع الشهري. تدقيق مجاني خلال 48 ساعة.',
+      'اكتشف البنية التقنية لدى AssurLeadCom: سرعة Core Web Vitals، السيو المحلي بالمغرب، تأمين المغرب واستقطاب العملاء عبر واتساب.',
+    arKeywords: 'خبرة تصميم المواقع المغرب, السيو المحلي, استقطاب العملاء, Core Web Vitals',
     enTitle: 'Web Engineering, SEO & Lead Tech | AssurLeadCom',
     enDescription:
-      'Explore AssurLeadCom’s technical stack: Core Web Vitals speed, Morocco local SEO, WhatsApp routing, 2D Canvas, and monthly tracking. Free 48h audit.',
+      'Explore AssurLeadCom engineering stack: Core Web Vitals speed, Morocco local SEO, WhatsApp lead routing, and monthly tracking.',
+    enKeywords: 'Morocco web engineering, Core Web Vitals, local SEO stack, lead generation',
     priority: 0.8,
     changefreq: 'monthly',
     inSitemap: true,
@@ -498,13 +631,16 @@ export const ROUTES_META: RouteMetaEntry[] = [
     enPath: '/en/expertise',
     title: 'Web Engineering, SEO & Lead Tech | AssurLeadCom',
     description:
-      'Explore AssurLeadCom’s technical stack: Core Web Vitals speed, Morocco local SEO, WhatsApp routing, 2D Canvas, and monthly tracking. Free 48h audit.',
-    arTitle: 'الخبرة التقنية والسيو والتحويل بالمغرب | AssurLeadCom',
+      'Explore AssurLeadCom engineering stack: Core Web Vitals speed, Morocco local SEO, WhatsApp lead routing, and monthly tracking.',
+    keywords: 'Morocco web engineering, Core Web Vitals, local SEO stack, lead generation',
+    arTitle: 'الخبرة التقنية والسيو واستقطاب العملاء | AssurLeadCom',
     arDescription:
-      'اكتشف التقنيات المعتمدة لدى AssurLeadCom: سرعة Core Web Vitals، السيو المحلي بالمغرب، مسارات واتساب، Canvas 2D والتتبع الشهري. تدقيق مجاني خلال 48 ساعة.',
+      'اكتشف البنية التقنية لدى AssurLeadCom: سرعة Core Web Vitals، السيو المحلي بالمغرب، تأمين المغرب واستقطاب العملاء عبر واتساب.',
+    arKeywords: 'خبرة تصميم المواقع المغرب, السيو المحلي, استقطاب العملاء, Core Web Vitals',
     enTitle: 'Web Engineering, SEO & Lead Tech | AssurLeadCom',
     enDescription:
-      'Explore AssurLeadCom’s technical stack: Core Web Vitals speed, Morocco local SEO, WhatsApp routing, 2D Canvas, and monthly tracking. Free 48h audit.',
+      'Explore AssurLeadCom engineering stack: Core Web Vitals speed, Morocco local SEO, WhatsApp lead routing, and monthly tracking.',
+    enKeywords: 'Morocco web engineering, Core Web Vitals, local SEO stack, lead generation',
     priority: 0.8,
     changefreq: 'monthly',
     inSitemap: true,
@@ -513,15 +649,18 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/expertise/core-web-vitals',
     arPath: '/ar/expertise/core-web-vitals',
     enPath: '/en/expertise/core-web-vitals',
-    title: 'Web Performant & Core Web Vitals Maroc | AssurLeadCom',
+    title: 'Core Web Vitals et création site Maroc | AssurLeadCom',
     description:
-      'Architecture statique rapide : LCP < 2,5 s, CLS < 0,1, polices auto-hébergées et images optimisées sur mobile au Maroc. Audit gratuit sous 48 h.',
+      'Création site internet Casablanca et Maroc ultra-rapide : LCP < 2,5 s, CLS < 0,1 et référencement mobile optimisé pour générer plus de leads.',
+    keywords: 'Core Web Vitals Maroc, création site internet rapide Casablanca, référencement mobile',
     arTitle: 'أداء الويب ومعايير Core Web Vitals | AssurLeadCom',
     arDescription:
-      'بنية مواقع سريعة في المغرب: تحميل فوري على الجوال LCP < 2.5s، ثبات التصميم CLS < 0.1 وخطوط مستضافة محلياً. تدقيق مجاني خلال 48 ساعة عمل.',
+      'بنية مواقع سريعة في المغرب: تحميل فوري على الجوال LCP < 2.5s وثبات التصميم CLS < 0.1 لتحسين السيو واستقطاب العملاء.',
+    arKeywords: 'سرعة المواقع المغرب, Core Web Vitals, سيو الهاتف الدار البيضاء',
     enTitle: 'High-Speed Web & Core Web Vitals | AssurLeadCom',
     enDescription:
-      'Static pre-rendered architecture in Morocco: LCP < 2.5s, CLS < 0.1, self-hosted fonts, and fast mobile loading. Free audit within 48 business hours.',
+      'Static pre-rendered websites in Morocco: LCP < 2.5s, CLS < 0.1, self-hosted fonts, and high mobile conversion speed.',
+    enKeywords: 'Core Web Vitals Morocco, fast websites Casablanca, technical SEO speed',
     priority: 0.8,
     changefreq: 'monthly',
     inSitemap: true,
@@ -532,13 +671,16 @@ export const ROUTES_META: RouteMetaEntry[] = [
     enPath: '/en/expertise/core-web-vitals',
     title: 'أداء الويب ومعايير Core Web Vitals | AssurLeadCom',
     description:
-      'بنية مواقع سريعة في المغرب: تحميل فوري على الجوال LCP < 2.5s، ثبات التصميم CLS < 0.1 وخطوط مستضافة محلياً. تدقيق مجاني خلال 48 ساعة عمل.',
+      'بنية مواقع سريعة في المغرب: تحميل فوري على الجوال LCP < 2.5s وثبات التصميم CLS < 0.1 لتحسين السيو واستقطاب العملاء.',
+    keywords: 'سرعة المواقع المغرب, Core Web Vitals, سيو الهاتف الدار البيضاء',
     arTitle: 'أداء الويب ومعايير Core Web Vitals | AssurLeadCom',
     arDescription:
-      'بنية مواقع سريعة في المغرب: تحميل فوري على الجوال LCP < 2.5s، ثبات التصميم CLS < 0.1 وخطوط مستضافة محلياً. تدقيق مجاني خلال 48 ساعة عمل.',
+      'بنية مواقع سريعة في المغرب: تحميل فوري على الجوال LCP < 2.5s وثبات التصميم CLS < 0.1 لتحسين السيو واستقطاب العملاء.',
+    arKeywords: 'سرعة المواقع المغرب, Core Web Vitals, سيو الهاتف الدار البيضاء',
     enTitle: 'High-Speed Web & Core Web Vitals | AssurLeadCom',
     enDescription:
-      'Static pre-rendered architecture in Morocco: LCP < 2.5s, CLS < 0.1, self-hosted fonts, and fast mobile loading. Free audit within 48 business hours.',
+      'Static pre-rendered websites in Morocco: LCP < 2.5s, CLS < 0.1, self-hosted fonts, and high mobile conversion speed.',
+    enKeywords: 'Core Web Vitals Morocco, fast websites Casablanca, technical SEO speed',
     priority: 0.75,
     changefreq: 'monthly',
     inSitemap: true,
@@ -549,13 +691,16 @@ export const ROUTES_META: RouteMetaEntry[] = [
     enPath: '/en/expertise/core-web-vitals',
     title: 'High-Speed Web & Core Web Vitals | AssurLeadCom',
     description:
-      'Static pre-rendered architecture in Morocco: LCP < 2.5s, CLS < 0.1, self-hosted fonts, and fast mobile loading. Free audit within 48 business hours.',
+      'Static pre-rendered websites in Morocco: LCP < 2.5s, CLS < 0.1, self-hosted fonts, and high mobile conversion speed.',
+    keywords: 'Core Web Vitals Morocco, fast websites Casablanca, technical SEO speed',
     arTitle: 'أداء الويب ومعايير Core Web Vitals | AssurLeadCom',
     arDescription:
-      'بنية مواقع سريعة في المغرب: تحميل فوري على الجوال LCP < 2.5s، ثبات التصميم CLS < 0.1 وخطوط مستضافة محلياً. تدقيق مجاني خلال 48 ساعة عمل.',
+      'بنية مواقع سريعة في المغرب: تحميل فوري على الجوال LCP < 2.5s وثبات التصميم CLS < 0.1 لتحسين السيو واستقطاب العملاء.',
+    arKeywords: 'سرعة المواقع المغرب, Core Web Vitals, سيو الهاتف الدار البيضاء',
     enTitle: 'High-Speed Web & Core Web Vitals | AssurLeadCom',
     enDescription:
-      'Static pre-rendered architecture in Morocco: LCP < 2.5s, CLS < 0.1, self-hosted fonts, and fast mobile loading. Free audit within 48 business hours.',
+      'Static pre-rendered websites in Morocco: LCP < 2.5s, CLS < 0.1, self-hosted fonts, and high mobile conversion speed.',
+    enKeywords: 'Core Web Vitals Morocco, fast websites Casablanca, technical SEO speed',
     priority: 0.75,
     changefreq: 'monthly',
     inSitemap: true,
@@ -564,15 +709,18 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/expertise/seo-local-google-maps',
     arPath: '/ar/expertise/seo-local-google-maps',
     enPath: '/en/expertise/seo-local-google-maps',
-    title: 'SEO Local & Google Maps au Maroc | AssurLeadCom',
+    title: 'Référencement local et Google Maps Maroc | AssurLeadCom',
     description:
-      'Structure Schema.org, URLs propres et fiche Google Business Profile alignée — objectif : première page locale, suivi mensuel. Audit gratuit sous 48 h.',
+      'Référencement local au Maroc, balisage Schema.org et Google Business Profile pour positionner votre site en première page et générer des leads.',
+    keywords: 'référencement local Maroc, Google Maps Casablanca, Schema.org SEO, génération de leads',
     arTitle: 'السيو المحلي وخرائط جوجل في المغرب | AssurLeadCom',
     arDescription:
-      'ترميز Schema.org، روابط نظيفة ومواءمة Google Business Profile — الهدف: الصفحة الأولى محلياً مع متابعة شهرية. تدقيق مجاني خلال 48 ساعة عمل.',
+      'ترميز Schema.org، روابط نظيفة ومواءمة Google Business Profile لتحقيق الصفحة الأولى محلياً واستقطاب العملاء في المغرب.',
+    arKeywords: 'السيو المحلي المغرب, خرائط جوجل الدار البيضاء, الصفحة الأولى جوجل',
     enTitle: 'Local SEO & Google Maps Morocco | AssurLeadCom',
     enDescription:
-      'Clean Schema.org markup, extensionless URLs, and Google Business Profile alignment — goal: local first page with monthly tracking. Free 48h audit.',
+      'Clean Schema.org markup, semantic URLs, and Google Business Profile alignment for first-page local visibility and leads in Morocco.',
+    enKeywords: 'local SEO Morocco, Google Maps Casablanca, Schema markup Morocco',
     priority: 0.8,
     changefreq: 'monthly',
     inSitemap: true,
@@ -583,13 +731,16 @@ export const ROUTES_META: RouteMetaEntry[] = [
     enPath: '/en/expertise/seo-local-google-maps',
     title: 'السيو المحلي وخرائط جوجل في المغرب | AssurLeadCom',
     description:
-      'ترميز Schema.org، روابط نظيفة ومواءمة Google Business Profile — الهدف: الصفحة الأولى محلياً مع متابعة شهرية. تدقيق مجاني خلال 48 ساعة عمل.',
+      'ترميز Schema.org، روابط نظيفة ومواءمة Google Business Profile لتحقيق الصفحة الأولى محلياً واستقطاب العملاء في المغرب.',
+    keywords: 'السيو المحلي المغرب, خرائط جوجل الدار البيضاء, الصفحة الأولى جوجل',
     arTitle: 'السيو المحلي وخرائط جوجل في المغرب | AssurLeadCom',
     arDescription:
-      'ترميز Schema.org، روابط نظيفة ومواءمة Google Business Profile — الهدف: الصفحة الأولى محلياً مع متابعة شهرية. تدقيق مجاني خلال 48 ساعة عمل.',
+      'ترميز Schema.org، روابط نظيفة ومواءمة Google Business Profile لتحقيق الصفحة الأولى محلياً واستقطاب العملاء في المغرب.',
+    arKeywords: 'السيو المحلي المغرب, خرائط جوجل الدار البيضاء, الصفحة الأولى جوجل',
     enTitle: 'Local SEO & Google Maps Morocco | AssurLeadCom',
     enDescription:
-      'Clean Schema.org markup, extensionless URLs, and Google Business Profile alignment — goal: local first page with monthly tracking. Free 48h audit.',
+      'Clean Schema.org markup, semantic URLs, and Google Business Profile alignment for first-page local visibility and leads in Morocco.',
+    enKeywords: 'local SEO Morocco, Google Maps Casablanca, Schema markup Morocco',
     priority: 0.75,
     changefreq: 'monthly',
     inSitemap: true,
@@ -600,13 +751,16 @@ export const ROUTES_META: RouteMetaEntry[] = [
     enPath: '/en/expertise/seo-local-google-maps',
     title: 'Local SEO & Google Maps Morocco | AssurLeadCom',
     description:
-      'Clean Schema.org markup, extensionless URLs, and Google Business Profile alignment — goal: local first page with monthly tracking. Free 48h audit.',
+      'Clean Schema.org markup, semantic URLs, and Google Business Profile alignment for first-page local visibility and leads in Morocco.',
+    keywords: 'local SEO Morocco, Google Maps Casablanca, Schema markup Morocco',
     arTitle: 'السيو المحلي وخرائط جوجل في المغرب | AssurLeadCom',
     arDescription:
-      'ترميز Schema.org، روابط نظيفة ومواءمة Google Business Profile — الهدف: الصفحة الأولى محلياً مع متابعة شهرية. تدقيق مجاني خلال 48 ساعة عمل.',
+      'ترميز Schema.org، روابط نظيفة ومواءمة Google Business Profile لتحقيق الصفحة الأولى محلياً واستقطاب العملاء في المغرب.',
+    arKeywords: 'السيو المحلي المغرب, خرائط جوجل الدار البيضاء, الصفحة الأولى جوجل',
     enTitle: 'Local SEO & Google Maps Morocco | AssurLeadCom',
     enDescription:
-      'Clean Schema.org markup, extensionless URLs, and Google Business Profile alignment — goal: local first page with monthly tracking. Free 48h audit.',
+      'Clean Schema.org markup, semantic URLs, and Google Business Profile alignment for first-page local visibility and leads in Morocco.',
+    enKeywords: 'local SEO Morocco, Google Maps Casablanca, Schema markup Morocco',
     priority: 0.75,
     changefreq: 'monthly',
     inSitemap: true,
@@ -615,15 +769,18 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/expertise/tunnels-whatsapp-appels',
     arPath: '/ar/expertise/tunnels-whatsapp-appels',
     enPath: '/en/expertise/tunnels-whatsapp-appels',
-    title: 'Tunnels WhatsApp & Appels Directs | AssurLeadCom',
+    title: 'Génération de leads WhatsApp au Maroc | AssurLeadCom',
     description:
-      'Boutons WhatsApp pré-remplis par service, liens d’appel directs et formulaires courts conformes Loi 09-08 pour convertir vos visiteurs au Maroc.',
-    arTitle: 'مسارات واتساب والمكالمات المباشرة | AssurLeadCom',
+      'Génération de leads par tunnels WhatsApp pré-remplis, appels directs et formulaires courts Loi 09-08 pour assurance Maroc et entreprises.',
+    keywords: 'génération de leads Maroc, tunnel WhatsApp, leads assurance Maroc, conversion site internet',
+    arTitle: 'استقطاب العملاء ومسارات واتساب بالمغرب | AssurLeadCom',
     arDescription:
-      'أزرار واتساب معبأة مسبقاً لكل خدمة، اتصال هاتفي مباشر ونماذج قصيرة مطابقة للقانون 09-08 لتحويل زوار موقعك في المغرب.',
-    enTitle: 'WhatsApp & Direct Call Conversion | AssurLeadCom',
+      'أزرار واتساب معبأة مسبقاً لكل خدمة، اتصال هاتفي مباشر ونماذج قصيرة مطابقة للقانون 09-08 لرفع معدل استقطاب العملاء.',
+    arKeywords: 'استقطاب العملاء واتساب, تحويل زوار الموقع المغرب, تأمين المغرب',
+    enTitle: 'WhatsApp & Direct Call Lead Generation | AssurLeadCom',
     enDescription:
-      'Pre-filled WhatsApp buttons per service, direct tel: click-to-call, and short Law 09-08 compliant forms built to convert visitors across Morocco.',
+      'Pre-filled WhatsApp buttons per service, direct phone click-to-call, and short Law 09-08 forms built to capture leads across Morocco.',
+    enKeywords: 'WhatsApp lead generation Morocco, call conversion UX, insurance lead capture',
     priority: 0.8,
     changefreq: 'monthly',
     inSitemap: true,
@@ -632,15 +789,18 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/ar/expertise/tunnels-whatsapp-appels',
     arPath: '/ar/expertise/tunnels-whatsapp-appels',
     enPath: '/en/expertise/tunnels-whatsapp-appels',
-    title: 'مسارات واتساب والمكالمات المباشرة | AssurLeadCom',
+    title: 'استقطاب العملاء ومسارات واتساب بالمغرب | AssurLeadCom',
     description:
-      'أزرار واتساب معبأة مسبقاً لكل خدمة، اتصال هاتفي مباشر ونماذج قصيرة مطابقة للقانون 09-08 لتحويل زوار موقعك في المغرب.',
-    arTitle: 'مسارات واتساب والمكالمات المباشرة | AssurLeadCom',
+      'أزرار واتساب معبأة مسبقاً لكل خدمة، اتصال هاتفي مباشر ونماذج قصيرة مطابقة للقانون 09-08 لرفع معدل استقطاب العملاء.',
+    keywords: 'استقطاب العملاء واتساب, تحويل زوار الموقع المغرب, تأمين المغرب',
+    arTitle: 'استقطاب العملاء ومسارات واتساب بالمغرب | AssurLeadCom',
     arDescription:
-      'أزرار واتساب معبأة مسبقاً لكل خدمة، اتصال هاتفي مباشر ونماذج قصيرة مطابقة للقانون 09-08 لتحويل زوار موقعك في المغرب.',
-    enTitle: 'WhatsApp & Direct Call Conversion | AssurLeadCom',
+      'أزرار واتساب معبأة مسبقاً لكل خدمة، اتصال هاتفي مباشر ونماذج قصيرة مطابقة للقانون 09-08 لرفع معدل استقطاب العملاء.',
+    arKeywords: 'استقطاب العملاء واتساب, تحويل زوار الموقع المغرب, تأمين المغرب',
+    enTitle: 'WhatsApp & Direct Call Lead Generation | AssurLeadCom',
     enDescription:
-      'Pre-filled WhatsApp buttons per service, direct tel: click-to-call, and short Law 09-08 compliant forms built to convert visitors across Morocco.',
+      'Pre-filled WhatsApp buttons per service, direct phone click-to-call, and short Law 09-08 forms built to capture leads across Morocco.',
+    enKeywords: 'WhatsApp lead generation Morocco, call conversion UX, insurance lead capture',
     priority: 0.75,
     changefreq: 'monthly',
     inSitemap: true,
@@ -649,15 +809,18 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/en/expertise/tunnels-whatsapp-appels',
     arPath: '/ar/expertise/tunnels-whatsapp-appels',
     enPath: '/en/expertise/tunnels-whatsapp-appels',
-    title: 'WhatsApp & Direct Call Conversion | AssurLeadCom',
+    title: 'WhatsApp & Direct Call Lead Generation | AssurLeadCom',
     description:
-      'Pre-filled WhatsApp buttons per service, direct tel: click-to-call, and short Law 09-08 compliant forms built to convert visitors across Morocco.',
-    arTitle: 'مسارات واتساب والمكالمات المباشرة | AssurLeadCom',
+      'Pre-filled WhatsApp buttons per service, direct phone click-to-call, and short Law 09-08 forms built to capture leads across Morocco.',
+    keywords: 'WhatsApp lead generation Morocco, call conversion UX, insurance lead capture',
+    arTitle: 'استقطاب العملاء ومسارات واتساب بالمغرب | AssurLeadCom',
     arDescription:
-      'أزرار واتساب معبأة مسبقاً لكل خدمة، اتصال هاتفي مباشر ونماذج قصيرة مطابقة للقانون 09-08 لتحويل زوار موقعك في المغرب.',
-    enTitle: 'WhatsApp & Direct Call Conversion | AssurLeadCom',
+      'أزرار واتساب معبأة مسبقاً لكل خدمة، اتصال هاتفي مباشر ونماذج قصيرة مطابقة للقانون 09-08 لرفع معدل استقطاب العملاء.',
+    arKeywords: 'استقطاب العملاء واتساب, تحويل زوار الموقع المغرب, تأمين المغرب',
+    enTitle: 'WhatsApp & Direct Call Lead Generation | AssurLeadCom',
     enDescription:
-      'Pre-filled WhatsApp buttons per service, direct tel: click-to-call, and short Law 09-08 compliant forms built to convert visitors across Morocco.',
+      'Pre-filled WhatsApp buttons per service, direct phone click-to-call, and short Law 09-08 forms built to capture leads across Morocco.',
+    enKeywords: 'WhatsApp lead generation Morocco, call conversion UX, insurance lead capture',
     priority: 0.75,
     changefreq: 'monthly',
     inSitemap: true,
@@ -666,15 +829,18 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/expertise/design-conceptuel-canvas-2d',
     arPath: '/ar/expertise/design-conceptuel-canvas-2d',
     enPath: '/en/expertise/design-conceptuel-canvas-2d',
-    title: 'Design Conceptuel & Canvas 2D Léger | AssurLeadCom',
+    title: 'Design conceptuel site web Canvas 2D | AssurLeadCom',
     description:
-      'Identité visuelle sombre, motifs Zellige et sphères d’obsidienne en Canvas 2D léger, fluides sur mobile sans préchargeur ni WebGL lourd.',
+      'Design web sur mesure au Maroc en Canvas 2D léger et motifs Zellige, fluide sur mobile sans ralentir votre référencement Google.',
+    keywords: 'design site internet Maroc, UI/UX Casablanca, Canvas 2D SEO, AssurLeadCom',
     arTitle: 'التصميم المفاهيمي و Canvas 2D الخفيف | AssurLeadCom',
     arDescription:
-      'هوية بصرية داكنة وزخارف زليج تفاعلية وكرات الأوبسيديان بتقنية Canvas 2D الخفيفة والانسيابية على الجوال دون WebGL ثقيل.',
+      'هوية بصرية داكنة وزخارف زليج تفاعلية بتقنية Canvas 2D الخفيفة والانسيابية على الجوال دون التأثير على سرعة السيو.',
+    arKeywords: 'تصميم واجهات المواقع المغرب, Canvas 2D, زخارف زليج تفاعلية',
     enTitle: 'Conceptual UI & Lightweight 2D Canvas | AssurLeadCom',
     enDescription:
-      'Dark obsidian identity, Zellige lattices, and interactive wave spheres built in lightweight 2D Canvas — smooth on mobile without heavy WebGL.',
+      'Dark obsidian identity, Zellige lattices, and interactive wave spheres built in lightweight 2D Canvas without slowing mobile SEO.',
+    enKeywords: 'custom web design Morocco, 2D Canvas UI, mobile UX Casablanca',
     priority: 0.8,
     changefreq: 'monthly',
     inSitemap: true,
@@ -685,13 +851,16 @@ export const ROUTES_META: RouteMetaEntry[] = [
     enPath: '/en/expertise/design-conceptuel-canvas-2d',
     title: 'التصميم المفاهيمي و Canvas 2D الخفيف | AssurLeadCom',
     description:
-      'هوية بصرية داكنة وزخارف زليج تفاعلية وكرات الأوبسيديان بتقنية Canvas 2D الخفيفة والانسيابية على الجوال دون WebGL ثقيل.',
+      'هوية بصرية داكنة وزخارف زليج تفاعلية بتقنية Canvas 2D الخفيفة والانسيابية على الجوال دون التأثير على سرعة السيو.',
+    keywords: 'تصميم واجهات المواقع المغرب, Canvas 2D, زخارف زليج تفاعلية',
     arTitle: 'التصميم المفاهيمي و Canvas 2D الخفيف | AssurLeadCom',
     arDescription:
-      'هوية بصرية داكنة وزخارف زليج تفاعلية وكرات الأوبسيديان بتقنية Canvas 2D الخفيفة والانسيابية على الجوال دون WebGL ثقيل.',
+      'هوية بصرية داكنة وزخارف زليج تفاعلية بتقنية Canvas 2D الخفيفة والانسيابية على الجوال دون التأثير على سرعة السيو.',
+    arKeywords: 'تصميم واجهات المواقع المغرب, Canvas 2D, زخارف زليج تفاعلية',
     enTitle: 'Conceptual UI & Lightweight 2D Canvas | AssurLeadCom',
     enDescription:
-      'Dark obsidian identity, Zellige lattices, and interactive wave spheres built in lightweight 2D Canvas — smooth on mobile without heavy WebGL.',
+      'Dark obsidian identity, Zellige lattices, and interactive wave spheres built in lightweight 2D Canvas without slowing mobile SEO.',
+    enKeywords: 'custom web design Morocco, 2D Canvas UI, mobile UX Casablanca',
     priority: 0.75,
     changefreq: 'monthly',
     inSitemap: true,
@@ -701,14 +870,17 @@ export const ROUTES_META: RouteMetaEntry[] = [
     arPath: '/ar/expertise/design-conceptuel-canvas-2d',
     enPath: '/en/expertise/design-conceptuel-canvas-2d',
     title: 'Conceptual UI & Lightweight 2D Canvas | AssurLeadCom',
-    enDescription:
-      'Dark obsidian identity, Zellige lattices, and interactive wave spheres built in lightweight 2D Canvas — smooth on mobile without heavy WebGL.',
     description:
-      'Dark obsidian identity, Zellige lattices, and interactive wave spheres built in lightweight 2D Canvas — smooth on mobile without heavy WebGL.',
+      'Dark obsidian identity, Zellige lattices, and interactive wave spheres built in lightweight 2D Canvas without slowing mobile SEO.',
+    keywords: 'custom web design Morocco, 2D Canvas UI, mobile UX Casablanca',
     arTitle: 'التصميم المفاهيمي و Canvas 2D الخفيف | AssurLeadCom',
     arDescription:
-      'هوية بصرية داكنة وزخارف زليج تفاعلية وكرات الأوبسيديان بتقنية Canvas 2D الخفيفة والانسيابية على الجوال دون WebGL ثقيل.',
+      'هوية بصرية داكنة وزخارف زليج تفاعلية بتقنية Canvas 2D الخفيفة والانسيابية على الجوال دون التأثير على سرعة السيو.',
+    arKeywords: 'تصميم واجهات المواقع المغرب, Canvas 2D, زخارف زليج تفاعلية',
     enTitle: 'Conceptual UI & Lightweight 2D Canvas | AssurLeadCom',
+    enDescription:
+      'Dark obsidian identity, Zellige lattices, and interactive wave spheres built in lightweight 2D Canvas without slowing mobile SEO.',
+    enKeywords: 'custom web design Morocco, 2D Canvas UI, mobile UX Casablanca',
     priority: 0.75,
     changefreq: 'monthly',
     inSitemap: true,
@@ -717,15 +889,18 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/expertise/accessibilite-multilingue',
     arPath: '/ar/expertise/accessibilite-multilingue',
     enPath: '/en/expertise/accessibilite-multilingue',
-    title: 'Accessibilité AA & SEO Multilingue URL | AssurLeadCom',
+    title: 'SEO multilingue FR AR EN et WCAG AA | AssurLeadCom',
     description:
-      'Contrastes AA lisibles, navigation clavier complète et URLs séparées en français, arabe RTL (/ar) et anglais (/en) avec balises hreflang exactes.',
+      'Création site internet multilingue au Maroc avec URLs indexables FR, AR RTL (/ar) et EN (/en), balises hreflang exactes et accessibilité AA.',
+    keywords: 'SEO multilingue Maroc, création site arabe français, balises hreflang, accessibilité AA',
     arTitle: 'سهولة الوصول AA وتعدد اللغات بالروابط | AssurLeadCom',
     arDescription:
-      'تباين لوني AA، تنقل كامل بلوحة المفاتيح وروابط مستقلة بالعربية RTL (/ar) والفرنسية والإنجليزية مع وسوم hreflang دقيقة.',
+      'تباين لوني AA وروابط مستقلة بالعربية RTL (/ar) والفرنسية والإنجليزية مع وسوم hreflang دقيقة لتصدر البحث بثلاث لغات.',
+    arKeywords: 'سيو متعدد اللغات المغرب, تصميم موقع عربي فرنسي, وسوم hreflang',
     enTitle: 'AA Accessibility & Multilingual URLs | AssurLeadCom',
     enDescription:
-      'WCAG AA contrast, full keyboard support, and dedicated SEO URLs in French, Arabic RTL (/ar), and English (/en) with strict hreflang alternates.',
+      'WCAG AA contrast, keyboard navigation, and dedicated indexable SEO URLs in French, Arabic RTL (/ar), and English (/en) with hreflang.',
+    enKeywords: 'multilingual SEO Morocco, hreflang implementation, WCAG AA web design',
     priority: 0.8,
     changefreq: 'monthly',
     inSitemap: true,
@@ -736,13 +911,16 @@ export const ROUTES_META: RouteMetaEntry[] = [
     enPath: '/en/expertise/accessibilite-multilingue',
     title: 'سهولة الوصول AA وتعدد اللغات بالروابط | AssurLeadCom',
     description:
-      'تباين لوني AA، تنقل كامل بلوحة المفاتيح وروابط مستقلة بالعربية RTL (/ar) والفرنسية والإنجليزية مع وسوم hreflang دقيقة.',
+      'تباين لوني AA وروابط مستقلة بالعربية RTL (/ar) والفرنسية والإنجليزية مع وسوم hreflang دقيقة لتصدر البحث بثلاث لغات.',
+    keywords: 'سيو متعدد اللغات المغرب, تصميم موقع عربي فرنسي, وسوم hreflang',
     arTitle: 'سهولة الوصول AA وتعدد اللغات بالروابط | AssurLeadCom',
     arDescription:
-      'تباين لوني AA، تنقل كامل بلوحة المفاتيح وروابط مستقلة بالعربية RTL (/ar) والفرنسية والإنجليزية مع وسوم hreflang دقيقة.',
+      'تباين لوني AA وروابط مستقلة بالعربية RTL (/ar) والفرنسية والإنجليزية مع وسوم hreflang دقيقة لتصدر البحث بثلاث لغات.',
+    arKeywords: 'سيو متعدد اللغات المغرب, تصميم موقع عربي فرنسي, وسوم hreflang',
     enTitle: 'AA Accessibility & Multilingual URLs | AssurLeadCom',
     enDescription:
-      'WCAG AA contrast, full keyboard support, and dedicated SEO URLs in French, Arabic RTL (/ar), and English (/en) with strict hreflang alternates.',
+      'WCAG AA contrast, keyboard navigation, and dedicated indexable SEO URLs in French, Arabic RTL (/ar), and English (/en) with hreflang.',
+    enKeywords: 'multilingual SEO Morocco, hreflang implementation, WCAG AA web design',
     priority: 0.75,
     changefreq: 'monthly',
     inSitemap: true,
@@ -753,13 +931,16 @@ export const ROUTES_META: RouteMetaEntry[] = [
     enPath: '/en/expertise/accessibilite-multilingue',
     title: 'AA Accessibility & Multilingual URLs | AssurLeadCom',
     description:
-      'WCAG AA contrast, full keyboard support, and dedicated SEO URLs in French, Arabic RTL (/ar), and English (/en) with strict hreflang alternates.',
+      'WCAG AA contrast, keyboard navigation, and dedicated indexable SEO URLs in French, Arabic RTL (/ar), and English (/en) with hreflang.',
+    keywords: 'multilingual SEO Morocco, hreflang implementation, WCAG AA web design',
     arTitle: 'سهولة الوصول AA وتعدد اللغات بالروابط | AssurLeadCom',
     arDescription:
-      'تباين لوني AA، تنقل كامل بلوحة المفاتيح وروابط مستقلة بالعربية RTL (/ar) والفرنسية والإنجليزية مع وسوم hreflang دقيقة.',
+      'تباين لوني AA وروابط مستقلة بالعربية RTL (/ar) والفرنسية والإنجليزية مع وسوم hreflang دقيقة لتصدر البحث بثلاث لغات.',
+    arKeywords: 'سيو متعدد اللغات المغرب, تصميم موقع عربي فرنسي, وسوم hreflang',
     enTitle: 'AA Accessibility & Multilingual URLs | AssurLeadCom',
     enDescription:
-      'WCAG AA contrast, full keyboard support, and dedicated SEO URLs in French, Arabic RTL (/ar), and English (/en) with strict hreflang alternates.',
+      'WCAG AA contrast, keyboard navigation, and dedicated indexable SEO URLs in French, Arabic RTL (/ar), and English (/en) with hreflang.',
+    enKeywords: 'multilingual SEO Morocco, hreflang implementation, WCAG AA web design',
     priority: 0.75,
     changefreq: 'monthly',
     inSitemap: true,
@@ -768,15 +949,18 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/expertise/tracking-pilotage-continu',
     arPath: '/ar/expertise/tracking-pilotage-continu',
     enPath: '/en/expertise/tracking-pilotage-continu',
-    title: 'Tracking GA4 & Pilotage Mensuel | AssurLeadCom',
+    title: 'Tracking GA4 et pilotage leads Maroc | AssurLeadCom',
     description:
-      'Mesure transparente des clics WhatsApp, appels téléphoniques et formulaires sous consentement Loi 09-08, avec suivi mensuel clair.',
-    arTitle: 'تتبع GA4 والقيادة الشهرية للنتائج | AssurLeadCom',
+      'Mesure des leads, appels et clics WhatsApp sous Loi 09-08 et suivi mensuel de votre référencement Google au Maroc.',
+    keywords: 'tracking GA4 Maroc, suivi génération de leads, pilotage référencement SEO, Loi 09-08',
+    arTitle: 'تتبع GA4 وقيادة استقطاب العملاء | AssurLeadCom',
     arDescription:
-      'قياس شفاف لنقرات واتساب والمكالمات الهاتفية وإرسال النماذج وفق موافقة القانون 09-08 مع تقارير ومتابعة شهرية واضحة.',
-    enTitle: 'GA4 Tracking & Monthly Optimization | AssurLeadCom',
+      'قياس شفاف لنقرات واتساب والمكالمات والنماذج وفق القانون 09-08 مع تقارير شهرية لتحسين السيو واستقطاب العملاء.',
+    arKeywords: 'تتبع GA4 المغرب, قياس استقطاب العملاء, تقارير السيو الشهرية',
+    enTitle: 'GA4 Tracking & Lead Optimization | AssurLeadCom',
     enDescription:
-      'Transparent measurement of WhatsApp clicks, phone calls, and form leads under Law 09-08 consent, paired with clear monthly performance reporting.',
+      'Transparent measurement of WhatsApp clicks, phone calls, and quote leads under Law 09-08 consent with monthly SEO reporting.',
+    enKeywords: 'GA4 conversion tracking Morocco, SEO reporting, lead generation analytics',
     priority: 0.8,
     changefreq: 'monthly',
     inSitemap: true,
@@ -785,15 +969,18 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/ar/expertise/tracking-pilotage-continu',
     arPath: '/ar/expertise/tracking-pilotage-continu',
     enPath: '/en/expertise/tracking-pilotage-continu',
-    title: 'تتبع GA4 والقيادة الشهرية للنتائج | AssurLeadCom',
+    title: 'تتبع GA4 وقيادة استقطاب العملاء | AssurLeadCom',
     description:
-      'قياس شفاف لنقرات واتساب والمكالمات الهاتفية وإرسال النماذج وفق موافقة القانون 09-08 مع تقارير ومتابعة شهرية واضحة.',
-    arTitle: 'تتبع GA4 والقيادة الشهرية للنتائج | AssurLeadCom',
+      'قياس شفاف لنقرات واتساب والمكالمات والنماذج وفق القانون 09-08 مع تقارير شهرية لتحسين السيو واستقطاب العملاء.',
+    keywords: 'تتبع GA4 المغرب, قياس استقطاب العملاء, تقارير السيو الشهرية',
+    arTitle: 'تتبع GA4 وقيادة استقطاب العملاء | AssurLeadCom',
     arDescription:
-      'قياس شفاف لنقرات واتساب والمكالمات الهاتفية وإرسال النماذج وفق موافقة القانون 09-08 مع تقارير ومتابعة شهرية واضحة.',
-    enTitle: 'GA4 Tracking & Monthly Optimization | AssurLeadCom',
+      'قياس شفاف لنقرات واتساب والمكالمات والنماذج وفق القانون 09-08 مع تقارير شهرية لتحسين السيو واستقطاب العملاء.',
+    arKeywords: 'تتبع GA4 المغرب, قياس استقطاب العملاء, تقارير السيو الشهرية',
+    enTitle: 'GA4 Tracking & Lead Optimization | AssurLeadCom',
     enDescription:
-      'Transparent measurement of WhatsApp clicks, phone calls, and form leads under Law 09-08 consent, paired with clear monthly performance reporting.',
+      'Transparent measurement of WhatsApp clicks, phone calls, and quote leads under Law 09-08 consent with monthly SEO reporting.',
+    enKeywords: 'GA4 conversion tracking Morocco, SEO reporting, lead generation analytics',
     priority: 0.75,
     changefreq: 'monthly',
     inSitemap: true,
@@ -802,15 +989,18 @@ export const ROUTES_META: RouteMetaEntry[] = [
     path: '/en/expertise/tracking-pilotage-continu',
     arPath: '/ar/expertise/tracking-pilotage-continu',
     enPath: '/en/expertise/tracking-pilotage-continu',
-    title: 'GA4 Tracking & Monthly Optimization | AssurLeadCom',
+    title: 'GA4 Tracking & Lead Optimization | AssurLeadCom',
     description:
-      'Transparent measurement of WhatsApp clicks, phone calls, and form leads under Law 09-08 consent, paired with clear monthly performance reporting.',
-    arTitle: 'تتبع GA4 والقيادة الشهرية للنتائج | AssurLeadCom',
+      'Transparent measurement of WhatsApp clicks, phone calls, and quote leads under Law 09-08 consent with monthly SEO reporting.',
+    keywords: 'GA4 conversion tracking Morocco, SEO reporting, lead generation analytics',
+    arTitle: 'تتبع GA4 وقيادة استقطاب العملاء | AssurLeadCom',
     arDescription:
-      'قياس شفاف لنقرات واتساب والمكالمات الهاتفية وإرسال النماذج وفق موافقة القانون 09-08 مع تقارير ومتابعة شهرية واضحة.',
-    enTitle: 'GA4 Tracking & Monthly Optimization | AssurLeadCom',
+      'قياس شفاف لنقرات واتساب والمكالمات والنماذج وفق القانون 09-08 مع تقارير شهرية لتحسين السيو واستقطاب العملاء.',
+    arKeywords: 'تتبع GA4 المغرب, قياس استقطاب العملاء, تقارير السيو الشهرية',
+    enTitle: 'GA4 Tracking & Lead Optimization | AssurLeadCom',
     enDescription:
-      'Transparent measurement of WhatsApp clicks, phone calls, and form leads under Law 09-08 consent, paired with clear monthly performance reporting.',
+      'Transparent measurement of WhatsApp clicks, phone calls, and quote leads under Law 09-08 consent with monthly SEO reporting.',
+    enKeywords: 'GA4 conversion tracking Morocco, SEO reporting, lead generation analytics',
     priority: 0.75,
     changefreq: 'monthly',
     inSitemap: true,
@@ -922,6 +1112,7 @@ export function getRouteMetaLocalized(meta: RouteMetaEntry, locale: Locale) {
     return {
       title: meta.arTitle,
       description: meta.arDescription,
+      keywords: meta.arKeywords,
       path: meta.arPath,
     };
   }
@@ -929,12 +1120,14 @@ export function getRouteMetaLocalized(meta: RouteMetaEntry, locale: Locale) {
     return {
       title: meta.enTitle,
       description: meta.enDescription,
+      keywords: meta.enKeywords,
       path: meta.enPath,
     };
   }
   return {
     title: meta.title,
     description: meta.description,
+    keywords: meta.keywords,
     path: meta.path,
   };
 }

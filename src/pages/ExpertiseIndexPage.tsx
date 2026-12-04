@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { SiteLayout } from '../components/layout/SiteLayout';
 import { SeoHead } from '../components/seo/SeoHead';
-import { buildOrganizationSchema } from '../components/seo/jsonLd';
+import { buildItemListSchema, buildOrganizationSchema } from '../components/seo/jsonLd';
 import { LeadForm } from '../components/blocks/LeadForm';
 import { ObsidianSpheresCanvas } from '../components/visuals/ObsidianSpheresCanvas';
 import { ZelligeTechCanvas } from '../components/visuals/ZelligeTechCanvas';
@@ -62,13 +62,25 @@ export function ExpertiseIndexPage({ locale = 'fr' }: ExpertiseIndexPageProps) {
       <SeoHead
         title={c.seo.title}
         description={c.seo.description}
+        keywords={c.seo.keywords}
+        pageType="CollectionPage"
         canonicalPath={canonicalPath}
         locale={locale}
         frPath="/expertise"
         arPath="/ar/expertise"
         enPath="/en/expertise"
         breadcrumbs={breadcrumbs}
-        schemas={[buildOrganizationSchema()]}
+        schemas={[
+          buildOrganizationSchema(),
+          buildItemListSchema({
+            urlPath: canonicalPath,
+            name: c.seo.title,
+            items: EXPERTISE_SLUG_ORDER.map((s) => ({
+              name: EXPERTISE_PAGES[locale][s].breadcrumbLabel,
+              urlPath: getLocalizedPath(EXPERTISE_PAGES[locale][s].frPath, locale),
+            })),
+          }),
+        ]}
       />
 
       <section className="hero alc-hero-static-bg alc-subpage-hero">

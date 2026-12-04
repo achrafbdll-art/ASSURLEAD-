@@ -129,6 +129,7 @@ export function ExpertisePage({ slug, locale = 'fr' }: ExpertisePageProps) {
       <SeoHead
         title={page.seo.title}
         description={page.seo.description}
+        keywords={page.seo.keywords}
         canonicalPath={canonicalPath}
         locale={locale}
         frPath={page.frPath}
@@ -142,6 +143,8 @@ export function ExpertisePage({ slug, locale = 'fr' }: ExpertisePageProps) {
             description: page.seo.description,
             urlPath: canonicalPath,
             locale,
+            areaServed: 'Maroc',
+            keywords: page.seo.keywords,
           }),
           buildFaqSchema(page.faq.items),
         ]}

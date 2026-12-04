@@ -17,6 +17,7 @@ export interface ExpertisePageCopy {
   seo: {
     title: string;
     description: string;
+    keywords?: string;
   };
   breadcrumbLabel: string;
   heroBadge: string;
@@ -70,6 +71,7 @@ export interface ExpertiseIndexCopy {
   seo: {
     title: string;
     description: string;
+    keywords?: string;
   };
   breadcrumbHome: string;
   breadcrumbExpertise: string;
@@ -92,9 +94,11 @@ export interface ExpertiseIndexCopy {
 export const EXPERTISE_INDEX_COPY: Record<Locale, ExpertiseIndexCopy> = {
   fr: {
     seo: {
-      title: 'Expertise Web, SEO & Conversion Maroc | AssurLeadCom',
+      title: 'Expertise site web, référencement, leads | AssurLeadCom',
       description:
-        'Découvrez la pile technologique AssurLeadCom : Core Web Vitals, SEO local Maroc, WhatsApp intégré, Canvas 2D et suivi mensuel. Audit gratuit sous 48 h.',
+        'Pile technologique AssurLeadCom : Core Web Vitals, création site internet Maroc, référencement SEO, assurance Maroc et génération de leads.',
+      keywords:
+        'expertise création site internet Maroc, référencement SEO, génération de leads, Core Web Vitals, assurance Maroc',
     },
     breadcrumbHome: 'Accueil',
     breadcrumbExpertise: 'Expertise & Pile Technique',
@@ -118,9 +122,11 @@ export const EXPERTISE_INDEX_COPY: Record<Locale, ExpertiseIndexCopy> = {
   },
   ar: {
     seo: {
-      title: 'الخبرة التقنية والسيو والتحويل بالمغرب | AssurLeadCom',
+      title: 'الخبرة التقنية والسيو واستقطاب العملاء | AssurLeadCom',
       description:
-        'اكتشف التقنيات المعتمدة لدى AssurLeadCom: سرعة Core Web Vitals، السيو المحلي بالمغرب، مسارات واتساب، Canvas 2D والتتبع الشهري. تدقيق مجاني خلال 48 ساعة.',
+        'اكتشف البنية التقنية لدى AssurLeadCom: سرعة Core Web Vitals، السيو المحلي بالمغرب، تأمين المغرب واستقطاب العملاء عبر واتساب.',
+      keywords:
+        'خبرة تصميم المواقع المغرب, السيو المحلي, استقطاب العملاء, Core Web Vitals',
     },
     breadcrumbHome: 'الرئيسية',
     breadcrumbExpertise: 'الخبرة والبنية التقنية',
@@ -146,7 +152,9 @@ export const EXPERTISE_INDEX_COPY: Record<Locale, ExpertiseIndexCopy> = {
     seo: {
       title: 'Web Engineering, SEO & Lead Tech | AssurLeadCom',
       description:
-        'Explore AssurLeadCom’s technical stack: Core Web Vitals speed, Morocco local SEO, WhatsApp routing, 2D Canvas, and monthly tracking. Free 48h audit.',
+        'Explore AssurLeadCom engineering stack: Core Web Vitals speed, Morocco local SEO, WhatsApp lead routing, and monthly tracking.',
+      keywords:
+        'Morocco web engineering, Core Web Vitals, local SEO stack, lead generation',
     },
     breadcrumbHome: 'Home',
     breadcrumbExpertise: 'Technical Expertise',
@@ -178,9 +186,11 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       icon: 'bolt',
       frPath: '/expertise/core-web-vitals',
       seo: {
-        title: 'Web Performant & Core Web Vitals Maroc | AssurLeadCom',
+        title: 'Core Web Vitals et création site Maroc | AssurLeadCom',
         description:
-          'Architecture statique rapide : LCP < 2,5 s, CLS < 0,1, polices auto-hébergées et images optimisées sur mobile au Maroc. Audit gratuit sous 48 h.',
+          'Création site internet Casablanca et Maroc ultra-rapide : LCP < 2,5 s, CLS < 0,1 et référencement mobile optimisé pour générer plus de leads.',
+        keywords:
+          'Core Web Vitals Maroc, création site internet rapide Casablanca, référencement mobile',
       },
       breadcrumbLabel: 'Core Web Vitals & Performance',
       heroBadge: 'EXPERTISE 01 · CORE WEB VITALS & PRÉ-RENDU STATIQUE',
@@ -307,9 +317,11 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       icon: 'map',
       frPath: '/expertise/seo-local-google-maps',
       seo: {
-        title: 'SEO Local & Google Maps au Maroc | AssurLeadCom',
+        title: 'Référencement local et Google Maps Maroc | AssurLeadCom',
         description:
-          'Structure Schema.org, URLs propres et fiche Google Business Profile alignée — objectif : première page locale, suivi mensuel. Audit gratuit sous 48 h.',
+          'Référencement local au Maroc, balisage Schema.org et Google Business Profile pour positionner votre site en première page et générer des leads.',
+        keywords:
+          'référencement local Maroc, Google Maps Casablanca, Schema.org SEO, génération de leads',
       },
       breadcrumbLabel: 'SEO Local & Google Maps',
       heroBadge: 'EXPERTISE 02 · RÉFÉRENCEMENT LOCAL & GOOGLE BUSINESS',
@@ -436,9 +448,11 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       icon: 'whatsapp',
       frPath: '/expertise/tunnels-whatsapp-appels',
       seo: {
-        title: 'Tunnels WhatsApp & Appels Directs | AssurLeadCom',
+        title: 'Génération de leads WhatsApp au Maroc | AssurLeadCom',
         description:
-          'Boutons WhatsApp pré-remplis par service, liens d’appel directs et formulaires courts conformes Loi 09-08 pour convertir vos visiteurs au Maroc.',
+          'Génération de leads par tunnels WhatsApp pré-remplis, appels directs et formulaires courts Loi 09-08 pour assurance Maroc et entreprises.',
+        keywords:
+          'génération de leads Maroc, tunnel WhatsApp, leads assurance Maroc, conversion site internet',
       },
       breadcrumbLabel: 'Tunnels WhatsApp & Appels',
       heroBadge: 'EXPERTISE 03 · CONVERSION WHATSAPP, TEL & FORMULAIRES',
@@ -565,9 +579,10 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       icon: 'canvas',
       frPath: '/expertise/design-conceptuel-canvas-2d',
       seo: {
-        title: 'Design Conceptuel & Canvas 2D Léger | AssurLeadCom',
+        title: 'Design conceptuel site web Canvas 2D | AssurLeadCom',
         description:
-          'Identité visuelle sombre, motifs Zellige et sphères d’obsidienne en Canvas 2D léger, fluides sur mobile sans préchargeur ni WebGL lourd.',
+          'Design web sur mesure au Maroc en Canvas 2D léger et motifs Zellige, fluide sur mobile sans ralentir votre référencement Google.',
+        keywords: 'design site internet Maroc, UI/UX Casablanca, Canvas 2D SEO, AssurLeadCom',
       },
       breadcrumbLabel: 'Design Conceptuel & Canvas 2D',
       heroBadge: 'EXPERTISE 04 · IDENTITÉ VISUELLE & CANVAS 2D NATIF',
@@ -694,9 +709,11 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       icon: 'access',
       frPath: '/expertise/accessibilite-multilingue',
       seo: {
-        title: 'Accessibilité AA & SEO Multilingue URL | AssurLeadCom',
+        title: 'SEO multilingue FR AR EN et WCAG AA | AssurLeadCom',
         description:
-          'Contrastes AA lisibles, navigation clavier complète et URLs séparées en français, arabe RTL (/ar) et anglais (/en) avec balises hreflang exactes.',
+          'Création site internet multilingue au Maroc avec URLs indexables FR, AR RTL (/ar) et EN (/en), balises hreflang exactes et accessibilité AA.',
+        keywords:
+          'SEO multilingue Maroc, création site arabe français, balises hreflang, accessibilité AA',
       },
       breadcrumbLabel: 'Accessibilité & Multilingue URL',
       heroBadge: 'EXPERTISE 05 · ACCESSIBILITÉ AA & MULTILINGUE NATIF',
@@ -823,9 +840,11 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       icon: 'chart',
       frPath: '/expertise/tracking-pilotage-continu',
       seo: {
-        title: 'Tracking GA4 & Pilotage Mensuel | AssurLeadCom',
+        title: 'Tracking GA4 et pilotage leads Maroc | AssurLeadCom',
         description:
-          'Mesure transparente des clics WhatsApp, appels téléphoniques et formulaires sous consentement Loi 09-08, avec suivi mensuel clair.',
+          'Mesure des leads, appels et clics WhatsApp sous Loi 09-08 et suivi mensuel de votre référencement Google au Maroc.',
+        keywords:
+          'tracking GA4 Maroc, suivi génération de leads, pilotage référencement SEO, Loi 09-08',
       },
       breadcrumbLabel: 'Tracking & Pilotage Continu',
       heroBadge: 'EXPERTISE 06 · MESURE DES CONTACTS & SUIVI MENSUEL',
@@ -956,7 +975,8 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       seo: {
         title: 'أداء الويب ومعايير Core Web Vitals | AssurLeadCom',
         description:
-          'بنية مواقع سريعة في المغرب: تحميل فوري على الجوال LCP < 2.5s، ثبات التصميم CLS < 0.1 وخطوط مستضافة محلياً. تدقيق مجاني خلال 48 ساعة عمل.',
+          'بنية مواقع سريعة في المغرب: تحميل فوري على الجوال LCP < 2.5s وثبات التصميم CLS < 0.1 لتحسين السيو واستقطاب العملاء.',
+        keywords: 'سرعة المواقع المغرب, Core Web Vitals, سيو الهاتف الدار البيضاء',
       },
       breadcrumbLabel: 'الأداء ومعايير Core Web Vitals',
       heroBadge: 'التخصص 01 · سرعة التصفح والتوليد المسبق الثابت',
@@ -1085,7 +1105,8 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       seo: {
         title: 'السيو المحلي وخرائط جوجل في المغرب | AssurLeadCom',
         description:
-          'ترميز Schema.org، روابط نظيفة ومواءمة Google Business Profile — الهدف: الصفحة الأولى محلياً مع متابعة شهرية. تدقيق مجاني خلال 48 ساعة عمل.',
+          'ترميز Schema.org، روابط نظيفة ومواءمة Google Business Profile لتحقيق الصفحة الأولى محلياً واستقطاب العملاء في المغرب.',
+        keywords: 'السيو المحلي المغرب, خرائط جوجل الدار البيضاء, الصفحة الأولى جوجل',
       },
       breadcrumbLabel: 'السيو المحلي وخرائط جوجل',
       heroBadge: 'التخصص 02 · السيو المحلي وخرائط جوجل في المغرب',
@@ -1212,9 +1233,10 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       icon: 'whatsapp',
       frPath: '/expertise/tunnels-whatsapp-appels',
       seo: {
-        title: 'مسارات واتساب والمكالمات المباشرة | AssurLeadCom',
+        title: 'استقطاب العملاء ومسارات واتساب بالمغرب | AssurLeadCom',
         description:
-          'أزرار واتساب معبأة مسبقاً لكل خدمة، اتصال هاتفي مباشر ونماذج قصيرة مطابقة للقانون 09-08 لتحويل زوار موقعك في المغرب.',
+          'أزرار واتساب معبأة مسبقاً لكل خدمة، اتصال هاتفي مباشر ونماذج قصيرة مطابقة للقانون 09-08 لرفع معدل استقطاب العملاء.',
+        keywords: 'استقطاب العملاء واتساب, تحويل زوار الموقع المغرب, تأمين المغرب',
       },
       breadcrumbLabel: 'مسارات واتساب والمكالمات',
       heroBadge: 'التخصص 03 · التحويل عبر واتساب والهاتف والنماذج',
@@ -1343,7 +1365,8 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       seo: {
         title: 'التصميم المفاهيمي و Canvas 2D الخفيف | AssurLeadCom',
         description:
-          'هوية بصرية داكنة وزخارف زليج تفاعلية وكرات الأوبسيديان بتقنية Canvas 2D الخفيفة والانسيابية على الجوال دون WebGL ثقيل.',
+          'هوية بصرية داكنة وزخارف زليج تفاعلية بتقنية Canvas 2D الخفيفة والانسيابية على الجوال دون التأثير على سرعة السيو.',
+        keywords: 'تصميم واجهات المواقع المغرب, Canvas 2D, زخارف زليج تفاعلية',
       },
       breadcrumbLabel: 'التصميم المفاهيمي و Canvas 2D',
       heroBadge: 'التخصص 04 · الهوية البصرية وتقنية CANVAS 2D',
@@ -1472,7 +1495,8 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       seo: {
         title: 'سهولة الوصول AA وتعدد اللغات بالروابط | AssurLeadCom',
         description:
-          'تباين لوني AA، تنقل كامل بلوحة المفاتيح وروابط مستقلة بالعربية RTL (/ar) والفرنسية والإنجليزية مع وسوم hreflang دقيقة.',
+          'تباين لوني AA وروابط مستقلة بالعربية RTL (/ar) والفرنسية والإنجليزية مع وسوم hreflang دقيقة لتصدر البحث بثلاث لغات.',
+        keywords: 'سيو متعدد اللغات المغرب, تصميم موقع عربي فرنسي, وسوم hreflang',
       },
       breadcrumbLabel: 'سهولة الوصول وتعدد اللغات',
       heroBadge: 'التخصص 05 · معايير AA وتعدد اللغات بروابط مستقلة',
@@ -1599,9 +1623,10 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       icon: 'chart',
       frPath: '/expertise/tracking-pilotage-continu',
       seo: {
-        title: 'تتبع GA4 والقيادة الشهرية للنتائج | AssurLeadCom',
+        title: 'تتبع GA4 وقيادة استقطاب العملاء | AssurLeadCom',
         description:
-          'قياس شفاف لنقرات واتساب والمكالمات الهاتفية وإرسال النماذج وفق موافقة القانون 09-08 مع تقارير ومتابعة شهرية واضحة.',
+          'قياس شفاف لنقرات واتساب والمكالمات والنماذج وفق القانون 09-08 مع تقارير شهرية لتحسين السيو واستقطاب العملاء.',
+        keywords: 'تتبع GA4 المغرب, قياس استقطاب العملاء, تقارير السيو الشهرية',
       },
       breadcrumbLabel: 'التتبع والقيادة الشهرية',
       heroBadge: 'التخصص 06 · قياس التحويلات والمتابعة الشهرية',
@@ -1732,7 +1757,8 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       seo: {
         title: 'High-Speed Web & Core Web Vitals | AssurLeadCom',
         description:
-          'Static pre-rendered architecture in Morocco: LCP < 2.5s, CLS < 0.1, self-hosted fonts, and fast mobile loading. Free audit within 48 business hours.',
+          'Static pre-rendered websites in Morocco: LCP < 2.5s, CLS < 0.1, self-hosted fonts, and high mobile conversion speed.',
+        keywords: 'Core Web Vitals Morocco, fast websites Casablanca, technical SEO speed',
       },
       breadcrumbLabel: 'Core Web Vitals & Speed',
       heroBadge: 'EXPERTISE 01 · CORE WEB VITALS & STATIC PRE-RENDERING',
@@ -1861,7 +1887,8 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       seo: {
         title: 'Local SEO & Google Maps Morocco | AssurLeadCom',
         description:
-          'Clean Schema.org markup, extensionless URLs, and Google Business Profile alignment — goal: local first page with monthly tracking. Free 48h audit.',
+          'Clean Schema.org markup, semantic URLs, and Google Business Profile alignment for first-page local visibility and leads in Morocco.',
+        keywords: 'local SEO Morocco, Google Maps Casablanca, Schema markup Morocco',
       },
       breadcrumbLabel: 'Local SEO & Google Maps',
       heroBadge: 'EXPERTISE 02 · LOCAL SEO & GOOGLE BUSINESS PROFILE',
@@ -1988,9 +2015,10 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       icon: 'whatsapp',
       frPath: '/expertise/tunnels-whatsapp-appels',
       seo: {
-        title: 'WhatsApp & Direct Call Conversion | AssurLeadCom',
+        title: 'WhatsApp & Direct Call Lead Generation | AssurLeadCom',
         description:
-          'Pre-filled WhatsApp buttons per service, direct tel: click-to-call, and short Law 09-08 compliant forms built to convert visitors across Morocco.',
+          'Pre-filled WhatsApp buttons per service, direct phone click-to-call, and short Law 09-08 forms built to capture leads across Morocco.',
+        keywords: 'WhatsApp lead generation Morocco, call conversion UX, insurance lead capture',
       },
       breadcrumbLabel: 'WhatsApp & Call Flows',
       heroBadge: 'EXPERTISE 03 · WHATSAPP, CALLS & CONCISE LEAD FORMS',
@@ -2119,7 +2147,8 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       seo: {
         title: 'Conceptual UI & Lightweight 2D Canvas | AssurLeadCom',
         description:
-          'Dark obsidian identity, Zellige lattices, and interactive wave spheres built in lightweight 2D Canvas — smooth on mobile without heavy WebGL.',
+          'Dark obsidian identity, Zellige lattices, and interactive wave spheres built in lightweight 2D Canvas without slowing mobile SEO.',
+        keywords: 'custom web design Morocco, 2D Canvas UI, mobile UX Casablanca',
       },
       breadcrumbLabel: 'Conceptual Design & 2D Canvas',
       heroBadge: 'EXPERTISE 04 · CONCEPTUAL UI & NATIVE 2D CANVAS',
@@ -2248,7 +2277,8 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       seo: {
         title: 'AA Accessibility & Multilingual URLs | AssurLeadCom',
         description:
-          'WCAG AA contrast, full keyboard support, and dedicated SEO URLs in French, Arabic RTL (/ar), and English (/en) with strict hreflang alternates.',
+          'WCAG AA contrast, keyboard navigation, and dedicated indexable SEO URLs in French, Arabic RTL (/ar), and English (/en) with hreflang.',
+        keywords: 'multilingual SEO Morocco, hreflang implementation, WCAG AA web design',
       },
       breadcrumbLabel: 'Accessibility & Multilingual URLs',
       heroBadge: 'EXPERTISE 05 · WCAG AA ACCESSIBILITY & URL LOCALIZATION',
@@ -2375,9 +2405,10 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       icon: 'chart',
       frPath: '/expertise/tracking-pilotage-continu',
       seo: {
-        title: 'GA4 Tracking & Monthly Optimization | AssurLeadCom',
+        title: 'GA4 Tracking & Lead Optimization | AssurLeadCom',
         description:
-          'Transparent measurement of WhatsApp clicks, phone calls, and form leads under Law 09-08 consent, paired with clear monthly performance reporting.',
+          'Transparent measurement of WhatsApp clicks, phone calls, and quote leads under Law 09-08 consent with monthly SEO reporting.',
+        keywords: 'GA4 conversion tracking Morocco, SEO reporting, lead generation analytics',
       },
       breadcrumbLabel: 'Tracking & Monthly Steering',
       heroBadge: 'EXPERTISE 06 · LEAD EVENT TRACKING & MONTHLY REPORTING',

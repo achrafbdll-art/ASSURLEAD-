@@ -123,6 +123,7 @@ export function ServiceLandingPage({
       <SeoHead
         title={localizedMeta.title}
         description={localizedMeta.description}
+        keywords={localizedMeta.keywords}
         canonicalPath={canonicalPath}
         locale={locale}
         frPath={meta.path}
@@ -137,6 +138,8 @@ export function ServiceLandingPage({
             description: localizedMeta.description,
             urlPath: canonicalPath,
             locale,
+            areaServed: copy.areaServed,
+            keywords: localizedMeta.keywords,
           }),
           buildFaqSchema(copy.faq.items),
         ]}
@@ -221,36 +224,38 @@ export function ServiceLandingPage({
       </section>
 
       {/* 2. Différenciation Standard vs AssurLeadCom */}
-      <section className="difference-section">
-        <div className="container difference-container">
-          <div className="section-header text-center">
-            <span className="badge">{copy.comparison.badge}</span>
-            <h2 className="diff-title-single-line">
-              <span className="nowrap-phrase">{copy.comparison.titlePart1}</span>{' '}
-              <span className="nowrap-phrase neon">
-                {copy.comparison.titlePart2Neon}
-              </span>
-            </h2>
-            <p className="diff-sub-aligned">{copy.comparison.subtitle}</p>
-          </div>
+      {slug !== 'prix-creation-site-web-maroc' && (
+        <section className="difference-section">
+          <div className="container difference-container">
+            <div className="section-header text-center">
+              <span className="badge">{copy.comparison.badge}</span>
+              <h2 className="diff-title-single-line">
+                <span className="nowrap-phrase">{copy.comparison.titlePart1}</span>{' '}
+                <span className="nowrap-phrase neon">
+                  {copy.comparison.titlePart2Neon}
+                </span>
+              </h2>
+              <p className="diff-sub-aligned">{copy.comparison.subtitle}</p>
+            </div>
 
-          <div className="alc-comparison-grid">
-            {copy.comparison.cards.map((item) => (
-              <article key={item.label} className="alc-comparison-card">
-                <h3>{item.label}</h3>
-                <div className="alc-comp-row alc-comp-row--standard">
-                  <span className="alc-comp-tag">{ui.standardLabel}</span>
-                  <p>{item.standard}</p>
-                </div>
-                <div className="alc-comp-row alc-comp-row--assurlead">
-                  <span className="alc-comp-tag">{ui.assurleadLabel}</span>
-                  <p>{item.assurlead}</p>
-                </div>
-              </article>
-            ))}
+            <div className="alc-comparison-grid">
+              {copy.comparison.cards.map((item) => (
+                <article key={item.label} className="alc-comparison-card">
+                  <h3>{item.label}</h3>
+                  <div className="alc-comp-row alc-comp-row--standard">
+                    <span className="alc-comp-tag">{ui.standardLabel}</span>
+                    <p>{item.standard}</p>
+                  </div>
+                  <div className="alc-comp-row alc-comp-row--assurlead">
+                    <span className="alc-comp-tag">{ui.assurleadLabel}</span>
+                    <p>{item.assurlead}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* 3. Grille Tarifaire si activée sur la page */}
       {copy.showOffers && (

@@ -132,6 +132,12 @@ for (const page of PAGES_TO_CHECK) {
     }
   }
 
+  // 5b. Meta keywords check
+  const kwMatch = html.match(/<meta[^>]*name="keywords"[^>]*content="([^"]*)"/);
+  if (!kwMatch || kwMatch[1].trim().length < 15) {
+    fail(`dist/${page.file}: missing or empty <meta name="keywords">.`);
+  }
+
   // 6. Canonical & hreflang check
   const canonicalMatch = html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/);
   if (!canonicalMatch || canonicalMatch[1] !== page.expectedCanonical) {
@@ -149,12 +155,15 @@ for (const page of PAGES_TO_CHECK) {
     fail(`dist/${page.file}: missing hreflang="en".`);
   }
 
-  // 7. JSON-LD validity check
+  // 7. JSON-LD validity & placeholder check
   const ldMatches = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
   if (ldMatches.length === 0) {
     fail(`dist/${page.file}: missing JSON-LD script.`);
   } else {
     for (const m of ldMatches) {
+      if (m[1].includes('[TÉLÉPHONE]') || m[1].includes('[ADRESSE]')) {
+        fail(`dist/${page.file}: JSON-LD contains raw placeholder.`);
+      }
       try {
         JSON.parse(m[1]);
       } catch (e) {

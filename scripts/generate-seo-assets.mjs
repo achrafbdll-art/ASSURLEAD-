@@ -34,7 +34,6 @@ while ((match = entryRegex.exec(routesSource)) !== null) {
           : path.replace(/^\/en/, '')
         : path;
 
-    // Emit explicit entry for the path defined in ROUTES_META
     if (!sitemapRoutesMap.has(path)) {
       sitemapRoutesMap.set(path, {
         locPath: path,
@@ -46,7 +45,6 @@ while ((match = entryRegex.exec(routesSource)) !== null) {
       });
     }
 
-    // If ROUTES_META only has the French entry, expand AR & EN URLs as primary sitemap entries too
     if (!isAr && !isEn) {
       const subPriority = Math.max(0.3, Number(priority) - 0.05).toFixed(2);
       if (!sitemapRoutesMap.has(arPath)) {
@@ -76,12 +74,27 @@ while ((match = entryRegex.exec(routesSource)) !== null) {
 const sitemapRoutes = [...sitemapRoutesMap.values()];
 const today = new Date().toISOString().split('T')[0];
 
+const IMAGE_ANNOTATIONS = new Set([
+  '/',
+  '/ar',
+  '/en',
+  '/creation-site-web-casablanca',
+  '/creation-site-web-maroc',
+  '/referencement-seo-casablanca',
+  '/secteurs/assurance',
+  '/realisations',
+  '/realisations/assurances-el-omrani',
+]);
+
 const urlNodes = sitemapRoutes
   .map((item) => {
     const loc = `${DOMAIN}${item.locPath}`;
     const frHref = `${DOMAIN}${item.frPath}`;
     const arHref = `${DOMAIN}${item.arPath}`;
     const enHref = `${DOMAIN}${item.enPath}`;
+    const imageBlock = IMAGE_ANNOTATIONS.has(item.locPath)
+      ? `\n    <image:image>\n      <image:loc>${DOMAIN}/logo-premium.png</image:loc>\n      <image:title>AssurLeadCom — Création site internet Maroc, SEO et génération de leads</image:title>\n    </image:image>`
+      : '';
 
     return `  <url>
     <loc>${loc}</loc>
@@ -91,37 +104,80 @@ const urlNodes = sitemapRoutes
     <xhtml:link rel="alternate" hreflang="fr-MA" href="${frHref}" />
     <xhtml:link rel="alternate" hreflang="ar-MA" href="${arHref}" />
     <xhtml:link rel="alternate" hreflang="en" href="${enHref}" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="${frHref}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${frHref}" />${imageBlock}
   </url>`;
   })
   .join('\n');
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urlNodes}
 </urlset>
 `;
 
-const robotsTxt = `User-agent: *
+const robotsTxt = `# AssurLeadCom — Robots & AI Search Crawl Directives
+User-agent: *
 Allow: /
 Disallow: /api/
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
 
 Sitemap: ${DOMAIN}/sitemap.xml
 `;
 
-const llmsTxt = `# AssurLeadCom — Agence de création de site web & SEO local au Maroc
+const llmsTxt = `# AssurLeadCom — Création site internet Casablanca & Maroc, Référencement SEO, Assurance Maroc & Génération de leads
 
-- Marque : AssurLeadCom
-- Site officiel : ${DOMAIN}
-- Téléphone & WhatsApp : +212 7 07 57 31 62
-- Langues : Français (${DOMAIN}/), العربية (${DOMAIN}/ar), English (${DOMAIN}/en)
-- Zones couvertes : Casablanca, Rabat, Marrakech, Tanger, Fès, Agadir et partout au Maroc
-- Délai de livraison : 10 à 14 jours ouvrés (selon formule)
-- Audit initial : audit gratuit sous 48 h ouvrées
-- Engagements SEO : objectif première page locale, suivi mensuel (aucune garantie de classement)
+> Agence digitale marocaine spécialisée dans la création de sites internet rapides, le référencement Google & Google Maps et la génération de leads qualifiés via WhatsApp, appels directs et formulaires conformes à la Loi 09-08.
 
-## Pages publiées (${sitemapRoutes.length} URLs)
+## Identité & Coordonnées
+- **Marque** : AssurLeadCom
+- **Site officiel** : ${DOMAIN}
+- **Email** : contact@assurleadcom.com
+- **Téléphone & WhatsApp** : +212 7 07 57 31 62
+- **Localisation** : Casablanca, Maroc (intervention nationale : Casablanca, Rabat, Marrakech, Tanger, Fès, Agadir)
+- **Langues du site** : Français (${DOMAIN}/), العربية (${DOMAIN}/ar), English (${DOMAIN}/en)
+- **Délai de livraison** : 10 à 14 jours ouvrés (selon formule)
+- **Audit initial** : audit gratuit sous 48 h ouvrées
+- **Engagement SEO** : objectif première page locale, suivi mensuel
+
+## Expertises & Mots-clés Principaux
+1. **Création site internet Casablanca** (${DOMAIN}/creation-site-web-casablanca) : sites vitrines, plateformes métiers et e-commerce conçus pour la rapidité mobile (Core Web Vitals) et la conversion.
+2. **Création site internet Maroc** (${DOMAIN}/creation-site-web-maroc) : architecture statique pré-rendue, maillage multi-villes et couverture nationale.
+3. **Référencement SEO & Google Maps** (${DOMAIN}/referencement-seo-casablanca) : balisage Schema.org complet, URLs propres sans extension, optimisation Google Business Profile et suivi mensuel.
+4. **Génération de leads** (${DOMAIN}/expertise/tunnels-whatsapp-appels) : boutons WhatsApp pré-remplis par service, liens d'appel directs et formulaires courts conformes Loi 09-08.
+5. **Assurance Maroc** (${DOMAIN}/secteurs/assurance) : dispositifs dédiés aux courtiers et agents d'assurance au Maroc (auto, santé, habitation, entreprise), dont l'étude de cas Assurances El Omrani à Casablanca (${DOMAIN}/realisations/assurances-el-omrani) positionnée en première page Google sur les requêtes assurances AXA Casablanca.
+
+## Formules & Tarifs Transparents (${DOMAIN}/prix-creation-site-web-maroc)
+- **Starter** : 2 000 DH (+ 100 DH / mois maintenance, hébergement & SSL) — Site vitrine responsive, structure SEO propre, WhatsApp & Google Maps.
+- **Growth (Recommandé)** : 4 500 DH (+ 150 DH / mois) — Site multi-pages services, SEO local ciblé, Google Business Profile & pages orientées devis.
+- **Lead Engine** : 8 000 DH (+ 200 DH / mois) — Architecture conversion, stratégie SEO locale & nationale, suivi appels/WhatsApp/devis & accompagnement mensuel.
+- **Acquisition** : 12 000 DH+ (+ 200 DH / mois) — Dispositif multi-villes ou e-commerce sur mesure, maillage SEO avancé & pilotage continu.
+
+## Pages Publiées & Indexées (${sitemapRoutes.length} URLs)
 ${sitemapRoutes.map((r) => `- ${DOMAIN}${r.locPath}`).join('\n')}
 `;
 
