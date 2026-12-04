@@ -2148,3 +2148,476 @@ html[dir="rtl"] .diff-table td.cell-assurlead {
   }
 }
 
+/* Diagramme Dynamique Méthodologie (#methode) */
+.alc-methode-flow-card {
+  position: relative;
+  margin-top: 32px;
+  padding: 24px 26px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: radial-gradient(
+      circle at 65% 22%,
+      rgba(0, 255, 65, 0.07),
+      transparent 55%
+    ),
+    rgba(12, 12, 16, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.alc-flow-stage {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+}
+
+.alc-flow-inputs-col {
+  position: relative;
+  flex: 0 0 116px;
+  min-height: 200px;
+}
+
+.alc-flow-input-btn {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--top-desktop);
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 5px 8px;
+  border: none;
+  background: transparent;
+  color: var(--zinc-300);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-align: right;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: color 0.2s ease, background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.alc-flow-input-btn:hover,
+.alc-flow-input-btn:focus-visible,
+.alc-flow-input-btn.is-active {
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.06);
+  outline: none;
+}
+
+.alc-flow-input-btn--amber-dash.is-active,
+.alc-flow-input-btn--amber-dash:hover {
+  color: #fbbf24;
+}
+
+.alc-flow-input-btn--neon-glow.is-active,
+.alc-flow-input-btn--neon-glow:hover {
+  color: var(--brand-neon);
+}
+
+.alc-flow-canvas-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  aspect-ratio: 820 / 270;
+}
+
+.alc-flow-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.alc-flow-svg--mobile {
+  display: none;
+}
+
+/* Courbes */
+.alc-flow-strand {
+  transition: opacity 0.25s ease;
+}
+
+.alc-flow-strand.is-dimmed {
+  opacity: 0.22;
+}
+
+.alc-flow-path {
+  fill: none;
+  stroke-linecap: round;
+  transition: stroke-width 0.22s ease, opacity 0.22s ease;
+}
+
+.alc-flow-path--amber-dash {
+  stroke: #f59e0b;
+  stroke-width: 5.5;
+  stroke-dasharray: 2 10;
+  stroke-linecap: butt;
+  opacity: 0.9;
+  animation: alcFlowDashScroll 18s linear infinite;
+}
+
+.alc-flow-path-amber-aura {
+  fill: none;
+  stroke: rgba(245, 158, 11, 0.28);
+  stroke-width: 8;
+}
+
+.alc-flow-path--slate-dot {
+  stroke: #cbd5e1;
+  stroke-width: 2.4;
+  stroke-dasharray: 1 8;
+  stroke-linecap: round;
+  opacity: 0.85;
+  animation: alcFlowDashScroll 22s linear infinite;
+}
+
+.alc-flow-path--slate-solid {
+  stroke: #94a3b8;
+  stroke-width: 1.8;
+  opacity: 0.82;
+}
+
+.alc-flow-path--neon-glow {
+  stroke: var(--brand-neon);
+  stroke-width: 2.8;
+  opacity: 0.96;
+}
+
+.alc-flow-path-aura {
+  fill: none;
+  stroke: rgba(0, 255, 65, 0.45);
+  stroke-width: 6.5;
+}
+
+.alc-flow-strand.is-highlighted .alc-flow-path--amber-dash {
+  stroke-width: 6.5;
+  opacity: 1;
+}
+
+.alc-flow-strand.is-highlighted .alc-flow-path--slate-dot {
+  stroke: #f8fafc;
+  stroke-width: 3;
+  opacity: 1;
+}
+
+.alc-flow-strand.is-highlighted .alc-flow-path--slate-solid {
+  stroke: #e2e8f0;
+  stroke-width: 2.6;
+  opacity: 1;
+}
+
+.alc-flow-strand.is-highlighted .alc-flow-path--neon-glow {
+  stroke-width: 3.6;
+}
+
+/* Particules animées */
+.alc-flow-dot-halo {
+  fill: rgba(0, 255, 65, 0.28);
+}
+
+.alc-flow-dot-core {
+  fill: var(--brand-neon);
+  stroke: #ffffff;
+  stroke-width: 1.5;
+}
+
+/* Noeuds jalons SVG */
+.alc-flow-node-pulse {
+  fill: rgba(0, 255, 65, 0.16);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: alcNodePulse 3.2s ease-in-out infinite;
+}
+
+.alc-flow-node-ring {
+  fill: #ffffff;
+}
+
+.alc-flow-node-core {
+  fill: var(--brand-neon);
+}
+
+.alc-flow-milestone-node.is-active .alc-flow-node-pulse {
+  fill: rgba(0, 255, 65, 0.36);
+}
+
+/* Boutons HTML positionnés sur les 3 jalons */
+.alc-flow-milestone-btn {
+  position: absolute;
+  left: var(--left-desktop);
+  top: var(--top-desktop);
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  z-index: 2;
+}
+
+.alc-flow-milestone-dot-hit {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.alc-flow-milestone-text {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--zinc-200);
+  white-space: nowrap;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.alc-flow-milestone-btn--below .alc-flow-milestone-text {
+  top: calc(100% + 4px);
+}
+
+.alc-flow-milestone-btn--above .alc-flow-milestone-text {
+  bottom: calc(100% + 4px);
+}
+
+.alc-flow-milestone-btn:hover .alc-flow-milestone-text,
+.alc-flow-milestone-btn:focus-visible .alc-flow-milestone-text,
+.alc-flow-milestone-btn.is-active .alc-flow-milestone-text {
+  color: var(--brand-neon);
+  background: rgba(0, 255, 65, 0.08);
+}
+
+.alc-flow-milestone-btn:focus-visible {
+  outline: 2px solid rgba(0, 255, 65, 0.65);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+/* Barre contextuelle sous le diagramme */
+.alc-flow-insight-bar {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 44px;
+}
+
+.alc-flow-insight-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--zinc-300);
+}
+
+.alc-flow-insight-title {
+  color: var(--brand-neon);
+  font-weight: 800;
+}
+
+.alc-flow-insight-sep {
+  color: var(--zinc-500);
+}
+
+.alc-flow-reset-btn {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--zinc-200);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.alc-flow-reset-btn:hover {
+  border-color: var(--brand-neon);
+  color: var(--brand-neon);
+}
+
+@keyframes alcFlowDashScroll {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes alcNodePulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.22);
+  }
+}
+
+/* Light theme compatibility */
+body.theme-light .alc-methode-flow-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+body.theme-light .alc-flow-input-btn {
+  color: #334155;
+}
+
+body.theme-light .alc-flow-input-btn:hover,
+body.theme-light .alc-flow-input-btn.is-active {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.05);
+}
+
+body.theme-light .alc-flow-path--slate-dot,
+body.theme-light .alc-flow-path--slate-solid {
+  stroke: #475569;
+}
+
+body.theme-light .alc-flow-milestone-text {
+  color: #1e293b;
+}
+
+body.theme-light .alc-flow-insight-bar {
+  border-top-color: rgba(15, 23, 42, 0.1);
+}
+
+body.theme-light .alc-flow-insight-copy {
+  color: #334155;
+}
+
+body.theme-light .alc-flow-reset-btn {
+  border-color: rgba(15, 23, 42, 0.18);
+  color: #0f172a;
+}
+
+@media (max-width: 900px) {
+  .alc-flow-inputs-col {
+    flex: 0 0 96px;
+  }
+
+  .alc-flow-input-btn {
+    font-size: 13px;
+    padding: 4px 6px;
+  }
+
+  .alc-flow-milestone-text {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .alc-methode-flow-card {
+    margin-top: 22px;
+    padding: 16px 12px 14px;
+    border-radius: 12px;
+  }
+
+  .alc-flow-stage {
+    gap: 4px;
+  }
+
+  .alc-flow-inputs-col {
+    flex: 0 0 78px;
+    min-height: 160px;
+  }
+
+  .alc-flow-input-btn {
+    top: var(--top-mobile);
+    font-size: 11.5px;
+    padding: 4px;
+  }
+
+  .alc-flow-canvas-wrap {
+    aspect-ratio: 380 / 260;
+  }
+
+  .alc-flow-svg--desktop {
+    display: none;
+  }
+
+  .alc-flow-svg--mobile {
+    display: block;
+  }
+
+  .alc-flow-milestone-btn {
+    left: var(--left-mobile);
+    top: var(--top-mobile);
+  }
+
+  .alc-flow-milestone-text {
+    font-size: 10.5px;
+    padding: 2px 4px;
+  }
+
+  .alc-flow-milestone-btn.is-right-edge .alc-flow-milestone-text {
+    left: auto;
+    right: -4px;
+    transform: none;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .alc-flow-insight-bar {
+    margin-top: 16px;
+    padding-top: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .alc-flow-insight-copy {
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 400px) {
+  .alc-flow-inputs-col {
+    flex: 0 0 68px;
+  }
+
+  .alc-flow-input-btn {
+    font-size: 10.5px;
+    padding: 3px 2px;
+  }
+
+  .alc-flow-milestone-text {
+    font-size: 9.8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alc-flow-path--amber-dash,
+  .alc-flow-path--slate-dot,
+  .alc-flow-node-pulse {
+    animation: none;
+  }
+}
+
+

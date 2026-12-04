@@ -21,6 +21,7 @@ import { LeadForm } from '../components/blocks/LeadForm';
 import { GoogleCircleIcon } from '../components/common/GoogleCircleIcon';
 import { ObsidianSpheresCanvas } from '../components/visuals/ObsidianSpheresCanvas';
 import { ZelligeTechCanvas } from '../components/visuals/ZelligeTechCanvas';
+import { MethodologyFlowDiagram } from '../components/visuals/MethodologyFlowDiagram';
 import {
   buildWhatsAppHref,
   getLocalizedPath,
@@ -338,6 +339,7 @@ export function AgencyHubPage({
         <section className="methode-section">
           <ZelligeTechCanvas subtle />
           <div className="container">
+            <MethodologyFlowDiagram locale={locale} />
             <div className="methode-grid-4">
               {c.pillars.map((pillar) => (
                 <div key={pillar.num} className="methode-step-card">

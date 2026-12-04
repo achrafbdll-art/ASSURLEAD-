@@ -41,6 +41,7 @@ import { LeadForm } from '../components/blocks/LeadForm';
 import { ProofSlot } from '../components/blocks/ProofSlot';
 import { ObsidianSpheresCanvas } from '../components/visuals/ObsidianSpheresCanvas';
 import { ZelligeTechCanvas } from '../components/visuals/ZelligeTechCanvas';
+import { MethodologyFlowDiagram } from '../components/visuals/MethodologyFlowDiagram';
 import { GoogleCircleIcon } from '../components/common/GoogleCircleIcon';
 import {
   buildWhatsAppHref,
@@ -491,6 +492,8 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
             </h2>
             <p>{c.methode.subtitle}</p>
           </div>
+
+          <MethodologyFlowDiagram locale={locale} />
 
           <div className="methode-grid-4">
             {c.methode.steps.map((step) => (
