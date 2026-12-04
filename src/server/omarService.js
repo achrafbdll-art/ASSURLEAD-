@@ -15,7 +15,7 @@ RÈGLES D'OR DE TES RÉPONSES :
    - Fais des réponses courtes, percutantes et bien aérées (3 à 6 phrases ou puces claires).
    - Utilise des chiffres concrets, des délais réels et cite le contexte marocain (Casablanca, Marrakech, Rabat, etc.).
 3. RÉALISATIONS PHARES À CITER QUAND PERTINENT :
-   - Cabinet Assurance Sechkili à Marrakech (www.assurancesechkili.com) : demandes de devis d'assurance en ligne 24h/24, concrétisations directes sur le web et flux continu d'appels téléphoniques qualifiés chaque semaine !
+   - Assurances Echkili à Marrakech (www.assurancesechkili.com) : demandes de devis d'assurance en ligne 24h/24, concrétisations directes sur le web et flux continu d'appels téléphoniques qualifiés chaque semaine !
    - Cabinet Assurances El Omrani (AXA Casablanca - www.assuranceselomrani.com) : 1ère page Google, temps de chargement < 1.2s, tunnel WhatsApp direct.
    - Agence Immobilière Maarif Casablanca : moteur d'acquisition de mandats locaux.
 4. NOS OFFRES CLAIRES :
@@ -102,21 +102,21 @@ export function getLocalOmarResponse(userMessage, lang = 'fr') {
   }
 
   // 2. Assurance / Courtage / Agents d'assurance
-  if (/assurance|courtier|courtage|axa|rma|sanlam|wafa|atlantasanad|sechkili|el omrani|sinistre|auto|sant[eé]|تأمين|مكتب تأمين|وسيط|insurance|broker/.test(q)) {
+  if (/assurance|courtier|courtage|axa|rma|sanlam|wafa|atlantasanad|echkili|sechkili|el omrani|sinistre|auto|sant[eé]|تأمين|مكتب تأمين|وسيط|insurance|broker/.test(q)) {
     if (lang === 'ar') {
       return {
-        reply: `نحن متخصصون رواد في مجال التأمين بالمغرب! منصاتنا تتيح لوكالات التأمين تحصيل طلبات عروض أسعار حقيقية وإغلاق العقود مباشرة عبر الإنترنت.\n\n🏆 **نموذج حي وناجح :**\n• **Cabinet Assurance Sechkili بمراكش (www.assurancesechkili.com)** : يستقبل أسبوعياً طلبات عروض أسعار مؤهلة، concrétisations مباشرة عبر الويب وتدفق مستمر للمكالمات الهاتفية الهاتفية!\n• **Cabinet Assurances El Omrani بالدار البيضاء (www.assuranceselomrani.com)** : تصدر الصفحة الأولى على غوغل وربط فوري بالواتساب.\n\nهل ترغب في مضاعفة عقود التأمين بمكتبك؟ دعنا نطلق مشروعك هذا الأسبوع.`,
+        reply: `نحن متخصصون رواد في مجال التأمين بالمغرب! منصاتنا تتيح لوكالات التأمين تحصيل طلبات عروض أسعار حقيقية وإغلاق العقود مباشرة عبر الإنترنت.\n\n🏆 **نموذج حي وناجح :**\n• **تأمينات الشكيلي بمراكش (www.assurancesechkili.com)** : يستقبل أسبوعياً طلبات عروض أسعار مؤهلة، concrétisations مباشرة عبر الويب وتدفق مستمر للمكالمات الهاتفية!\n• **Cabinet Assurances El Omrani بالدار البيضاء (www.assuranceselomrani.com)** : تصدر الصفحة الأولى على غوغل وربط فوري بالواتساب.\n\nهل ترغب في مضاعفة عقود التأمين بمكتبك؟ دعنا نطلق مشروعك هذا الأسبوع.`,
         actions: [
-          { label: "🛡️ معاينة دراسة حالة مراكش (الشكيلي)", type: "link", url: "/realisation-sechkili.html" },
+          { label: "🛡️ معاينة دراسة حالة مراكش (تأمينات الشكيلي)", type: "link", url: "/realisations" },
           { label: "💬 ناقش مشروع وكالتك عبر واتساب", type: "whatsapp", url: "https://wa.me/212707573162?text=Bonjour%20Omar%2C%20je%20suis%20courtier%20d'assurance%20et%20je%20souhaite%20un%20site%20comme%20assurancesechkili.com" },
           { label: "⚡ حجز تدقيق مجاني لوكالتك (15 دقيقة)", type: "modal" }
         ]
       };
     }
     return {
-      reply: `L'assurance est notre cœur de métier historique ! Nous aidons les agents généraux et courtiers à capter des assurés en recherche active de contrats (Auto, Santé, Risques Pro, Habitation).\n\n🏆 **Preuves concrètes en ligne :**\n• **Cabinet Assurance Sechkili à Marrakech (www.assurancesechkili.com)** : Demandes de devis interactives 24h/24, concrétisations directes en ligne et flux soutenu d'appels téléphoniques entrants chaque semaine !\n• **Cabinet Assurances El Omrani (AXA Casablanca - www.assuranceselomrani.com)** : 1ère page Google sur Casablanca, chargement < 1.2s et tunnel de conversion WhatsApp direct.\n\n⚡ **Passez à l'action dès aujourd'hui :** Votre cabinet peut avoir son système opérationnel en 10 jours ouvrés avec résultats dès le 1er mois.`,
+      reply: `L'assurance est notre cœur de métier historique ! Nous aidons les agents généraux et courtiers à capter des assurés en recherche active de contrats (Auto, Santé, Risques Pro, Habitation).\n\n🏆 **Preuves concrètes en ligne :**\n• **Assurances Echkili à Marrakech (www.assurancesechkili.com)** : Demandes de devis interactives 24h/24, concrétisations directes en ligne et flux soutenu d'appels téléphoniques entrants chaque semaine !\n• **Cabinet Assurances El Omrani (AXA Casablanca - www.assuranceselomrani.com)** : 1ère page Google sur Casablanca, chargement < 1.2s et tunnel de conversion WhatsApp direct.\n\n⚡ **Passez à l'action dès aujourd'hui :** Votre cabinet peut avoir son système opérationnel en 10 jours ouvrés avec résultats dès le 1er mois.`,
       actions: [
-        { label: "🛡️ Voir l'étude détaillée Cabinet Sechkili (Marrakech)", type: "link", url: "/realisation-sechkili.html" },
+        { label: "🛡️ Voir la réalisation Assurances Echkili (Marrakech)", type: "link", url: "/realisations" },
         { label: "🟢 Déployer pour mon cabinet sur WhatsApp", type: "whatsapp", url: "https://wa.me/212707573162?text=Bonjour%20Omar%2C%20je%20dirige%20un%20cabinet%20d'assurance%20et%20je%20souhaite%20un%20moteur%20d'acquisition%20comme%20assurancesechkili.com" },
         { label: "⚡ Réserver mon Audit Spécial Assurance (15 min)", type: "modal" },
         { label: "📞 Échanger au téléphone (+212 707 573 162)", type: "call", url: "tel:+212707573162" }
@@ -181,7 +181,7 @@ export function getLocalOmarResponse(userMessage, lang = 'fr') {
         reply: `أهلاً وسهلاً بك! أنا **عمر**، مستشار استقطاب العملاء وتطوير الأعمال لدى **ASSURLEAD** بالمغرب. 🇲🇦\n\nنساعد الشركات، مكاتب التأمين والمهن الحرة على تحويل مواقعهم إلى محركات حقيقية لجلب طلبات عروض الأسعار والزبائن عبر غوغل وواتساب.\n\nكيف يمكنني مساعدتك اليوم؟ يمكنك اختيار موضوع للبدء فوراً:`,
         actions: [
           { label: "💰 كم تكلفة الموقع؟", type: "prompt", text: "Quels sont vos tarifs pour un site web ?" },
-          { label: "🛡️ مواقع وكالات التأمين (نموذج الشكيلي)", type: "link", url: "/realisation-sechkili.html" },
+          { label: "🛡️ مواقع وكالات التأمين (تأمينات الشكيلي)", type: "link", url: "/realisations" },
           { label: "⚡ حجز تدقيق مجاني لموقعي (15 دقيقة)", type: "modal" },
           { label: "💬 محادثة مباشرة عبر واتساب", type: "whatsapp", url: "https://wa.me/212707573162?text=Bonjour%20Omar%2C%20je%20d%C3%A9couvre%20ASSURLEAD%20et%20je%20souhaite%20des%20informations" }
         ]
@@ -191,7 +191,7 @@ export function getLocalOmarResponse(userMessage, lang = 'fr') {
       reply: `Bonjour et bienvenue ! Je suis **Omar**, conseiller commercial et expert acquisition digitale chez **ASSURLEAD** au Maroc. 🇲🇦\n\nNous concevons des sites web performants taillés pour capter des clients qualifiés et propulser votre entreprise en 1ère page Google (Casablanca, Marrakech, Rabat, Tanger, etc.).\n\n⚡ **Comment puis-je vous aider à accélérer votre activité aujourd'hui ?**`,
       actions: [
         { label: "💰 Combien coûte un site web ?", type: "prompt", text: "Combien coûte un site web chez AssurLead ?" },
-        { label: "🛡️ Cas d'Assurance (Cabinet Sechkili Marrakech)", type: "link", url: "/realisation-sechkili.html" },
+        { label: "🛡️ Cas d'Assurance (Assurances Echkili Marrakech)", type: "link", url: "/realisations" },
         { label: "⚡ Réserver mon Audit SEO Gratuit (15 min)", type: "modal" },
         { label: "🟢 Discuter directement sur WhatsApp", type: "whatsapp", url: "https://wa.me/212707573162?text=Bonjour%20Omar%2C%20je%20souhaite%20un%20%C3%A9change%20pour%20d%C3%A9velopper%20mon%20activit%C3%A9" }
       ]
@@ -282,11 +282,11 @@ export async function handleOmarChat({ message, history = [], lang = 'fr' }) {
           type: "modal"
         });
 
-        if (/sechkili|marrakech|assurance|courtier|courtage/.test(lower)) {
+        if (/echkili|sechkili|marrakech|assurance|courtier|courtage/.test(lower)) {
           actions.push({
-            label: "🛡️ Voir la réalisation Sechkili Marrakech",
+            label: "🛡️ Voir la réalisation Assurances Echkili Marrakech",
             type: "link",
-            url: "/realisation-sechkili.html"
+            url: "/realisations"
           });
         } else {
           actions.push({

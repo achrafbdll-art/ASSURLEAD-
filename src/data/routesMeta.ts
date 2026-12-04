@@ -68,24 +68,24 @@ export const ROUTES_META: RouteMetaEntry[] = [
       'Website design agency in Casablanca: fast business or e-commerce websites with local SEO and WhatsApp integration. Free 48h business audit.',
     priority: 0.95,
     changefreq: 'weekly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/creation-site-web-maroc',
     arPath: '/ar/creation-site-web-maroc',
     enPath: '/en/creation-site-web-maroc',
-    title: 'Création de site web au Maroc : vitrine, e-commerce | AssurLeadCom',
+    title: 'Création site web Maroc : vitrine & SEO | AssurLeadCom',
     description:
       'Création de site web au Maroc pour PME et cabinets : devis clair, livraison en 10 à 14 jours, SEO local et WhatsApp. Audit gratuit sous 48 h.',
     arTitle: 'تصميم موقع إلكتروني في المغرب: تعريفي ومتاجر | AssurLeadCom',
     arDescription:
       'إنشاء مواقع الويب في المغرب للشركات والمكاتب: تسليم خلال 10 إلى 14 يوم عمل، سيو محلي وربط واتساب. تدقيق مجاني خلال 48 ساعة عمل.',
-    enTitle: 'Website Design in Morocco: Corporate & SEO | AssurLeadCom',
+    enTitle: 'Web Design Morocco: Corporate SEO | AssurLeadCom',
     enDescription:
       'Website design in Morocco for SMEs and practices: transparent quotes, 10–14 business day delivery, local SEO & WhatsApp. Free 48h audit.',
     priority: 0.95,
     changefreq: 'weekly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/prix-creation-site-web-maroc',
@@ -102,7 +102,7 @@ export const ROUTES_META: RouteMetaEntry[] = [
       'Transparent website design pricing in Morocco from 2,000 MAD to 12,000 MAD+ with clear monthly maintenance. Free audit within 48h.',
     priority: 0.9,
     changefreq: 'monthly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/creation-site-vitrine-maroc',
@@ -114,12 +114,12 @@ export const ROUTES_META: RouteMetaEntry[] = [
     arTitle: 'تصميم موقع تعريفي احترافي في المغرب | AssurLeadCom',
     arDescription:
       'تصميم موقع تعريفي سريع في المغرب يُسلم خلال 10 إلى 14 يوم عمل مع ربط مباشر بواتساب وبنية سيو محلية.',
-    enTitle: 'Business Website Design Morocco & Local SEO | AssurLeadCom',
+    enTitle: 'Business Website Design Morocco | AssurLeadCom',
     enDescription:
       'Professional business website in Morocco delivered in 10–14 business days with direct WhatsApp click-to-chat and local SEO architecture.',
     priority: 0.85,
     changefreq: 'monthly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/creation-site-ecommerce-maroc',
@@ -136,13 +136,13 @@ export const ROUTES_META: RouteMetaEntry[] = [
       'High-speed e-commerce store development in Morocco for mobile shoppers: local checkout, SEO product pages, and WhatsApp ordering.',
     priority: 0.85,
     changefreq: 'monthly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/referencement-seo-casablanca',
     arPath: '/ar/referencement-seo-casablanca',
     enPath: '/en/referencement-seo-casablanca',
-    title: 'Référencement SEO Casablanca & Google Maps | AssurLeadCom',
+    title: 'SEO Casablanca & Google Maps | AssurLeadCom',
     description:
       'Optimisation SEO technique et locale à Casablanca : structure sémantique, fiche Google Business Profile et suivi mensuel.',
     arTitle: 'تحسين محركات البحث سيو الدار البيضاء | AssurLeadCom',
@@ -153,30 +153,30 @@ export const ROUTES_META: RouteMetaEntry[] = [
       'Technical and local SEO in Casablanca: semantic structure, Google Business Profile alignment, and transparent monthly reporting.',
     priority: 0.85,
     changefreq: 'monthly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/creation-site-web-rabat',
     arPath: '/ar/creation-site-web-rabat',
     enPath: '/en/creation-site-web-rabat',
-    title: 'Création de site web Rabat pour cabinets & PME | AssurLeadCom',
+    title: 'Création site web Rabat & SEO local | AssurLeadCom',
     description:
       'Création de site web à Rabat rapide, structuré pour le SEO local et l’intégration WhatsApp. Audit gratuit sous 48 h ouvrées.',
     arTitle: 'تصميم مواقع الويب في الرباط للمكاتب والشركات | AssurLeadCom',
     arDescription:
       'إنشاء مواقع ويب سريعة في الرباط مهيكلة للسيو المحلي وربط واتساب المباشر. تدقيق مجاني خلال 48 ساعة عمل.',
-    enTitle: 'Website Design in Rabat for Practices & SMEs | AssurLeadCom',
+    enTitle: 'Website Design Rabat & Local SEO | AssurLeadCom',
     enDescription:
       'Fast website design in Rabat built for local SEO visibility and direct WhatsApp inquiries. Free audit within 48 business hours.',
     priority: 0.8,
     changefreq: 'monthly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/creation-site-web-marrakech',
     arPath: '/ar/creation-site-web-marrakech',
     enPath: '/en/creation-site-web-marrakech',
-    title: 'Création de site web Marrakech rapide & SEO | AssurLeadCom',
+    title: 'Site web Marrakech rapide & SEO | AssurLeadCom',
     description:
       'Agence création de site web à Marrakech pour hôtellerie, immobilier, santé et PME. Livraison en 10 à 14 jours ouvrés.',
     arTitle: 'تصميم مواقع الويب في مراكش سريع ومهيأ للسيو | AssurLeadCom',
@@ -187,30 +187,30 @@ export const ROUTES_META: RouteMetaEntry[] = [
       'Website design agency in Marrakech for hospitality, real estate, healthcare, and SMEs. Delivered in 10 to 14 business days.',
     priority: 0.8,
     changefreq: 'monthly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/creation-site-web-tanger',
     arPath: '/ar/creation-site-web-tanger',
     enPath: '/en/creation-site-web-tanger',
-    title: 'Création de site web Tanger B2B & services | AssurLeadCom',
+    title: 'Site web Tanger B2B & services | AssurLeadCom',
     description:
       'Conception de sites web rapides à Tanger pour entreprises B2B, logistique et services locaux avec WhatsApp intégré.',
     arTitle: 'تصميم مواقع الويب في طنجة للشركات والخدمات | AssurLeadCom',
     arDescription:
       'تصميم مواقع سريعة في طنجة لشركات B2B واللوجستيك والخدمات المحلية مع ربط واتساب المباشر.',
-    enTitle: 'Website Design in Tangier for B2B & Services | AssurLeadCom',
+    enTitle: 'Website Design Tangier B2B & SEO | AssurLeadCom',
     enDescription:
       'Fast website design in Tangier for B2B companies, logistics, and local service providers with integrated WhatsApp routing.',
     priority: 0.8,
     changefreq: 'monthly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/creation-site-web-fes',
     arPath: '/ar/creation-site-web-fes',
     enPath: '/en/creation-site-web-fes',
-    title: 'Création de site web Fès professionnel & SEO | AssurLeadCom',
+    title: 'Création site web Fès & SEO local | AssurLeadCom',
     description:
       'Création de site web à Fès pour cabinets, artisans et PME : vitesse mobile, SEO local et formulaire court.',
     arTitle: 'تصميم مواقع الويب في فاس باحترافية وسيو محلي | AssurLeadCom',
@@ -221,24 +221,24 @@ export const ROUTES_META: RouteMetaEntry[] = [
       'Professional website design in Fez for practices, craftsmen, and SMEs: fast mobile loading, local SEO, and concise lead forms.',
     priority: 0.8,
     changefreq: 'monthly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/creation-site-web-agadir',
     arPath: '/ar/creation-site-web-agadir',
     enPath: '/en/creation-site-web-agadir',
-    title: 'Création de site web Agadir tourisme & PME | AssurLeadCom',
+    title: 'Site web Agadir tourisme & PME | AssurLeadCom',
     description:
       'Création de site internet à Agadir : présence locale Google, parcours mobile rapide et prise de contact WhatsApp.',
     arTitle: 'تصميم مواقع الويب في أكادير للسياحة والشركات | AssurLeadCom',
     arDescription:
       'إنشاء موقع إلكتروني في أكادير: حضور قوي في بحث جوجل المحلي، تصفح سريع عبر الهاتف وتواصل مباشر عبر واتساب.',
-    enTitle: 'Website Design in Agadir for Tourism & SMEs | AssurLeadCom',
+    enTitle: 'Website Design Agadir Tourism & SEO | AssurLeadCom',
     enDescription:
       'Website creation in Agadir built for local Google visibility, fast mobile navigation, and instant WhatsApp client contact.',
     priority: 0.8,
     changefreq: 'monthly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/secteurs/assurance',
@@ -255,13 +255,13 @@ export const ROUTES_META: RouteMetaEntry[] = [
       'Website design for insurance brokers and agents in Morocco: dedicated quote flows, WhatsApp per coverage line, and local SEO.',
     priority: 0.8,
     changefreq: 'monthly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/secteurs/cabinet-medical',
     arPath: '/ar/secteurs/cabinet-medical',
     enPath: '/en/secteurs/cabinet-medical',
-    title: 'Site web cabinet médical Casablanca & Maroc | AssurLeadCom',
+    title: 'Site web cabinet médical Maroc | AssurLeadCom',
     description:
       'Site web sobre et rapide pour médecins et cliniques au Maroc : prise de rendez-vous WhatsApp, appel direct et Google Maps.',
     arTitle: 'تصميم موقع عيادة طبية في المغرب | AssurLeadCom',
@@ -272,13 +272,13 @@ export const ROUTES_META: RouteMetaEntry[] = [
       'Fast, dignified websites for doctors and clinics in Morocco: WhatsApp appointment booking, direct calls, and Google Maps.',
     priority: 0.8,
     changefreq: 'monthly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/secteurs/avocat',
     arPath: '/ar/secteurs/avocat',
     enPath: '/en/secteurs/avocat',
-    title: 'Site web cabinet avocat Casablanca & Maroc | AssurLeadCom',
+    title: 'Site web cabinet avocat Maroc | AssurLeadCom',
     description:
       'Création de site institutionnel pour cabinets d’avocats au Maroc dans le respect déontologique et SEO local.',
     arTitle: 'تصميم موقع مكتب محاماة في المغرب | AssurLeadCom',
@@ -289,7 +289,7 @@ export const ROUTES_META: RouteMetaEntry[] = [
       'Institutional websites for law firms in Morocco compliant with professional standards and structured for local practice-area SEO.',
     priority: 0.8,
     changefreq: 'monthly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/secteurs/immobilier',
@@ -306,16 +306,16 @@ export const ROUTES_META: RouteMetaEntry[] = [
       'Websites for real estate agencies and developers in Morocco: smooth mobile browsing, neighborhood pages, and WhatsApp tour booking.',
     priority: 0.8,
     changefreq: 'monthly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/secteurs/restaurant',
     arPath: '/ar/secteurs/restaurant',
     enPath: '/en/secteurs/restaurant',
-    title: 'Site web restaurant Casablanca & Maroc SEO | AssurLeadCom',
+    title: 'Site web restaurant Maroc & SEO | AssurLeadCom',
     description:
       'Création de site web pour restaurants au Maroc : menu mobile ultra-rapide, réservation WhatsApp et fiche Google Maps.',
-    arTitle: 'تصميم موقع مطعم في المغرب سريع ومربوط بالخرائط | AssurLeadCom',
+    arTitle: 'تصميم موقع مطعم في المغرب وربط الخرائط | AssurLeadCom',
     arDescription:
       'إنشاء مواقع للمطاعم في المغرب: قائمة طعام سريعة التصفح على الهاتف، حجز مباشر عبر واتساب وتهيئة ملف خرائط جوجل.',
     enTitle: 'Restaurant Website Design in Morocco | AssurLeadCom',
@@ -323,7 +323,7 @@ export const ROUTES_META: RouteMetaEntry[] = [
       'Website design for restaurants in Morocco: ultra-fast mobile menus, direct WhatsApp table booking, and Google Maps optimization.',
     priority: 0.8,
     changefreq: 'monthly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/realisations',
@@ -340,7 +340,7 @@ export const ROUTES_META: RouteMetaEntry[] = [
       'Explore our web and local SEO deployments in Morocco with measurable tracking of calls, WhatsApp messages, and quote requests.',
     priority: 0.75,
     changefreq: 'monthly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/realisations/assurances-el-omrani',
@@ -357,13 +357,13 @@ export const ROUTES_META: RouteMetaEntry[] = [
       'Overview of the web architecture, local SEO, and WhatsApp lead flow built for Assurances El Omrani in Casablanca.',
     priority: 0.7,
     changefreq: 'monthly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/blog',
     arPath: '/ar/blog',
     enPath: '/en/blog',
-    title: 'Blog SEO local & création de site web Maroc | AssurLeadCom',
+    title: 'Blog SEO local & site web Maroc | AssurLeadCom',
     description:
       'Guides pratiques pour dirigeants au Maroc : coûts réels d’un site web, SEO local Casablanca et conversion WhatsApp.',
     arTitle: 'مدونة السيو المحلي وتصميم المواقع بالمغرب | AssurLeadCom',
@@ -374,7 +374,7 @@ export const ROUTES_META: RouteMetaEntry[] = [
       'Practical guides for business owners in Morocco: real website costs, Casablanca local SEO, and WhatsApp lead conversion.',
     priority: 0.75,
     changefreq: 'monthly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/a-propos',
@@ -391,7 +391,7 @@ export const ROUTES_META: RouteMetaEntry[] = [
       'Meet the AssurLeadCom team, explore our 4-step workflow, and review our commitments for website creation across Morocco.',
     priority: 0.7,
     changefreq: 'monthly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/contact',
@@ -408,7 +408,7 @@ export const ROUTES_META: RouteMetaEntry[] = [
       'Request your free audit within 48 business hours or reach AssurLeadCom directly via WhatsApp, phone, or our short inquiry form.',
     priority: 0.85,
     changefreq: 'monthly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/mentions-legales',
@@ -420,9 +420,9 @@ export const ROUTES_META: RouteMetaEntry[] = [
     arDescription: 'البيانات القانونية ومعلومات الناشر الرسمية الخاصة بموقع AssurLeadCom في المغرب.',
     enTitle: 'Legal Notice | AssurLeadCom',
     enDescription: 'Official legal information and publisher details for AssurLeadCom in Morocco.',
-    priority: 0.3,
+    priority: 0.4,
     changefreq: 'monthly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/confidentialite',
@@ -431,15 +431,15 @@ export const ROUTES_META: RouteMetaEntry[] = [
     title: 'Politique de confidentialité (Loi 09-08) | AssurLeadCom',
     description:
       'Politique de protection des données personnelles d’AssurLeadCom conforme à la loi marocaine 09-08.',
-    arTitle: 'سياسة الخصوصية وحماية البيانات (القانون 09-08) | AssurLeadCom',
+    arTitle: 'سياسة الخصوصية وحماية البيانات 09-08 | AssurLeadCom',
     arDescription:
       'سياسة حماية المعطيات الشخصية لدى AssurLeadCom المطابقة لمقتضيات القانون المغربي رقم 09-08.',
     enTitle: 'Privacy Policy (Moroccan Law 09-08) | AssurLeadCom',
     enDescription:
       'AssurLeadCom personal data protection policy compliant with Moroccan Law 09-08.',
-    priority: 0.3,
+    priority: 0.4,
     changefreq: 'monthly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/cgv',
@@ -454,9 +454,9 @@ export const ROUTES_META: RouteMetaEntry[] = [
     enTitle: 'Terms & Conditions of Service | AssurLeadCom',
     enDescription:
       'General terms of service, delivery timelines, and monthly maintenance policy for AssurLeadCom.',
-    priority: 0.3,
+    priority: 0.4,
     changefreq: 'monthly',
-    inSitemap: false,
+    inSitemap: true,
   },
   {
     path: '/expertise',

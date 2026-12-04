@@ -14,19 +14,51 @@ const EXPERTISE_SLUGS = [
   'tracking-pilotage-continu',
 ];
 
+const PRIMARY_BASE_PATHS = [
+  'creation-site-web-casablanca',
+  'creation-site-web-maroc',
+  'prix-creation-site-web-maroc',
+  'creation-site-vitrine-maroc',
+  'creation-site-ecommerce-maroc',
+  'referencement-seo-casablanca',
+  'creation-site-web-rabat',
+  'creation-site-web-marrakech',
+  'creation-site-web-tanger',
+  'creation-site-web-fes',
+  'creation-site-web-agadir',
+  'secteurs/assurance',
+  'secteurs/cabinet-medical',
+  'secteurs/avocat',
+  'secteurs/immobilier',
+  'secteurs/restaurant',
+  'realisations',
+  'realisations/assurances-el-omrani',
+  'blog',
+  'a-propos',
+  'contact',
+  'mentions-legales',
+  'confidentialite',
+  'cgv',
+];
+
 const PAGES_TO_CHECK = [
-  { file: 'index.html', expectedCanonical: 'https://www.assurleadcom.com/', checkTitleLength: true },
-  { file: 'ar.html', expectedCanonical: 'https://www.assurleadcom.com/ar', checkTitleLength: true },
-  { file: 'en.html', expectedCanonical: 'https://www.assurleadcom.com/en', checkTitleLength: true },
-  { file: 'expertise.html', expectedCanonical: 'https://www.assurleadcom.com/expertise', checkTitleLength: true },
-  { file: 'ar/expertise.html', expectedCanonical: 'https://www.assurleadcom.com/ar/expertise', checkTitleLength: true },
-  { file: 'en/expertise.html', expectedCanonical: 'https://www.assurleadcom.com/en/expertise', checkTitleLength: true },
+  { file: 'index.html', expectedCanonical: 'https://www.assurleadcom.com/', checkTitleLength: true, allowNoindex: false },
+  { file: 'ar.html', expectedCanonical: 'https://www.assurleadcom.com/ar', checkTitleLength: true, allowNoindex: false },
+  { file: 'en.html', expectedCanonical: 'https://www.assurleadcom.com/en', checkTitleLength: true, allowNoindex: false },
+  { file: 'expertise.html', expectedCanonical: 'https://www.assurleadcom.com/expertise', checkTitleLength: true, allowNoindex: false },
+  { file: 'ar/expertise.html', expectedCanonical: 'https://www.assurleadcom.com/ar/expertise', checkTitleLength: true, allowNoindex: false },
+  { file: 'en/expertise.html', expectedCanonical: 'https://www.assurleadcom.com/en/expertise', checkTitleLength: true, allowNoindex: false },
   ...EXPERTISE_SLUGS.flatMap((slug) => [
-    { file: `expertise/${slug}.html`, expectedCanonical: `https://www.assurleadcom.com/expertise/${slug}`, checkTitleLength: true },
-    { file: `ar/expertise/${slug}.html`, expectedCanonical: `https://www.assurleadcom.com/ar/expertise/${slug}`, checkTitleLength: true },
-    { file: `en/expertise/${slug}.html`, expectedCanonical: `https://www.assurleadcom.com/en/expertise/${slug}`, checkTitleLength: true },
+    { file: `expertise/${slug}.html`, expectedCanonical: `https://www.assurleadcom.com/expertise/${slug}`, checkTitleLength: true, allowNoindex: false },
+    { file: `ar/expertise/${slug}.html`, expectedCanonical: `https://www.assurleadcom.com/ar/expertise/${slug}`, checkTitleLength: true, allowNoindex: false },
+    { file: `en/expertise/${slug}.html`, expectedCanonical: `https://www.assurleadcom.com/en/expertise/${slug}`, checkTitleLength: true, allowNoindex: false },
   ]),
-  { file: '404.html', expectedCanonical: 'https://www.assurleadcom.com/404', checkTitleLength: true },
+  ...PRIMARY_BASE_PATHS.flatMap((slug) => [
+    { file: `${slug}.html`, expectedCanonical: `https://www.assurleadcom.com/${slug}`, checkTitleLength: true, allowNoindex: false },
+    { file: `ar/${slug}.html`, expectedCanonical: `https://www.assurleadcom.com/ar/${slug}`, checkTitleLength: true, allowNoindex: false },
+    { file: `en/${slug}.html`, expectedCanonical: `https://www.assurleadcom.com/en/${slug}`, checkTitleLength: true, allowNoindex: false },
+  ]),
+  { file: '404.html', expectedCanonical: 'https://www.assurleadcom.com/404', checkTitleLength: true, allowNoindex: true },
 ];
 
 const FORBIDDEN_PATTERNS = [
@@ -35,6 +67,8 @@ const FORBIDDEN_PATTERNS = [
   'Répond en 1s',
   'me-preloader',
   '+42 leads',
+  'PlannedPageStub',
+  'À RÉDIGER EN',
 ];
 
 let failed = false;
@@ -67,7 +101,12 @@ for (const page of PAGES_TO_CHECK) {
     fail(`dist/${page.file}: expected exactly 1 <h1>, found ${h1Matches.length}.`);
   }
 
-  // 3. Title check
+  // 3. Noindex check for primary pages
+  if (!page.allowNoindex && html.includes('noindex')) {
+    fail(`dist/${page.file}: primary page unexpectedly contains "noindex".`);
+  }
+
+  // 4. Title check
   const titleMatch = html.match(/<title[^>]*>([^<]+)<\/title>/);
   if (!titleMatch) {
     fail(`dist/${page.file}: missing <title>.`);
@@ -80,7 +119,7 @@ for (const page of PAGES_TO_CHECK) {
     }
   }
 
-  // 4. Meta description check
+  // 5. Meta description check
   const descMatch = html.match(/<meta[^>]*name="description"[^>]*content="([^"]*)"/);
   if (!descMatch) {
     fail(`dist/${page.file}: missing <meta name="description">.`);
@@ -93,7 +132,7 @@ for (const page of PAGES_TO_CHECK) {
     }
   }
 
-  // 5. Canonical & hreflang check
+  // 6. Canonical & hreflang check
   const canonicalMatch = html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/);
   if (!canonicalMatch || canonicalMatch[1] !== page.expectedCanonical) {
     fail(
@@ -110,7 +149,7 @@ for (const page of PAGES_TO_CHECK) {
     fail(`dist/${page.file}: missing hreflang="en".`);
   }
 
-  // 6. JSON-LD validity check
+  // 7. JSON-LD validity check
   const ldMatches = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
   if (ldMatches.length === 0) {
     fail(`dist/${page.file}: missing JSON-LD script.`);
@@ -124,7 +163,7 @@ for (const page of PAGES_TO_CHECK) {
     }
   }
 
-  // 7. Forbidden terms check
+  // 8. Forbidden terms check
   for (const term of FORBIDDEN_PATTERNS) {
     if (html.includes(term)) {
       fail(`dist/${page.file}: contains forbidden string "${term}".`);
@@ -132,7 +171,7 @@ for (const page of PAGES_TO_CHECK) {
   }
 }
 
-// 8. Check initial JS payload referenced by index.html (entry + modulepreload)
+// 9. Check initial JS payload referenced by index.html (entry + modulepreload)
 const indexHtml = readFileSync(join(DIST_DIR, 'index.html'), 'utf-8');
 const jsRefs = new Set([
   ...[...indexHtml.matchAll(/src="(\/assets\/[^"]+\.js)"/g)].map((m) => m[1]),
@@ -151,7 +190,7 @@ for (const rel of jsRefs) {
 const totalRawKb = (totalInitialJsBytes / 1024).toFixed(1);
 const totalGzipKb = (totalInitialJsGzipBytes / 1024).toFixed(1);
 console.log(
-  `Initial JS referenced by dist/index.html: ${totalRawKb} KB raw / ${totalGzipKb} KB gzip (${jsRefs.size} file(s))`
+  `Verified ${PAGES_TO_CHECK.length} pre-rendered HTML files. Initial JS referenced by dist/index.html: ${totalRawKb} KB raw / ${totalGzipKb} KB gzip (${jsRefs.size} file(s))`
 );
 
 if (totalInitialJsGzipBytes > 200 * 1024) {

@@ -7,6 +7,7 @@ import {
   SITE_CONFIG,
   type Locale,
 } from '../../config/site';
+import { GoogleCircleIcon } from '../common/GoogleCircleIcon';
 
 interface HeaderProps {
   locale: Locale;
@@ -34,6 +35,12 @@ const MENU_ARIA: Record<Locale, string> = {
   fr: 'Menu mobile',
   ar: 'القائمة',
   en: 'Mobile menu',
+};
+
+const ADDRESS_ARIA: Record<Locale, string> = {
+  fr: 'Adresse AssurLeadCom sur Google Maps',
+  ar: 'موقع AssurLeadCom على خرائط جوجل',
+  en: 'AssurLeadCom address on Google Maps',
 };
 
 const LANG_SWITCHER_ITEMS: ReadonlyArray<{
@@ -174,6 +181,17 @@ export function Header({ locale }: HeaderProps) {
         </ul>
 
         <div className="nav-right">
+          <a
+            href={SITE_CONFIG.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="alc-header-google"
+            aria-label={ADDRESS_ARIA[locale]}
+            title={ADDRESS_ARIA[locale]}
+          >
+            <GoogleCircleIcon size={16} />
+          </a>
+
           <a
             href={SITE_CONFIG.facebookUrl}
             target="_blank"

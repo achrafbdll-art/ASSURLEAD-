@@ -1,0 +1,415 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  MessageCircle,
+  Phone,
+} from 'lucide-react';
+import { SiteLayout } from '../components/layout/SiteLayout';
+import { SeoHead } from '../components/seo/SeoHead';
+import {
+  buildFaqSchema,
+  buildOrganizationSchema,
+} from '../components/seo/jsonLd';
+import { FaqAccordion } from '../components/blocks/FaqAccordion';
+import { LeadForm } from '../components/blocks/LeadForm';
+import { ObsidianSpheresCanvas } from '../components/visuals/ObsidianSpheresCanvas';
+import { ZelligeTechCanvas } from '../components/visuals/ZelligeTechCanvas';
+import {
+  buildWhatsAppHref,
+  getLocalizedPath,
+  SITE_CONFIG,
+  type Locale,
+} from '../config/site';
+import { trackEvent } from '../config/analytics';
+import { getRouteMetaLocalized } from '../data/routesMeta';
+import {
+  EL_OMRANI_COPY,
+  PORTFOLIO_COPY,
+} from '../data/editorialPagesContent';
+import type { ShowcaseCategory, ShowcaseWorkItem } from '../data/homeContent';
+import type { RouteMetaEntry } from '../types/seo';
+
+import showcaseSechkiliImg from '../assets/images/showcase_sechkili_marrakech_1795736968376.jpg';
+import showcaseElOmraniImg from '../assets/images/showcase_elomrani_casa_1795736969024.jpg';
+import showcaseNordAirImg from '../assets/images/showcase_nordair_tanger_1795736970111.jpg';
+import showcaseAnfaImg from '../assets/images/showcase_anfa_dental_1795736970533.jpg';
+
+const SHOWCASE_IMAGES: Record<ShowcaseWorkItem['imageKey'], string> = {
+  sechkili: showcaseSechkiliImg,
+  elomrani: showcaseElOmraniImg,
+  nordair: showcaseNordAirImg,
+  anfa: showcaseAnfaImg,
+};
+
+interface CaseStudiesPageProps {
+  mode: 'index' | 'el-omrani';
+  meta: RouteMetaEntry;
+  locale?: Locale;
+}
+
+const LABELS = {
+  fr: {
+    home: 'Accueil',
+    callPrefix: 'Appeler',
+    contactBadge: 'AUDIT GRATUIT SOUS 48 H OUVRÉES',
+    contactTitle: 'Déployer une architecture équivalente',
+    contactSub:
+      'Recevez un diagnostic sur mesure sous 48 h ouvrées pour votre activité au Maroc.',
+    faqBadge: 'QUESTIONS FRÉQUENTES',
+    faqTitle1: 'Questions sur',
+    faqTitle2: 'nos déploiements',
+    allPortfolio: 'Voir toutes nos réalisations',
+  },
+  ar: {
+    home: 'الرئيسية',
+    callPrefix: 'اتصل بنا',
+    contactBadge: 'تدقيق مجاني خلال 48 ساعة عمل',
+    contactTitle: 'تطبيق هيكلة مماثلة لنشاطك',
+    contactSub:
+      'احصل على تشخيص مخصص خلال 48 ساعة عمل لمشروعك في المغرب.',
+    faqBadge: 'الأسئلة الشائعة',
+    faqTitle1: 'أسئلة حول',
+    faqTitle2: 'مشاريعنا المنجزة',
+    allPortfolio: 'العودة إلى جميع الأعمال',
+  },
+  en: {
+    home: 'Home',
+    callPrefix: 'Call',
+    contactBadge: 'FREE AUDIT WITHIN 48 BUSINESS HOURS',
+    contactTitle: 'Deploy a comparable architecture',
+    contactSub:
+      'Receive a tailored audit within 48 business hours for your Moroccan business.',
+    faqBadge: 'FREQUENTLY ASKED QUESTIONS',
+    faqTitle1: 'Questions about',
+    faqTitle2: 'our case studies',
+    allPortfolio: 'View all case studies',
+  },
+} as const;
+
+export function CaseStudiesPage({
+  mode,
+  meta,
+  locale = 'fr',
+}: CaseStudiesPageProps) {
+  const localizedMeta = getRouteMetaLocalized(meta, locale);
+  const ui = LABELS[locale];
+  const homePath = getLocalizedPath('/', locale);
+  const portfolioPath = getLocalizedPath('/realisations', locale);
+  const canonicalPath = localizedMeta.path;
+
+  const [filter, setFilter] = useState<'all' | ShowcaseCategory>('all');
+
+  if (mode === 'el-omrani') {
+    const c = EL_OMRANI_COPY[locale];
+    const breadcrumbs = [
+      { label: ui.home, to: homePath },
+      { label: c.crumbParent, to: portfolioPath },
+      { label: c.crumb },
+    ];
+
+    return (
+      <SiteLayout
+        locale={locale}
+        pageSlug={canonicalPath}
+        whatsappText={c.waMsg}
+        breadcrumbs={breadcrumbs}
+      >
+        <SeoHead
+          title={localizedMeta.title}
+          description={localizedMeta.description}
+          canonicalPath={canonicalPath}
+          locale={locale}
+          frPath={meta.path}
+          arPath={meta.arPath}
+          enPath={meta.enPath}
+          breadcrumbs={breadcrumbs}
+          schemas={[buildOrganizationSchema(), buildFaqSchema(c.faq)]}
+        />
+
+        <section className="hero alc-hero-static-bg alc-subpage-hero">
+          <div className="hero-canvas" aria-hidden="true">
+            <ObsidianSpheresCanvas subtle />
+          </div>
+          <div className="container hero-grid">
+            <div className="hero-content">
+              <span className="badge alc-subpage-badge">{c.badge}</span>
+              <div className="hero-rubrique-card">
+                <h1>
+                  <span className="hero-headline-single">{c.h1}</span>
+                  <br />
+                  <span className="neon">{c.h1Highlight}</span>
+                </h1>
+                <p className="hero-paragraph-glow">{c.intro}</p>
+              </div>
+              <div className="hero-btns">
+                <a
+                  href={buildWhatsAppHref(c.waMsg)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary"
+                  onClick={() =>
+                    trackEvent('click_whatsapp', {
+                      page: canonicalPath,
+                      placement: 'case_study_hero',
+                    })
+                  }
+                >
+                  <MessageCircle size={16} aria-hidden="true" />
+                  <span>{PORTFOLIO_COPY[locale].auditCta}</span>
+                </a>
+                <Link to={portfolioPath} className="btn btn-outline">
+                  <span>{ui.allPortfolio}</span>
+                  <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="methode-section">
+          <ZelligeTechCanvas subtle />
+          <div className="container">
+            <div className="alc-case-showcase-split">
+              <div className="alc-case-image-frame">
+                <img
+                  src={showcaseElOmraniImg}
+                  alt={c.h1}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div className="alc-case-context-panel">
+                <h2>{c.contextTitle}</h2>
+                <p>{c.contextBody}</p>
+                <div className="alc-case-metrics-grid">
+                  {c.metrics.map((m) => (
+                    <div key={m.label} className="alc-case-metric-item">
+                      <span className="alc-case-metric-label">{m.label}</span>
+                      <strong className="alc-case-metric-val">{m.value}</strong>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="methode-grid-4">
+              {c.steps.map((step) => (
+                <div key={step.num} className="methode-step-card">
+                  <span className="methode-step-num">{step.num}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                  <div className="step-tag">
+                    <CheckCircle2 size={13} aria-hidden="true" /> {step.tag}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="faq-section">
+          <ZelligeTechCanvas subtle />
+          <div className="container">
+            <div className="section-header text-center">
+              <span className="badge">{ui.faqBadge}</span>
+              <h2>
+                {ui.faqTitle1}{' '}
+                <span className="neon">{ui.faqTitle2}</span>
+              </h2>
+            </div>
+            <FaqAccordion items={c.faq} idPrefix={`el-omrani-${locale}`} />
+          </div>
+        </section>
+
+        <section className="contact">
+          <div className="contact-canvas" aria-hidden="true">
+            <ObsidianSpheresCanvas subtle />
+          </div>
+          <div className="container">
+            <div className="section-header text-center">
+              <span className="badge">{ui.contactBadge}</span>
+              <h2>{ui.contactTitle}</h2>
+              <p>{ui.contactSub}</p>
+            </div>
+            <div className="alc-single-form-wrap">
+              <LeadForm pageSlug={canonicalPath} locale={locale} />
+            </div>
+          </div>
+        </section>
+      </SiteLayout>
+    );
+  }
+
+  const c = PORTFOLIO_COPY[locale];
+  const breadcrumbs = [
+    { label: ui.home, to: homePath },
+    { label: c.crumb },
+  ];
+  const filteredWorks =
+    filter === 'all'
+      ? c.works
+      : c.works.filter((w) => w.categories.includes(filter));
+
+  return (
+    <SiteLayout
+      locale={locale}
+      pageSlug={canonicalPath}
+      whatsappText={c.waMsg}
+      breadcrumbs={breadcrumbs}
+    >
+      <SeoHead
+        title={localizedMeta.title}
+        description={localizedMeta.description}
+        canonicalPath={canonicalPath}
+        locale={locale}
+        frPath={meta.path}
+        arPath={meta.arPath}
+        enPath={meta.enPath}
+        breadcrumbs={breadcrumbs}
+        schemas={[buildOrganizationSchema(), buildFaqSchema(c.faq)]}
+      />
+
+      <section className="hero alc-hero-static-bg alc-subpage-hero">
+        <div className="hero-canvas" aria-hidden="true">
+          <ObsidianSpheresCanvas subtle />
+        </div>
+        <div className="container hero-grid">
+          <div className="hero-content">
+            <span className="badge alc-subpage-badge">{c.badge}</span>
+            <div className="hero-rubrique-card">
+              <h1>
+                <span className="hero-headline-single">{c.h1}</span>
+                <br />
+                <span className="neon">{c.h1Highlight}</span>
+              </h1>
+              <p className="hero-paragraph-glow">{c.intro}</p>
+            </div>
+
+            <div className="hero-btns">
+              <a
+                href={buildWhatsAppHref(c.waMsg)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
+                onClick={() =>
+                  trackEvent('click_whatsapp', {
+                    page: canonicalPath,
+                    placement: 'portfolio_hero',
+                  })
+                }
+              >
+                <MessageCircle size={16} aria-hidden="true" />
+                <span>{c.auditCta}</span>
+              </a>
+              <a
+                href={SITE_CONFIG.phoneHref}
+                className="btn btn-outline"
+                onClick={() =>
+                  trackEvent('click_tel', {
+                    page: canonicalPath,
+                    placement: 'portfolio_hero',
+                  })
+                }
+              >
+                <Phone size={15} aria-hidden="true" />
+                <span>
+                  {ui.callPrefix} ·{' '}
+                  <span dir="ltr">{SITE_CONFIG.phoneDisplay}</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="methode-section">
+        <ZelligeTechCanvas subtle />
+        <div className="container">
+          <div className="me-filter-bar alc-subpage-filter" role="tablist">
+            {c.filters.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                role="tab"
+                aria-selected={filter === f.id}
+                className={`me-filter-btn${filter === f.id ? ' is-active' : ''}`}
+                onClick={() => setFilter(f.id)}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="alc-portfolio-cards-grid">
+            {filteredWorks.map((work) => (
+              <article key={work.id} className="alc-portfolio-card">
+                <div className="alc-portfolio-thumb">
+                  <img
+                    src={SHOWCASE_IMAGES[work.imageKey]}
+                    alt={work.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div className="alc-portfolio-body">
+                  <p className="alc-portfolio-meta">{work.meta}</p>
+                  <h2>{work.title}</h2>
+                  <p className="alc-portfolio-summary">{work.summary}</p>
+                  <ul className="alc-portfolio-list">
+                    {work.deliverables.map((d) => (
+                      <li key={d}>
+                        <CheckCircle2 size={14} aria-hidden="true" />
+                        <span>{d}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    to={getLocalizedPath(work.to, locale)}
+                    className="btn btn-outline btn-sm alc-portfolio-cta"
+                  >
+                    <span>
+                      {work.id === 'elomrani' ? c.elOmraniCta : work.metric}
+                    </span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="faq-section">
+        <ZelligeTechCanvas subtle />
+        <div className="container">
+          <div className="section-header text-center">
+            <span className="badge">{ui.faqBadge}</span>
+            <h2>
+              {ui.faqTitle1} <span className="neon">{ui.faqTitle2}</span>
+            </h2>
+          </div>
+          <FaqAccordion items={c.faq} idPrefix={`portfolio-${locale}`} />
+        </div>
+      </section>
+
+      <section className="contact">
+        <div className="contact-canvas" aria-hidden="true">
+          <ObsidianSpheresCanvas subtle />
+        </div>
+        <div className="container">
+          <div className="section-header text-center">
+            <span className="badge">{ui.contactBadge}</span>
+            <h2>{ui.contactTitle}</h2>
+            <p>{ui.contactSub}</p>
+          </div>
+          <div className="alc-single-form-wrap">
+            <LeadForm pageSlug={canonicalPath} locale={locale} />
+          </div>
+        </div>
+      </section>
+    </SiteLayout>
+  );
+}

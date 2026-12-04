@@ -170,6 +170,8 @@ export interface HomePageContent {
     emailLabel: string;
     whatsappLabel: string;
     phoneLabel: string;
+    addressLabel: string;
+    addressValue: string;
   };
 }
 
@@ -183,12 +185,12 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
       canonicalPath: '/',
     },
     blackFriday: {
-      kicker: 'Black Friday',
+      kicker: 'White Friday',
       offer: 'Frais de maintenance offerts pour 12 mois',
       cta: 'En profiter',
-      aria: 'Offre Black Friday : Frais de maintenance offerts pour 12 mois',
+      aria: 'Offre White Friday : Frais de maintenance offerts pour 12 mois',
       whatsappMessage:
-        'Bonjour AssurLeadCom, je souhaite profiter de l’offre Black Friday : frais de maintenance offerts pour 12 mois.',
+        'Bonjour AssurLeadCom, je souhaite profiter de l’offre White Friday : frais de maintenance offerts pour 12 mois.',
     },
     hero: {
       h1Line1: 'Création de site web au Maroc',
@@ -369,11 +371,11 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
           to: '/realisations',
           categories: ['web', 'seo', 'whatsapp'],
           meta: 'Web & Conversion · SEO Local · Marrakech',
-          title: 'Cabinet Assurance Sechkili',
+          title: 'Assurances Echkili',
           metric: '[À COMPLÉTER : preuve réelle]',
           imageKey: 'sechkili',
           imageAlt:
-            'Aperçu du site web Cabinet Assurance Sechkili à Marrakech',
+            'Aperçu du site web Assurances Echkili à Marrakech',
         },
         {
           id: 'elomrani',
@@ -598,6 +600,8 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
       emailLabel: 'Email Dédié',
       whatsappLabel: 'Écrire sur WhatsApp',
       phoneLabel: 'Appel Direct',
+      addressLabel: 'Adresse & Fiche Google',
+      addressValue: 'Casablanca, Maroc · Google Maps',
     },
   },
 
@@ -791,10 +795,10 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
           to: '/ar/realisations',
           categories: ['web', 'seo', 'whatsapp'],
           meta: 'الويب والتحويل · السيو المحلي · مراكش',
-          title: 'مكتب التأمينات السشكيلي',
+          title: 'تأمينات الشكيلي',
           metric: '[قيد الاستكمال : إثبات فعلي موثق]',
           imageKey: 'sechkili',
-          imageAlt: 'نموذج موقع مكتب تأمينات في مراكش',
+          imageAlt: 'نموذج موقع تأمينات الشكيلي في مراكش',
         },
         {
           id: 'elomrani',
@@ -1026,6 +1030,8 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
       emailLabel: 'البريد الإلكتروني المخصص',
       whatsappLabel: 'مراسلة عبر واتساب',
       phoneLabel: 'اتصال مباشر',
+      addressLabel: 'العنوان وخريطة جوجل',
+      addressValue: 'الدار البيضاء، المغرب · خرائط جوجل',
     },
   },
 
@@ -1038,12 +1044,12 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
       canonicalPath: '/en',
     },
     blackFriday: {
-      kicker: 'Black Friday',
+      kicker: 'White Friday',
       offer: '12 months of maintenance fees waived',
       cta: 'Claim offer',
-      aria: 'Black Friday Offer: 12 months of maintenance fees waived',
+      aria: 'White Friday Offer: 12 months of maintenance fees waived',
       whatsappMessage:
-        'Hello AssurLeadCom, I would like to claim the Black Friday offer: 12 months of maintenance fees waived.',
+        'Hello AssurLeadCom, I would like to claim the White Friday offer: 12 months of maintenance fees waived.',
     },
     hero: {
       h1Line1: 'Website Creation in Morocco',
@@ -1224,10 +1230,10 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
           to: '/en/realisations',
           categories: ['web', 'seo', 'whatsapp'],
           meta: 'Web & Conversion · Local SEO · Marrakech',
-          title: 'Cabinet Assurance Sechkili',
+          title: 'Assurances Echkili',
           metric: '[TO BE COMPLETED : verified proof]',
           imageKey: 'sechkili',
-          imageAlt: 'Website preview for Cabinet Assurance Sechkili in Marrakech',
+          imageAlt: 'Website preview for Assurances Echkili in Marrakech',
         },
         {
           id: 'elomrani',
@@ -1460,6 +1466,8 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
       emailLabel: 'Dedicated Email',
       whatsappLabel: 'Message on WhatsApp',
       phoneLabel: 'Direct Call',
+      addressLabel: 'Address & Google Maps',
+      addressValue: 'Casablanca, Morocco · Google Maps',
     },
   },
 };

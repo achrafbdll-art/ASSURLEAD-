@@ -39,6 +39,7 @@ import { LeadForm } from '../components/blocks/LeadForm';
 import { ProofSlot } from '../components/blocks/ProofSlot';
 import { ObsidianSpheresCanvas } from '../components/visuals/ObsidianSpheresCanvas';
 import { ZelligeTechCanvas } from '../components/visuals/ZelligeTechCanvas';
+import { GoogleCircleIcon } from '../components/common/GoogleCircleIcon';
 import {
   buildWhatsAppHref,
   getLocalizedPath,
@@ -991,6 +992,21 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
                     <span className="method-val" dir="ltr">
                       {SITE_CONFIG.phoneDisplay}
                     </span>
+                  </div>
+                </a>
+
+                <a
+                  href={SITE_CONFIG.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-method-card"
+                >
+                  <div className="method-icon alc-google-method-icon">
+                    <GoogleCircleIcon size={18} />
+                  </div>
+                  <div>
+                    <span className="method-label">{c.contact.addressLabel}</span>
+                    <span className="method-val">{c.contact.addressValue}</span>
                   </div>
                 </a>
               </div>

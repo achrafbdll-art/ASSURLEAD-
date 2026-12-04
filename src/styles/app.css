@@ -155,17 +155,48 @@ html[dir="rtl"] .hero-headline-single {
   margin-bottom: 18px;
 }
 
+.alc-header-google,
+.alc-google-method-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(14, 17, 25, 0.92);
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.alc-header-google {
+  width: 34px;
+  height: 34px;
+}
+
+.alc-header-google:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(24, 29, 42, 0.96);
+  box-shadow: 0 0 14px rgba(66, 133, 244, 0.24);
+  transform: translateY(-1px);
+}
+
+.alc-google-method-icon {
+  width: 44px;
+  height: 44px;
+}
+
 .alc-header-social {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 34px;
   height: 34px;
-  border-radius: 6px;
+  border-radius: 50%;
   border: 1px solid rgba(59, 130, 246, 0.28);
   background: rgba(24, 119, 242, 0.12);
   color: #60a5fa;
   text-decoration: none;
+  flex-shrink: 0;
   transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -175,8 +206,21 @@ html[dir="rtl"] .hero-headline-single {
   color: #ffffff;
 }
 
-@media (max-width: 440px) {
+@media (max-width: 540px) {
   .alc-header-social {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .alc-header-google {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 360px) {
+  .alc-header-google {
     display: none;
   }
 }
@@ -1047,3 +1091,395 @@ html[dir="rtl"] .alc-floating-actions {
     padding: 10px 8px;
   }
 }
+
+/* Styles des pages primaires dédiées (Villes, Offres, Secteurs, Portfolio, Blog, Légal) */
+.alc-subpage-filter {
+  margin-bottom: 28px;
+  justify-content: center;
+}
+
+.alc-comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.alc-comparison-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(12, 12, 16, 0.86);
+}
+
+.alc-comparison-card h3,
+.alc-comparison-card h4 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--white);
+  margin: 0;
+}
+
+.alc-comparison-card p {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--zinc-300);
+  margin: 0;
+}
+
+.alc-comp-row {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.alc-comp-row--assurlead {
+  border-color: rgba(0, 255, 65, 0.3);
+  background: rgba(0, 255, 65, 0.05);
+}
+
+.alc-comp-tag {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--zinc-400);
+  margin-bottom: 4px;
+}
+
+.alc-comp-row--assurlead .alc-comp-tag {
+  color: var(--brand-neon);
+}
+
+/* Étude de cas & Portfolio */
+.alc-portfolio-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.alc-portfolio-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(12, 12, 16, 0.9);
+}
+
+.alc-portfolio-thumb {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.alc-portfolio-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.alc-portfolio-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  flex: 1;
+}
+
+.alc-portfolio-meta {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--brand-neon);
+  margin: 0;
+}
+
+.alc-portfolio-body h2 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--white);
+  margin: 0;
+}
+
+.alc-portfolio-summary {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--zinc-300);
+  margin: 0;
+}
+
+.alc-portfolio-list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.alc-portfolio-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--zinc-200);
+}
+
+.alc-portfolio-list svg {
+  color: var(--brand-neon);
+  flex-shrink: 0;
+}
+
+.alc-portfolio-cta {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.alc-case-showcase-split {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+  margin-bottom: 32px;
+}
+
+.alc-case-image-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.alc-case-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.alc-case-context-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(12, 12, 16, 0.88);
+}
+
+.alc-case-context-panel h2 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--white);
+  margin: 0;
+}
+
+.alc-case-context-panel p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--zinc-300);
+  margin: 0;
+}
+
+.alc-case-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.alc-case-metric-item {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.alc-case-metric-label {
+  display: block;
+  font-size: 11.5px;
+  color: var(--zinc-400);
+  margin-bottom: 4px;
+}
+
+.alc-case-metric-val {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--brand-neon);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Blog & Guides */
+.alc-blog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.alc-blog-card {
+  padding: 26px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(12, 12, 16, 0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.alc-blog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--zinc-400);
+}
+
+.alc-blog-card h2 {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--white);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.alc-blog-excerpt {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--zinc-300);
+  margin: 0;
+}
+
+.alc-blog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.alc-blog-body p {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--zinc-200);
+  margin: 0;
+}
+
+.alc-blog-takeaways {
+  padding: 16px;
+  border-radius: 8px;
+  background: rgba(0, 255, 65, 0.05);
+  border: 1px solid rgba(0, 255, 65, 0.22);
+}
+
+.alc-blog-takeaways h3 {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--brand-neon);
+  margin: 0 0 10px;
+}
+
+.alc-blog-takeaways ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.alc-blog-takeaways li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--zinc-200);
+}
+
+.alc-blog-takeaways svg {
+  color: var(--brand-neon);
+  flex-shrink: 0;
+}
+
+.alc-blog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+/* Pages Légales */
+.alc-legal-container {
+  max-width: 900px;
+}
+
+.alc-legal-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.alc-legal-card {
+  padding: 24px 26px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(12, 12, 16, 0.9);
+}
+
+.alc-legal-card h2 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--brand-neon);
+  margin: 0 0 10px;
+}
+
+.alc-legal-card p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--zinc-300);
+  margin: 0 0 10px;
+}
+
+.alc-legal-card p:last-child {
+  margin-bottom: 0;
+}
+
+.alc-contact-primary-section {
+  padding-top: 40px;
+}
+
+html[dir="rtl"] .alc-comparison-card,
+html[dir="rtl"] .alc-portfolio-body,
+html[dir="rtl"] .alc-case-context-panel,
+html[dir="rtl"] .alc-blog-card,
+html[dir="rtl"] .alc-legal-card {
+  text-align: right;
+}
+
+@media (max-width: 960px) {
+  .alc-comparison-grid,
+  .alc-portfolio-cards-grid,
+  .alc-case-showcase-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .alc-case-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .alc-blog-card,
+  .alc-legal-card,
+  .alc-portfolio-body,
+  .alc-case-context-panel {
+    padding: 18px;
+  }
+}
+

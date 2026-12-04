@@ -16,7 +16,7 @@ export function buildOrganizationSchema(): JsonLdNode {
       addressLocality: 'Casablanca',
       addressCountry: 'MA',
     },
-    sameAs: [SITE_CONFIG.facebookUrl],
+    sameAs: [SITE_CONFIG.facebookUrl, SITE_CONFIG.googleMapsUrl],
   };
 }
 
