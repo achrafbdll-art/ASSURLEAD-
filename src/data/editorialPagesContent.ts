@@ -12,6 +12,7 @@ export interface PortfolioPageCopy {
   filters: ReadonlyArray<{ id: 'all' | ShowcaseCategory; label: string }>;
   works: ReadonlyArray<
     ShowcaseWorkItem & {
+      highlightTag?: string;
       summary: string;
       deliverables: string[];
     }
@@ -29,6 +30,7 @@ export interface ElOmraniCaseCopy {
   h1: string;
   h1Highlight: string;
   intro: string;
+  highlightTag: string;
   contextTitle: string;
   contextBody: string;
   metrics: ReadonlyArray<{ label: string; value: string }>;
@@ -146,6 +148,7 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
         categories: ['web', 'seo', 'whatsapp'],
         meta: 'CASABLANCA · ASSURANCE & COURTAGE',
         title: 'Assurances El Omrani — Cabinet de Courtage',
+        highlightTag: 'Première page Google — Assurances AXA Casablanca',
         metric: 'Parcours Auto, Santé & Pro connectés à WhatsApp',
         imageKey: 'elomrani',
         imageAlt: 'Interface web du cabinet Assurances El Omrani à Casablanca',
@@ -250,6 +253,7 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
         categories: ['web', 'seo', 'whatsapp'],
         meta: 'الدار البيضاء · التأمين والوساطة',
         title: 'مكتب التأمينات العمراني — الدار البيضاء',
+        highlightTag: 'الصفحة الأولى على جوجل — تأمينات AXA الدار البيضاء',
         metric: 'مسارات تأمين السيارات والصحة والمقاولات عبر واتساب',
         imageKey: 'elomrani',
         imageAlt: 'واجهة موقع مكتب التأمينات العمراني بالدار البيضاء',
@@ -354,6 +358,7 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
         categories: ['web', 'seo', 'whatsapp'],
         meta: 'CASABLANCA · INSURANCE BROKERAGE',
         title: 'Assurances El Omrani — Casablanca',
+        highlightTag: 'Google Page 1 — AXA Insurance Casablanca',
         metric: 'Auto, Health & Commercial WhatsApp quote flows',
         imageKey: 'elomrani',
         imageAlt: 'Assurances El Omrani Casablanca brokerage website interface',
@@ -447,6 +452,7 @@ export const EL_OMRANI_COPY: Record<Locale, ElOmraniCaseCopy> = {
     h1Highlight: 'à Casablanca',
     intro:
       'Comment le cabinet Assurances El Omrani a structuré sa présence digitale à Casablanca pour transformer les recherches locales en demandes de devis qualifiées via WhatsApp et téléphone.',
+    highlightTag: 'Première page Google — Assurances AXA Casablanca',
     contextTitle: 'Problématique & Architecture déployée',
     contextBody:
       'Avant intervention, les prospects devaient téléphoner sans contexte précis sur la garantie recherchée (Auto, Santé, Multirisque Pro). AssurLeadCom a déployé une architecture rapide en 10 à 14 jours ouvrés avec parcours dédiés par branche, messages WhatsApp pré-remplis et fiche Google Business Profile alignée sur Casablanca.',
@@ -504,6 +510,7 @@ export const EL_OMRANI_COPY: Record<Locale, ElOmraniCaseCopy> = {
     h1Highlight: 'في الدار البيضاء',
     intro:
       'كيف أعاد مكتب التأمينات العمراني هيكلة حضوره الرقمي في الدار البيضاء لتحويل عمليات البحث المحلية إلى طلبات تسعير مؤهلة عبر واتساب والهاتف.',
+    highlightTag: 'الصفحة الأولى على جوجل — تأمينات AXA الدار البيضاء',
     contextTitle: 'التحدي والحل التقني المعتمد',
     contextBody:
       'بنت AssurLeadCom منصة سريعة خلال 12 يوم عمل تفصل بوضوح بين فروع التأمين (السيارات، الصحة، السكن، تأمين المقاولات) مع رسائل واتساب معبأة مسبقاً وملف خرائط جوجل مضبوط لمدينة الدار البيضاء.',
@@ -561,6 +568,7 @@ export const EL_OMRANI_COPY: Record<Locale, ElOmraniCaseCopy> = {
     h1Highlight: 'in Casablanca',
     intro:
       'How Casablanca brokerage Assurances El Omrani structured its digital presence to turn local search intent into pre-qualified WhatsApp and phone quote requests.',
+    highlightTag: 'Google Page 1 — AXA Insurance Casablanca',
     contextTitle: 'Challenge & Deployed Architecture',
     contextBody:
       'AssurLeadCom built a fast static architecture within 12 business days separating Auto, Health, Home, and Commercial quote flows, paired with pre-filled WhatsApp intents and an aligned Casablanca Google Business Profile.',

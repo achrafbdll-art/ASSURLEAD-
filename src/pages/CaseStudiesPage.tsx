@@ -15,6 +15,7 @@ import {
 } from '../components/seo/jsonLd';
 import { FaqAccordion } from '../components/blocks/FaqAccordion';
 import { LeadForm } from '../components/blocks/LeadForm';
+import { GoogleCircleIcon } from '../components/common/GoogleCircleIcon';
 import { ObsidianSpheresCanvas } from '../components/visuals/ObsidianSpheresCanvas';
 import { ZelligeTechCanvas } from '../components/visuals/ZelligeTechCanvas';
 import {
@@ -182,6 +183,10 @@ export function CaseStudiesPage({
                 />
               </div>
               <div className="alc-case-context-panel">
+                <div className="alc-portfolio-highlight-tag">
+                  <GoogleCircleIcon size={20} />
+                  <span>{c.highlightTag}</span>
+                </div>
                 <h2>{c.contextTitle}</h2>
                 <p>{c.contextBody}</p>
                 <div className="alc-case-metrics-grid">
@@ -357,6 +362,12 @@ export function CaseStudiesPage({
                 <div className="alc-portfolio-body">
                   <p className="alc-portfolio-meta">{work.meta}</p>
                   <h2>{work.title}</h2>
+                  {work.highlightTag ? (
+                    <div className="alc-portfolio-highlight-tag">
+                      <GoogleCircleIcon size={20} />
+                      <span>{work.highlightTag}</span>
+                    </div>
+                  ) : null}
                   <p className="alc-portfolio-summary">{work.summary}</p>
                   <ul className="alc-portfolio-list">
                     {work.deliverables.map((d) => (

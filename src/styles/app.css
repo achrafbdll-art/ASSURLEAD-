@@ -89,6 +89,7 @@ html:not([dir="rtl"]) .hero-headline-single {
 
 @media (max-width: 960px) {
   html:not([dir="rtl"]) .hero-headline-single {
+    font-size: inherit;
     white-space: normal;
   }
 }
@@ -442,10 +443,11 @@ html[dir="rtl"] .alc-siblings-panel {
   margin-inline-end: 6px;
 }
 
-@media (max-width: 640px) {
-  .alc-stack-all-btn {
-    display: none;
-  }
+/* Harmonise les onglets filtres actifs (.active et .is-active sur Blog & Réalisations) */
+.me-filter-btn.is-active {
+  background: var(--brand-neon);
+  color: #050507;
+  box-shadow: 0 4px 16px rgba(0, 255, 65, 0.25);
 }
 
 /* Pages indépendantes Expertise */
@@ -644,11 +646,10 @@ html[dir="rtl"] .alc-cookie-banner {
 
 /* Grille légale et identité du pied de page */
 .alc-footer-legal-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 24px;
-  align-items: start;
-  padding: 24px 0 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 22px 0 14px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   margin-top: 20px;
 }
@@ -690,8 +691,8 @@ html[dir="rtl"] .alc-cookie-banner {
 .alc-footer-legal-links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 14px 20px;
+  justify-content: center;
+  gap: 14px 24px;
 }
 
 .alc-footer-legal-links a {
@@ -900,7 +901,7 @@ html[dir="rtl"] .alc-floating-actions {
 @media (max-width: 1024px) {
   .nav-links {
     padding-top: calc(84px + env(safe-area-inset-top, 0px));
-    padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   }
 
   html[dir="rtl"] .nav-links {
@@ -919,26 +920,71 @@ html[dir="rtl"] .alc-floating-actions {
     font-size: 16px;
     letter-spacing: 0.02em;
   }
+
+  .contact-grid {
+    gap: 28px;
+  }
 }
 
 @media (max-width: 768px) {
   section[id],
   form[id],
   #formulaire-audit {
-    scroll-margin-top: 74px;
+    scroll-margin-top: 72px;
+  }
+
+  .nowrap-phrase {
+    white-space: normal;
   }
 
   .hero {
-    padding: 92px 0 40px;
+    padding: 88px 0 36px;
+  }
+
+  .alc-breadcrumb-shell {
+    padding-top: 72px;
+    padding-bottom: 6px;
+  }
+
+  .alc-breadcrumb-nav {
+    font-size: 12px;
+    gap: 4px 6px;
   }
 
   .alc-subpage-hero {
-    padding-top: 24px;
-    padding-bottom: 44px;
+    padding-top: 16px;
+    padding-bottom: 36px;
+  }
+
+  .alc-subpage-badge {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 14px;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    line-height: 1.35;
   }
 
   .bf-tape-hero-container {
-    margin-bottom: 18px;
+    margin-bottom: 16px;
+  }
+
+  html:not([dir="rtl"]) .hero-content h1 {
+    font-size: clamp(23px, 5.8vw, 33px);
+    line-height: 1.2;
+  }
+
+  html[dir="rtl"] .hero-content h1 {
+    font-size: clamp(23px, 5.6vw, 33px);
+    line-height: 1.3;
+  }
+
+  .hero-content h1 .hero-headline-single {
+    font-size: inherit;
+    white-space: normal;
+    display: inline;
   }
 
   .hero-content p.hero-paragraph-glow {
@@ -947,24 +993,329 @@ html[dir="rtl"] .alc-floating-actions {
     line-height: 1.55;
   }
 
+  .partners-label {
+    margin-bottom: 12px;
+    font-size: 9.5px;
+  }
+
+  /* Cadence verticale homogène sur toutes les rubriques */
+  .stats-stripe {
+    padding: 36px 0;
+  }
+
+  .stats-stripe-grid {
+    gap: 12px;
+  }
+
+  .stripe-stat {
+    padding: 18px 14px;
+  }
+
+  .stripe-num {
+    font-size: 32px;
+    margin-bottom: 6px;
+  }
+
+  .stripe-label {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  .diagnostic-callout-section {
+    padding: 16px 0 36px;
+  }
+
+  .diagnostic-callout-card {
+    padding: 20px 16px;
+    gap: 16px;
+  }
+
+  .diagnostic-callout-badge {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .diagnostic-callout-left h3 {
+    font-size: 19px;
+    line-height: 1.3;
+  }
+
+  .diagnostic-callout-left p {
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+
+  .diagnostic-callout-action .btn-outline-danger {
+    white-space: normal;
+    text-align: center;
+    min-height: 44px;
+    padding: 12px 16px;
+    font-size: 12px;
+  }
+
+  .difference-section,
+  .methode-section,
+  .me-tech-section,
+  .offers,
+  .sectors-section,
+  .faq-section,
+  .contact {
+    padding: 56px 0;
+  }
+
+  .alc-contact-primary-section {
+    padding-top: 28px;
+  }
+
+  .section-header,
+  .section-header.text-center,
+  .sage-poster-header {
+    margin-bottom: 28px;
+  }
+
+  .section-header .badge,
+  .sage-poster-header .badge {
+    margin-bottom: 14px;
+  }
+
+  .sage-top-line {
+    font-size: clamp(16px, 4.4vw, 22px);
+    margin-bottom: 6px;
+  }
+
+  .sage-giant-title {
+    font-size: clamp(27px, 7.6vw, 42px);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    overflow-wrap: break-word;
+  }
+
+  .sage-bottom-line {
+    font-size: clamp(16px, 4.3vw, 22px);
+    margin-bottom: 16px;
+  }
+
+  .sage-pill-btn {
+    padding: 14px 24px;
+    font-size: 14px;
+    width: 100%;
+    max-width: 380px;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+  }
+
+  /* Tech Showcase : filtres, projets avec miniature compacte, et carrousel */
+  .me-tech-header {
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .me-tech-lead {
+    font-size: 14px;
+    max-width: 100%;
+  }
+
   .me-filter-bar {
-    gap: 8px;
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px;
+    margin-bottom: 22px;
   }
 
   .me-filter-btn {
+    flex: 1 1 auto;
     min-height: 40px;
-    padding: 8px 14px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    text-align: center;
+  }
+
+  .me-work-list {
+    margin-bottom: 36px;
+  }
+
+  .me-work-row {
+    grid-template-columns: 32px 1fr 72px 20px;
+    grid-template-rows: auto auto;
+    gap: 5px 10px;
+    padding: 16px 6px;
+    align-items: center;
+  }
+
+  .me-work-index {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    align-self: center;
+    font-size: 12.5px;
+  }
+
+  .me-work-main {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .me-work-meta {
+    font-size: 11px;
+    margin-bottom: 3px;
+  }
+
+  .me-work-title {
+    font-size: 16.5px;
+    line-height: 1.28;
+  }
+
+  .me-work-metric {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0;
+    font-size: 12px;
+    color: var(--brand-neon);
+  }
+
+  .me-work-thumb {
+    display: block;
+    grid-column: 3;
+    grid-row: 1 / 3;
+    width: 72px;
+    height: 54px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .me-work-arrow {
+    grid-column: 4;
+    grid-row: 1 / 3;
+  }
+
+  .me-swiper-controls {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .alc-stack-all-btn {
+    display: inline-flex;
+    flex: 1 1 auto;
+    min-height: 42px;
+    margin-inline-end: 0;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* Cartes méthodes, tarifs, secteurs, preuves */
+  .methode-grid-4 {
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .methode-step-card {
+    padding: 20px 16px;
+  }
+
+  .methode-step-num {
+    margin-bottom: 12px;
+  }
+
+  .pillar-dedicated-link {
+    min-height: 38px;
+  }
+
+  .offers-grid,
+  .alc-sectors-grid-5 {
+    gap: 14px;
+  }
+
+  .price-card {
+    padding: 22px 16px;
+  }
+
+  .price-card .popular-badge,
+  .price-card .badge {
+    margin-bottom: 14px;
+  }
+
+  .price {
+    font-size: 28px;
+  }
+
+  .features {
+    margin-bottom: 24px;
+  }
+
+  .features li {
+    margin-bottom: 10px;
+    font-size: 13px;
+    padding: 4px 0;
+  }
+
+  .sector-card {
+    padding: 20px 16px;
+  }
+
+  .sector-icon {
+    margin-bottom: 14px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .sector-card h3 {
+    font-size: 17.5px;
+    margin-bottom: 8px;
+  }
+
+  .alc-proof-slot {
+    margin-top: 22px;
+    padding: 18px 16px;
+  }
+
+  .alc-proof-slot-head h3 {
+    font-size: 15px;
+  }
+
+  .alc-proof-slot-hint {
+    font-size: 13px;
+  }
+
+  .faq-list {
+    gap: 12px;
   }
 
   .faq-trigger {
     min-height: 52px;
-    padding: 16px 18px;
+    padding: 16px;
     font-size: 15px;
+    gap: 12px;
+  }
+
+  .faq-answer {
+    padding: 0 16px 18px;
+    font-size: 13.5px;
+  }
+
+  /* Zone Villes Marocaines : échelle propre sans distorsion ni débordement */
+  .sage-zone-layout {
+    gap: 24px;
+    margin-bottom: 34px;
   }
 
   .moroccan-cities-cluster-wrapper {
+    width: 100%;
     max-width: 100%;
+    height: 300px;
+    min-height: 0;
+    margin: 0 auto;
+    transform: none;
     overflow: hidden;
+  }
+
+  .moroccan-cities-cluster {
+    transform: scale(0.76);
+    transform-origin: center center;
   }
 
   .city-interactive-prompt {
@@ -972,24 +1323,46 @@ html[dir="rtl"] .alc-floating-actions {
     justify-content: center;
     text-align: center;
     border-radius: 12px;
-    padding: 8px 14px;
+    padding: 8px 12px;
+    font-size: 11.5px;
+    width: 100%;
   }
 
-  .alc-breadcrumb-shell {
-    padding-top: 74px;
+  /* Pied de page + barre flottante mobile */
+  .footer-seo-section {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+  }
+
+  .footer-seo-tags {
+    gap: 8px;
+  }
+
+  .seo-tag {
+    padding: 7px 12px;
+    font-size: 11.5px;
   }
 
   .alc-footer-legal-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 14px;
+    padding: 18px 0 10px;
   }
 
   .alc-footer-legal-links {
-    justify-content: flex-start;
+    justify-content: center;
+    gap: 8px 16px;
+  }
+
+  .alc-footer-legal-links a {
+    padding: 6px 4px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
   }
 
   #footer {
-    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+    padding-top: 48px;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
   }
 
   .alc-floating-actions {
@@ -1019,45 +1392,188 @@ html[dir="rtl"] .alc-floating-actions {
 
 @media (max-width: 640px) {
   html:not([dir="rtl"]) .hero-content h1 {
-    font-size: clamp(23px, 6vw, 30px);
-    line-height: 1.18;
+    font-size: clamp(22px, 6vw, 29px);
+    line-height: 1.22;
   }
 
   html[dir="rtl"] .hero-content h1 {
-    font-size: clamp(23px, 5.8vw, 31px);
-    line-height: 1.28;
+    font-size: clamp(22px, 5.8vw, 30px);
+    line-height: 1.32;
+  }
+
+  .bf-tape-banner,
+  .bf-tape-banner--offers {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 18px;
+    gap: 5px 8px;
+  }
+
+  .bf-tape-kicker {
+    font-size: 16px;
+  }
+
+  .bf-tape-offer {
+    font-size: 11.5px;
+    line-height: 1.35;
+    letter-spacing: 0.03em;
+  }
+
+  .bf-tape-cta {
+    font-size: 10.5px;
+    padding: 4px 10px;
   }
 
   .hero-mechanism-strip {
-    max-width: 340px;
-    margin: 18px auto 22px auto;
+    max-width: 440px;
+    width: 100%;
+    margin: 16px auto 20px auto;
     padding: 12px 14px;
     gap: 6px;
+  }
+
+  .hero-mechanism-strip .mech-step {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+
+  .hero-mechanism-strip .mech-arrow,
+  html[dir="rtl"] .hero-mechanism-strip .mech-arrow {
+    transform: rotate(90deg);
+    margin: 0;
   }
 
   .hero-btns {
     flex-direction: column;
     width: 100%;
     gap: 10px;
-    margin: 0 auto 24px auto;
+    margin: 0 auto 22px auto;
   }
 
   .hero-btns .btn {
     width: 100%;
     min-height: 46px;
     justify-content: center;
+    padding: 12px 16px;
+    font-size: 12.5px;
+  }
+
+  .diff-table-wrapper {
+    margin-top: 24px;
+    border-radius: 12px;
+  }
+
+  .diff-table {
+    min-width: 480px;
+  }
+
+  .diff-table th,
+  .diff-table td {
+    padding: 11px 12px;
+    font-size: 12.5px;
+  }
+
+  .diff-table th {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+
+  .me-tech-card {
+    flex: 0 0 86%;
+    min-width: 0;
+    padding: 20px 18px;
+  }
+
+  .me-tech-card h4 {
+    font-size: 16.5px;
+  }
+
+  .moroccan-cities-cluster-wrapper {
+    height: 245px;
+    margin: 0 auto;
+    transform: none;
+  }
+
+  .moroccan-cities-cluster {
+    transform: scale(0.58);
+  }
+
+  .contact-exclusivity-card {
+    padding: 18px 16px;
+    margin-bottom: 16px;
+  }
+
+  .contact-methods {
+    gap: 10px;
+  }
+
+  .contact-method-card {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .contact-method-card .method-icon,
+  .alc-google-method-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .method-val {
+    font-size: 14.5px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-form-container {
+    padding: 20px 16px;
+  }
+
+  .alc-short-form button[type="submit"] {
+    white-space: normal;
+    line-height: 1.35;
+    text-align: center;
+    min-height: 48px;
+    padding: 12px 14px;
+    font-size: 12.5px;
   }
 
   .alc-sibling-pill,
   .seo-tag {
     min-height: 38px;
   }
+
+  .alc-siblings-panel {
+    margin-top: 24px;
+    padding: 18px 16px;
+  }
+
+  .alc-siblings-panel .alc-sibling-links .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 40px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .alc-cookie-actions .btn {
+    flex: 1;
+    width: auto;
+    min-height: 40px;
+  }
+
+  .alc-stub-links .btn {
+    width: 100%;
+    justify-content: center;
+  }
 }
 
 @media (max-width: 480px) {
   .nav-container {
     gap: 6px;
-    padding-inline: 10px;
+    padding-inline: 12px;
   }
 
   .logo {
@@ -1069,7 +1585,7 @@ html[dir="rtl"] .alc-floating-actions {
   }
 
   .logo-text {
-    font-size: 15.5px;
+    font-size: 15px;
   }
 
   .alc-lang-switcher {
@@ -1078,17 +1594,83 @@ html[dir="rtl"] .alc-floating-actions {
   }
 
   .alc-lang-link {
-    padding: 0 5px;
+    padding: 0 6px;
     font-size: 10px;
-    min-height: 26px;
+    min-height: 28px;
   }
 
   .mobile-menu-toggle {
-    width: 38px;
-    height: 38px;
-    min-width: 38px;
-    min-height: 38px;
-    padding: 10px 8px;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 11px 9px;
+  }
+
+  .difference-section,
+  .methode-section,
+  .me-tech-section,
+  .offers,
+  .sectors-section,
+  .faq-section,
+  .contact {
+    padding: 44px 0;
+  }
+
+  .stats-stripe {
+    padding: 28px 0;
+  }
+
+  .sage-giant-title {
+    font-size: clamp(24px, 7.4vw, 32px);
+  }
+}
+
+@media (max-width: 440px) {
+  .moroccan-cities-cluster-wrapper {
+    height: 210px;
+    margin: 0 auto;
+    transform: none;
+  }
+
+  .moroccan-cities-cluster {
+    transform: scale(0.51);
+  }
+
+  .me-work-row {
+    grid-template-columns: 28px 1fr 62px 18px;
+    gap: 4px 8px;
+  }
+
+  .me-work-thumb {
+    width: 62px;
+    height: 46px;
+  }
+}
+
+@media (max-width: 390px) {
+  html:not([dir="rtl"]) .hero-content h1,
+  html[dir="rtl"] .hero-content h1 {
+    font-size: clamp(20px, 5.6vw, 24px);
+  }
+
+  .logo-text {
+    font-size: 14px;
+  }
+
+  .alc-header-google {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 360px) {
+  .moroccan-cities-cluster-wrapper {
+    height: 190px;
+  }
+
+  .moroccan-cities-cluster {
+    transform: scale(0.45);
   }
 }
 
@@ -1202,6 +1784,32 @@ html[dir="rtl"] .alc-floating-actions {
   font-weight: 800;
   color: var(--white);
   margin: 0;
+}
+
+.alc-portfolio-highlight-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(0, 255, 102, 0.48);
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 102, 0.14),
+    rgba(0, 255, 102, 0.04)
+  );
+  box-shadow: 0 0 24px rgba(0, 255, 102, 0.14);
+  color: var(--white);
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+.alc-portfolio-highlight-tag svg {
+  flex-shrink: 0;
 }
 
 .alc-portfolio-summary {
@@ -1462,6 +2070,22 @@ html[dir="rtl"] .alc-legal-card {
   text-align: right;
 }
 
+html[dir="rtl"] .diff-table {
+  text-align: right;
+}
+
+html[dir="rtl"] .diff-table th.col-classic,
+html[dir="rtl"] .diff-table td.cell-classic {
+  border-left: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+html[dir="rtl"] .diff-table th.col-assurlead,
+html[dir="rtl"] .diff-table td.cell-assurlead {
+  border-left: none;
+  border-right: 1px solid rgba(0, 255, 65, 0.2);
+}
+
 @media (max-width: 960px) {
   .alc-comparison-grid,
   .alc-portfolio-cards-grid,
@@ -1471,6 +2095,11 @@ html[dir="rtl"] .alc-legal-card {
 }
 
 @media (max-width: 640px) {
+  .alc-comparison-card {
+    padding: 16px;
+    gap: 10px;
+  }
+
   .alc-case-metrics-grid {
     grid-template-columns: 1fr;
   }
@@ -1479,7 +2108,43 @@ html[dir="rtl"] .alc-legal-card {
   .alc-legal-card,
   .alc-portfolio-body,
   .alc-case-context-panel {
-    padding: 18px;
+    padding: 18px 16px;
+  }
+
+  .alc-portfolio-body h2 {
+    font-size: 18.5px;
+  }
+
+  .alc-portfolio-cta {
+    width: 100%;
+    align-self: stretch;
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+
+  .alc-portfolio-highlight-tag {
+    font-size: 13px;
+    padding: 9px 12px;
+    gap: 8px;
+  }
+
+  .alc-blog-card h2 {
+    font-size: 18px;
+  }
+
+  .alc-blog-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .alc-blog-actions .btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 42px;
   }
 }
 

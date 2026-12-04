@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, ShieldCheck } from 'lucide-react';
+import { MapPin, ShieldCheck } from 'lucide-react';
 import { CITY_FOOTER_LINKS } from '../../data/routesMeta';
 import { getLocalizedPath, SITE_CONFIG, type Locale } from '../../config/site';
-import { trackEvent } from '../../config/analytics';
 import { ZelligeTechCanvas } from '../visuals/ZelligeTechCanvas';
 
 interface FooterProps {
@@ -17,9 +16,6 @@ const FOOTER_COPY = {
     seoCasaLabel: 'Référencement SEO Casablanca',
     pricingLabel: 'Prix création site web Maroc',
     blogLabel: 'Blog & Guides SEO',
-    iceLabel: 'ICE',
-    rcLabel: 'RC',
-    addressLabel: 'Adresse',
     legalAria: 'Liens légaux et informations',
     about: 'À propos',
     legal: 'Mentions légales',
@@ -33,9 +29,6 @@ const FOOTER_COPY = {
     seoCasaLabel: 'تحسين السيو الدار البيضاء',
     pricingLabel: 'أسعار تصميم المواقع بالمغرب',
     blogLabel: 'المدونة وأدلة السيو',
-    iceLabel: 'التعريف الموحد للمقاولة (ICE)',
-    rcLabel: 'السجل التجاري (RC)',
-    addressLabel: 'العنوان',
     legalAria: 'روابط قانونية ومعلومات',
     about: 'عن الوكالة',
     legal: 'الإشعارات القانونية',
@@ -49,9 +42,6 @@ const FOOTER_COPY = {
     seoCasaLabel: 'Local SEO Casablanca',
     pricingLabel: 'Website Pricing Morocco',
     blogLabel: 'SEO Blog & Guides',
-    iceLabel: 'ICE',
-    rcLabel: 'RC',
-    addressLabel: 'Address',
     legalAria: 'Legal & company links',
     about: 'About Us',
     legal: 'Legal Notice',
@@ -61,7 +51,7 @@ const FOOTER_COPY = {
   },
 } as const;
 
-export function Footer({ locale, pageSlug }: FooterProps) {
+export function Footer({ locale }: FooterProps) {
   const t = FOOTER_COPY[locale];
 
   return (
@@ -107,40 +97,6 @@ export function Footer({ locale, pageSlug }: FooterProps) {
         </div>
 
         <div className="alc-footer-legal-grid">
-          <div className="alc-footer-identity">
-            <p className="alc-footer-brand-line">
-              <strong>{SITE_CONFIG.brandName}</strong> —{' '}
-              {SITE_CONFIG.legal.companyName}
-            </p>
-            <p className="alc-footer-meta-line">
-              <span>
-                {t.iceLabel} : {SITE_CONFIG.legal.ice}
-              </span>
-              <span aria-hidden="true"> · </span>
-              <span>
-                {t.rcLabel} : {SITE_CONFIG.legal.rc}
-              </span>
-              <span aria-hidden="true"> · </span>
-              <span>
-                {t.addressLabel} : {SITE_CONFIG.legal.address}
-              </span>
-            </p>
-            <p className="alc-footer-contact-line">
-              <a
-                href={SITE_CONFIG.phoneHref}
-                onClick={() => trackEvent('click_tel', { page: pageSlug })}
-              >
-                <Phone size={13} aria-hidden="true" />{' '}
-                <span dir="ltr">{SITE_CONFIG.phoneDisplay}</span>
-              </a>
-              <span aria-hidden="true"> · </span>
-              <a href={`mailto:${SITE_CONFIG.email}`}>
-                <Mail size={13} aria-hidden="true" />{' '}
-                <span>{SITE_CONFIG.email}</span>
-              </a>
-            </p>
-          </div>
-
           <nav className="alc-footer-legal-links" aria-label={t.legalAria}>
             <Link to={getLocalizedPath('/a-propos', locale)}>{t.about}</Link>
             <Link to={getLocalizedPath('/mentions-legales', locale)}>
