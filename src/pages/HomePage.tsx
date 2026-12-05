@@ -8,9 +8,7 @@ import {
   BarChart3,
   Building2,
   CheckCircle2,
-  Compass,
   Flame,
-  Gauge,
   HeartPulse,
   Layers,
   Mail,
@@ -40,7 +38,6 @@ import { LeadForm } from '../components/blocks/LeadForm';
 import { ProofSlot } from '../components/blocks/ProofSlot';
 import { ObsidianSpheresCanvas } from '../components/visuals/ObsidianSpheresCanvas';
 import { ZelligeTechCanvas } from '../components/visuals/ZelligeTechCanvas';
-import { MethodologyFlowDiagram } from '../components/visuals/MethodologyFlowDiagram';
 import { GoogleCircleIcon } from '../components/common/GoogleCircleIcon';
 import {
   buildWhatsAppHref,
@@ -64,17 +61,6 @@ function OfferTierIcon({ id }: { id: string }) {
   if (id === 'growth') return <TrendingUp size={24} aria-hidden="true" />;
   if (id === 'lead-engine') return <Flame size={24} aria-hidden="true" />;
   return <Award size={24} aria-hidden="true" />;
-}
-
-function MethodStepIcon({
-  icon,
-}: {
-  icon: 'compass' | 'gauge' | 'mappin' | 'check';
-}) {
-  if (icon === 'compass') return <Compass size={13} aria-hidden="true" />;
-  if (icon === 'gauge') return <Gauge size={13} aria-hidden="true" />;
-  if (icon === 'mappin') return <MapPin size={13} aria-hidden="true" />;
-  return <CheckCircle2 size={13} aria-hidden="true" />;
 }
 
 function SectorCardIcon({
@@ -444,153 +430,7 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
         </div>
       </section>
 
-      {/* 5. Déploiement Pragmatique en 4 Étapes */}
-      <section id="methode" className="methode-section">
-        <div className="sage-arcs-bg sage-arcs-methode" aria-hidden="true">
-          <svg
-            className="sage-arcs-svg"
-            viewBox="0 0 600 600"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <circle cx="0" cy="260" r="100" stroke="#00FF41" strokeWidth="26" strokeOpacity="0.9" />
-            <circle cx="0" cy="260" r="165" stroke="#00FF41" strokeWidth="26" strokeOpacity="0.9" />
-            <circle cx="0" cy="260" r="230" stroke="#00FF41" strokeWidth="26" strokeOpacity="0.9" />
-            <circle cx="0" cy="260" r="295" stroke="#00FF41" strokeWidth="26" strokeOpacity="0.9" />
-            <circle cx="0" cy="260" r="360" stroke="#00FF41" strokeWidth="26" strokeOpacity="0.9" />
-            <circle cx="0" cy="260" r="425" stroke="#00FF41" strokeWidth="26" strokeOpacity="0.9" />
-          </svg>
-        </div>
-
-        <div className="container">
-          <div className="section-header text-center">
-            <span className="badge">{c.methode.badge}</span>
-            <h2 className="methode-title-aligned">
-              <span className="nowrap-phrase">{c.methode.titlePart1}</span>{' '}
-              <span className="nowrap-phrase neon">{c.methode.titlePart2}</span>
-            </h2>
-            <p>{c.methode.subtitle}</p>
-          </div>
-
-          <MethodologyFlowDiagram locale={locale} />
-
-          <div className="methode-grid-4">
-            {c.methode.steps.map((step) => (
-              <div key={step.num} className="methode-step-card">
-                <span className="methode-step-num">{step.num}</span>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-                <div className="step-tag">
-                  <MethodStepIcon icon={step.icon} /> {step.tag}
-                </div>
-                <Link to={step.linkTo} className="pillar-dedicated-link">
-                  {step.linkLabel} <ArrowRight size={13} aria-hidden="true" />
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Technologies Déployées & Dispositifs Terrain */}
-      <section id="tech-showcase" className="me-tech-section">
-        <div className="container">
-          <div className="me-tech-header">
-            <div className="me-tech-header-left">
-              <span className="badge">{c.techShowcase.badge}</span>
-              <h2>
-                {c.techShowcase.titlePart1}{' '}
-                <span className="neon">{c.techShowcase.titlePart2Neon}</span>
-              </h2>
-            </div>
-            <p className="me-tech-lead">{c.techShowcase.lead}</p>
-          </div>
-
-          <div className="me-swiper-section">
-            <div className="me-swiper-top">
-              <div className="me-swiper-label">
-                <span className="me-swiper-kicker">
-                  {c.techShowcase.stackKicker}
-                </span>
-                <h3>{c.techShowcase.stackTitle}</h3>
-              </div>
-              <div className="me-swiper-controls">
-                <Link
-                  to={c.techShowcase.stackAllTo}
-                  className="btn btn-outline btn-sm alc-stack-all-btn"
-                >
-                  {c.techShowcase.stackAllLabel}
-                </Link>
-                <button
-                  type="button"
-                  className="me-swiper-btn"
-                  aria-label={c.techShowcase.prevLabel}
-                  disabled={carouselIndex <= 0}
-                  onClick={() => scrollToCard(carouselIndex - 1)}
-                >
-                  <ArrowLeft size={16} aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  className="me-swiper-btn"
-                  aria-label={c.techShowcase.nextLabel}
-                  disabled={carouselIndex >= cardCount - 1}
-                  onClick={() => scrollToCard(carouselIndex + 1)}
-                >
-                  <ArrowRight size={16} aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-
-            <div
-              className="me-swiper-viewport alc-swiper-scroll"
-              ref={carouselViewportRef}
-              tabIndex={0}
-              aria-label={c.techShowcase.carouselAria}
-              onScroll={handleCarouselScroll}
-            >
-              <div className="me-swiper-track">
-                {c.techShowcase.cards.map((card) => (
-                  <Link
-                    key={card.num}
-                    to={card.to}
-                    className="me-tech-card alc-tech-card-link"
-                  >
-                    <div className="me-tech-card-head">
-                      <span className="me-tech-num">{card.num}</span>
-                      <TechCardIcon icon={card.icon} />
-                    </div>
-                    <h4>{card.title}</h4>
-                    <p>{card.description}</p>
-                    <span className="alc-tech-card-cta">
-                      <span>{c.techShowcase.cardCta}</span>
-                      <ArrowRight size={13} aria-hidden="true" />
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div
-              className="me-swiper-dots"
-              aria-label={c.techShowcase.dotsAria}
-            >
-              {c.techShowcase.cards.map((card, idx) => (
-                <button
-                  key={card.num}
-                  type="button"
-                  aria-label={card.title}
-                  aria-current={carouselIndex === idx ? 'true' : undefined}
-                  className={`me-swiper-dot${carouselIndex === idx ? ' is-active' : ''}`}
-                  onClick={() => scrollToCard(idx)}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Offres & Tarifs */}
+      {/* 5. Offres & Tarifs */}
       <section id="offres" className="offers">
         <ZelligeTechCanvas />
         <div className="container">
@@ -686,6 +526,104 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
             >
               {c.offers.quoteCta}
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Technologies Déployées & Pile 360° */}
+      <section id="tech-showcase" className="me-tech-section">
+        <div className="container">
+          <div className="me-tech-header">
+            <div className="me-tech-header-left">
+              <span className="badge">{c.techShowcase.badge}</span>
+              <h2>
+                {c.techShowcase.titlePart1}{' '}
+                <span className="neon">{c.techShowcase.titlePart2Neon}</span>
+              </h2>
+            </div>
+            <p className="me-tech-lead">{c.techShowcase.lead}</p>
+          </div>
+
+          <div className="me-swiper-section">
+            <div className="me-swiper-top">
+              <div className="me-swiper-label">
+                <span className="me-swiper-kicker">
+                  {c.techShowcase.stackKicker}
+                </span>
+                <h3>{c.techShowcase.stackTitle}</h3>
+              </div>
+              <div className="me-swiper-controls">
+                <Link
+                  to={c.techShowcase.stackAllTo}
+                  className="btn btn-outline btn-sm alc-stack-all-btn"
+                >
+                  {c.techShowcase.stackAllLabel}
+                </Link>
+                <button
+                  type="button"
+                  className="me-swiper-btn"
+                  aria-label={c.techShowcase.prevLabel}
+                  disabled={carouselIndex <= 0}
+                  onClick={() => scrollToCard(carouselIndex - 1)}
+                >
+                  <ArrowLeft size={16} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  className="me-swiper-btn"
+                  aria-label={c.techShowcase.nextLabel}
+                  disabled={carouselIndex >= cardCount - 1}
+                  onClick={() => scrollToCard(carouselIndex + 1)}
+                >
+                  <ArrowRight size={16} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
+            <div
+              className="me-swiper-viewport alc-swiper-scroll"
+              ref={carouselViewportRef}
+              tabIndex={0}
+              aria-label={c.techShowcase.carouselAria}
+              onScroll={handleCarouselScroll}
+            >
+              <div className="me-swiper-track">
+                {c.techShowcase.cards.map((card) => (
+                  <Link
+                    key={card.num}
+                    to={card.to}
+                    className="me-tech-card alc-tech-card-link"
+                  >
+                    <div className="me-tech-card-head">
+                      <span className="me-tech-num">{card.num}</span>
+                      <TechCardIcon icon={card.icon} />
+                    </div>
+                    <h4>{card.title}</h4>
+                    <p>{card.description}</p>
+                    <span className="alc-tech-card-cta">
+                      <span>{c.techShowcase.cardCta}</span>
+                      <ArrowRight size={13} aria-hidden="true" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div
+              className="me-swiper-dots"
+              aria-label={c.techShowcase.dotsAria}
+            >
+              {c.techShowcase.cards.map((card, idx) => (
+                <button
+                  key={card.num}
+                  type="button"
+                  aria-label={card.title}
+                  aria-current={carouselIndex === idx ? 'true' : undefined}
+                  className={`me-swiper-dot${carouselIndex === idx ? ' is-active' : ''}`}
+                  onClick={() => scrollToCard(idx)}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </section>
