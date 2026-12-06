@@ -36,8 +36,7 @@ form[id],
 }
 
 .hero-canvas,
-.contact-canvas,
-.sectors-viscous-canvas {
+.contact-canvas {
   opacity: 1 !important;
 }
 
@@ -51,7 +50,6 @@ form[id],
   ) !important;
 }
 
-.sectors-viscous-canvas::after,
 .contact-canvas::after {
   background: linear-gradient(
     180deg,
@@ -59,6 +57,49 @@ form[id],
     rgba(9, 9, 11, 0.04) 45%,
     rgba(9, 9, 11, 0.44) 100%
   ) !important;
+}
+
+.sectors-section {
+  background-color: #050507 !important;
+  background-image: none !important;
+}
+
+.sage-arcs-sectors {
+  top: 50px;
+  left: -100px;
+  right: auto;
+  width: 480px;
+  height: 480px;
+  opacity: 0.32;
+}
+
+html[dir="rtl"] .sage-arcs-sectors,
+body[dir="rtl"] .sage-arcs-sectors {
+  left: auto;
+  right: -100px;
+  transform: scaleX(-1);
+}
+
+.me-tech-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+.sage-arcs-tech {
+  top: 50px;
+  right: -100px;
+  left: auto;
+  width: 480px;
+  height: 480px;
+  opacity: 0.32;
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .sage-arcs-tech,
+body[dir="rtl"] .sage-arcs-tech {
+  right: auto;
+  left: -100px;
+  transform: none;
 }
 
 .hero {
@@ -1529,6 +1570,33 @@ html[dir="rtl"] .alc-floating-actions {
     right: 10px;
     bottom: calc(80px + env(safe-area-inset-bottom, 0px));
     max-width: none;
+  }
+
+  .sage-arcs-sectors {
+    top: 80px;
+    left: -60px;
+    right: auto;
+  }
+
+  html[dir="rtl"] .sage-arcs-sectors,
+  body[dir="rtl"] .sage-arcs-sectors {
+    left: auto;
+    right: -60px;
+    transform: scaleX(-1);
+  }
+
+  .sage-arcs-tech {
+    top: 80px;
+    right: -60px;
+    left: auto;
+    transform: scaleX(-1);
+  }
+
+  html[dir="rtl"] .sage-arcs-tech,
+  body[dir="rtl"] .sage-arcs-tech {
+    right: auto;
+    left: -60px;
+    transform: none;
   }
 }
 
