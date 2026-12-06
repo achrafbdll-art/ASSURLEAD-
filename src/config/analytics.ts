@@ -22,17 +22,29 @@ export function initAnalyticsIfConsented(): void {
   }
 
   ga4Initialized = true;
+
+  const existingScript = document.querySelector(
+    `script[src*="googletagmanager.com"][src*="${ga4Id}"]`
+  );
+  if (existingScript && typeof window.gtag === 'function') {
+    return;
+  }
+
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag(...args: unknown[]) {
-    window.dataLayer?.push(args);
-  };
+  window.gtag =
+    window.gtag ||
+    function gtag(...args: unknown[]) {
+      window.dataLayer?.push(args);
+    };
   window.gtag('js', new Date());
   window.gtag('config', ga4Id, { anonymize_ip: true });
 
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`;
-  document.head.appendChild(script);
+  if (!existingScript) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(ga4Id)}`;
+    document.head.appendChild(script);
+  }
 }
 
 export function trackEvent(
