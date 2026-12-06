@@ -46,14 +46,14 @@ export function ZelligeTechCanvas({ subtle = false }: ZelligeTechCanvasProps) {
         ctx.fill();
       }
 
-      ctx.lineWidth = 1.25;
+      ctx.lineWidth = 1;
       ctx.strokeStyle = `rgba(0, 255, 65, ${strokeAlpha})`;
       ctx.stroke();
 
       // Point central fixe du motif Zellige
       ctx.beginPath();
-      ctx.arc(cx, cy, 2.2, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(0, 255, 65, ${Math.min(0.82, strokeAlpha + 0.22)})`;
+      ctx.arc(cx, cy, 1.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(0, 255, 65, ${Math.min(0.24, strokeAlpha + 0.03)})`;
       ctx.fill();
     };
 
@@ -65,22 +65,22 @@ export function ZelligeTechCanvas({ subtle = false }: ZelligeTechCanvasProps) {
       const spacing = isMobile ? 114 : 124;
       const rOut = spacing * 0.35;
       const rIn = rOut * 0.63;
-      const baseStroke = subtle ? 0.19 : 0.27;
+      const baseStroke = subtle ? 0.06 : 0.09;
       const startOffset = spacing * 0.5;
 
       for (let cx = startOffset; cx < width + spacing; cx += spacing) {
         for (let cy = startOffset; cy < height + spacing; cy += spacing) {
           const dist = isHovered ? Math.hypot(cx - mouseX, cy - mouseY) : 9999;
           const hoverFactor = dist < 210 ? 1 - dist / 210 : 0;
-          const strokeAlpha = Math.min(0.68, baseStroke + hoverFactor * 0.3);
-          const fillAlpha = 0.02 + hoverFactor * 0.05;
+          const strokeAlpha = Math.min(0.22, baseStroke + hoverFactor * 0.11);
+          const fillAlpha = (subtle ? 0.005 : 0.008) + hoverFactor * 0.015;
 
           drawStar8(cx, cy, rOut, rIn, strokeAlpha, fillAlpha);
 
           // Point de repère discret au centre de l'intervalle entre 4 étoiles
           ctx.beginPath();
-          ctx.arc(cx + spacing * 0.5, cy + spacing * 0.5, 1.15, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(0, 255, 65, ${subtle ? 0.1 : 0.14})`;
+          ctx.arc(cx + spacing * 0.5, cy + spacing * 0.5, 1, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(0, 255, 65, ${subtle ? 0.03 : 0.045})`;
           ctx.fill();
         }
       }

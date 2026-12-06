@@ -21,7 +21,7 @@ export const SITE_CONFIG = {
   facebookUrl: 'https://web.facebook.com/profile.php?id=61561647327344&locale=fr_FR',
   googleMapsUrl:
     'https://www.google.com/maps/search/?api=1&query=AssurLeadCom+Casablanca+Maroc',
-  ga4Id: (import.meta.env.VITE_GA4_ID || '').trim(),
+  ga4Id: (import.meta.env.VITE_GA4_ID ?? 'G-YCHLKMG73C').trim(),
   // Informations légales à compléter avec les pièces officielles de l'entreprise
   legal: {
     companyName: '[À COMPLÉTER : Raison sociale AssurLeadCom]',
