@@ -59,6 +59,8 @@ const PAGES_TO_CHECK = [
     { file: `en/${slug}.html`, expectedCanonical: `https://www.assurleadcom.com/en/${slug}`, checkTitleLength: true, allowNoindex: false },
   ]),
   { file: '404.html', expectedCanonical: 'https://www.assurleadcom.com/404', checkTitleLength: true, allowNoindex: true },
+  { file: 'ar/404.html', expectedCanonical: 'https://www.assurleadcom.com/ar/404', checkTitleLength: true, allowNoindex: true },
+  { file: 'en/404.html', expectedCanonical: 'https://www.assurleadcom.com/en/404', checkTitleLength: true, allowNoindex: true },
 ];
 
 const FORBIDDEN_PATTERNS = [
@@ -101,9 +103,24 @@ for (const page of PAGES_TO_CHECK) {
     fail(`dist/${page.file}: expected exactly 1 <h1>, found ${h1Matches.length}.`);
   }
 
-  // 3. Noindex check for primary pages
-  if (!page.allowNoindex && html.includes('noindex')) {
-    fail(`dist/${page.file}: primary page unexpectedly contains "noindex".`);
+  // 3. Robots / Noindex check
+  const robotsContent =
+    html.match(/<meta[^>]*name="robots"[^>]*content="([^"]*)"/i)?.[1] || '';
+  const googlebotContent =
+    html.match(/<meta[^>]*name="googlebot"[^>]*content="([^"]*)"/i)?.[1] || '';
+  if (!page.allowNoindex) {
+    if (
+      html.includes('noindex') ||
+      !robotsContent.includes('index') ||
+      !robotsContent.includes('follow') ||
+      googlebotContent.includes('noindex')
+    ) {
+      fail(
+        `dist/${page.file}: public page must declare index, follow and never noindex (got robots="${robotsContent}").`
+      );
+    }
+  } else if (!robotsContent.includes('noindex')) {
+    fail(`dist/${page.file}: error page must declare noindex.`);
   }
 
   // 4. Title check
