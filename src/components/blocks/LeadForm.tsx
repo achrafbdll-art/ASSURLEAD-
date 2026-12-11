@@ -40,6 +40,7 @@ const FORM_COPY = {
       'J’accepte que mes données soient utilisées pour me recontacter dans le cadre de ma demande d’audit, conformément à la',
     consentLink: 'politique de confidentialité (Loi 09-08)',
     submitBtn: 'Demander mon audit gratuit sous 48 h ouvrées',
+    submittingBtn: 'Envoi en cours...',
   },
   ar: {
     nameError: 'يرجى إدخال الاسم الكامل.',
@@ -65,6 +66,7 @@ const FORM_COPY = {
       'أوافق على استخدام بياناتي للتواصل معي بخصوص طلب التدقيق المجاني، وفقاً لـ',
     consentLink: 'سياسة الخصوصية (القانون 09-08)',
     submitBtn: 'طلب تدقيق مجاني خلال 48 ساعة عمل',
+    submittingBtn: 'جاري الإرسال...',
   },
   en: {
     nameError: 'Please enter your full name.',
@@ -90,6 +92,7 @@ const FORM_COPY = {
       'I agree that my contact details may be used to respond to my audit request in accordance with the',
     consentLink: 'privacy policy (Law 09-08)',
     submitBtn: 'Request my free audit within 48 business hours',
+    submittingBtn: 'Sending...',
   },
 } as const;
 
@@ -106,15 +109,17 @@ export function LeadForm({
   const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (honeypot.trim() !== '') return;
+    if (honeypot.trim() !== '' || submitting) return;
 
     const cleanName = name.trim();
     const cleanPhone = phone.trim();
     const cleanCompany = companyCity.trim();
+    const cleanGoal = goal.trim();
 
     if (cleanName.length < 2) {
       setError(t.nameError);
@@ -137,8 +142,30 @@ export function LeadForm({
     }
 
     setError(null);
-    trackEvent('submit_form', { page: pageSlug });
-    setSubmitted(true);
+    setSubmitting(true);
+
+    try {
+      await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: cleanName,
+          phone: cleanPhone,
+          companyCity: cleanCompany,
+          goal: cleanGoal,
+          page: pageSlug,
+          locale,
+          consent: true,
+          honeypot,
+        }),
+      });
+    } catch {
+      // Ne bloque jamais la confirmation WhatsApp en cas de latence réseau
+    } finally {
+      setSubmitting(false);
+      trackEvent('submit_form', { page: pageSlug });
+      setSubmitted(true);
+    }
   };
 
   const whatsappSummary =
@@ -281,9 +308,13 @@ export function LeadForm({
           </p>
         )}
 
-        <button type="submit" className="btn btn-primary full-width">
+        <button
+          type="submit"
+          className="btn btn-primary full-width"
+          disabled={submitting}
+        >
           <MessageCircle size={17} aria-hidden="true" />
-          <span>{t.submitBtn}</span>
+          <span>{submitting ? t.submittingBtn : t.submitBtn}</span>
         </button>
       </form>
     </div>

@@ -2,6 +2,7 @@ import http from 'http';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { forwardLeadToWebhook } from './src/server/leadWebhookService.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const PORT = Number(process.env.PORT || 3000);
@@ -89,12 +90,58 @@ function sendRedirect(res, location) {
   res.end();
 }
 
-const server = http.createServer((req, res) => {
+function sendJson(res, statusCode, payload) {
+  res.statusCode = statusCode;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store, max-age=0');
+  res.end(JSON.stringify(payload));
+}
+
+function readJsonBody(req, maxBytes = 16384) {
+  return new Promise((resolve, reject) => {
+    let raw = '';
+    let bytes = 0;
+    req.on('data', (chunk) => {
+      bytes += chunk.length;
+      if (bytes > maxBytes) {
+        reject(new Error('PAYLOAD_TOO_LARGE'));
+        req.destroy();
+        return;
+      }
+      raw += chunk.toString('utf8');
+    });
+    req.on('end', () => {
+      try {
+        resolve(raw ? JSON.parse(raw) : {});
+      } catch {
+        reject(new Error('INVALID_JSON'));
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+const server = http.createServer(async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
 
   const rawPath = (req.url || '/').split('?')[0];
   const decodedPath = decodeURIComponent(rawPath);
+
+  if (decodedPath === '/api/leads') {
+    if (req.method !== 'POST') {
+      res.setHeader('Allow', 'POST');
+      return sendJson(res, 405, { ok: false, error: 'Method not allowed' });
+    }
+    try {
+      const payload = await readJsonBody(req);
+      const result = await forwardLeadToWebhook(payload);
+      return sendJson(res, result.status, result.body);
+    } catch (err) {
+      const statusCode = err?.message === 'PAYLOAD_TOO_LARGE' ? 413 : 400;
+      return sendJson(res, statusCode, { ok: false, error: 'Requête JSON invalide.' });
+    }
+  }
 
   if (LEGACY_HTML_REDIRECTS.has(decodedPath)) {
     return sendRedirect(res, LEGACY_HTML_REDIRECTS.get(decodedPath));
