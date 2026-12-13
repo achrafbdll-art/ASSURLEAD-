@@ -3,7 +3,7 @@ import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { SiteLayout } from '../components/layout/SiteLayout';
 import { SeoHead } from '../components/seo/SeoHead';
 import { buildOrganizationSchema } from '../components/seo/jsonLd';
-import { ObsidianSpheresCanvas } from '../components/visuals/ObsidianSpheresCanvas';
+import { FibonacciWave3DCanvas } from '../components/visuals/FibonacciWave3DCanvas';
 import { ZelligeTechCanvas } from '../components/visuals/ZelligeTechCanvas';
 import { getLocalizedPath, type Locale } from '../config/site';
 import { getRouteMetaLocalized } from '../data/routesMeta';
@@ -76,7 +76,7 @@ export function LegalPage({ slug, meta, locale = 'fr' }: LegalPageProps) {
 
       <section className="hero alc-hero-static-bg alc-subpage-hero">
         <div className="hero-canvas" aria-hidden="true">
-          <ObsidianSpheresCanvas subtle />
+          <FibonacciWave3DCanvas subtle />
         </div>
         <div className="container hero-grid">
           <div className="hero-content">

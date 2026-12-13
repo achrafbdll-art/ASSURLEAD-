@@ -22,7 +22,7 @@ import {
 } from '../components/seo/jsonLd';
 import { FaqAccordion } from '../components/blocks/FaqAccordion';
 import { LeadForm } from '../components/blocks/LeadForm';
-import { ObsidianSpheresCanvas } from '../components/visuals/ObsidianSpheresCanvas';
+import { FibonacciWave3DCanvas } from '../components/visuals/FibonacciWave3DCanvas';
 import { ZelligeTechCanvas } from '../components/visuals/ZelligeTechCanvas';
 import {
   buildWhatsAppHref,
@@ -148,7 +148,7 @@ export function ServiceLandingPage({
       {/* 1. Hero Section */}
       <section className="hero alc-hero-static-bg alc-subpage-hero">
         <div className="hero-canvas" aria-hidden="true">
-          <ObsidianSpheresCanvas subtle />
+          <FibonacciWave3DCanvas subtle />
         </div>
 
         <div className="container hero-grid">
@@ -429,7 +429,7 @@ export function ServiceLandingPage({
       {/* 6. Conversion & Formulaire court */}
       <section className="contact">
         <div className="contact-canvas" aria-hidden="true">
-          <ObsidianSpheresCanvas subtle />
+          <FibonacciWave3DCanvas subtle />
         </div>
         <div className="container">
           <div className="section-header text-center">

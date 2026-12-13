@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { SiteLayout } from '../components/layout/SiteLayout';
 import { SeoHead } from '../components/seo/SeoHead';
 import { buildOrganizationSchema } from '../components/seo/jsonLd';
-import { ObsidianSpheresCanvas } from '../components/visuals/ObsidianSpheresCanvas';
+import { FibonacciWave3DCanvas } from '../components/visuals/FibonacciWave3DCanvas';
 import { getLocalizedPath, type Locale } from '../config/site';
 
 interface NotFoundPageProps {
@@ -86,7 +86,7 @@ export function NotFoundPage({ locale }: NotFoundPageProps) {
 
       <section className="hero alc-hero-static-bg">
         <div className="hero-canvas" aria-hidden="true">
-          <ObsidianSpheresCanvas subtle />
+          <FibonacciWave3DCanvas subtle />
         </div>
         <div className="container hero-grid">
           <div className="hero-content">

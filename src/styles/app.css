@@ -27,12 +27,39 @@ form[id],
   text-transform: none;
 }
 
-/* Arrière-plan Hero sombre d'origine avec horizon dégagé et sphères noires denses */
+/* Système Fibonacci Design & Palette Nuit Cosmique (Teal -> Émeraude -> Lime) */
+:root {
+  --fib-1: 8px;
+  --fib-2: 13px;
+  --fib-3: 21px;
+  --fib-4: 34px;
+  --fib-5: 55px;
+  --fib-6: 89px;
+  --phi: 1.618;
+
+  --fib-navy-abyss: #030714;
+  --fib-navy-deep: #050d24;
+  --fib-navy-panel: #07122c;
+  --fib-teal: #2dd4bf;
+  --fib-emerald: #00ff41;
+  --fib-lime: #84cc16;
+  --fib-chartreuse: #a3e635;
+
+  --bg-deep: #030714;
+  --brand-black: #040a1c;
+  --brand-blue: #06132b;
+  --zinc-900: #071128;
+  --zinc-800: #132544;
+}
+
+/* Arrière-plan Hero nuit cosmique pour mettre en valeur les ondes 3D Fibonacci */
 .alc-hero-static-bg {
   position: relative;
-  background-color: #09090b;
+  background-color: #03081a;
   background-image:
-    radial-gradient(ellipse 68% 50% at 50% 0%, rgba(0, 255, 65, 0.06), transparent 72%);
+    radial-gradient(ellipse 61.8% 55% at 76% 42%, rgba(0, 255, 65, 0.09), transparent 70%),
+    radial-gradient(ellipse 55% 48% at 22% 58%, rgba(45, 212, 191, 0.08), transparent 72%),
+    linear-gradient(161.8deg, #03081a 0%, #051329 52%, #041521 100%);
 }
 
 .hero-canvas,
@@ -43,25 +70,26 @@ form[id],
 .hero-canvas::after {
   background: linear-gradient(
     180deg,
-    rgba(9, 9, 11, 0.72) 0%,
-    rgba(9, 9, 11, 0.14) 22%,
-    rgba(9, 9, 11, 0) 48%,
-    rgba(9, 9, 11, 0.36) 100%
+    rgba(3, 7, 20, 0.68) 0%,
+    rgba(3, 7, 20, 0.12) 24%,
+    rgba(3, 7, 20, 0.04) 52%,
+    rgba(3, 7, 20, 0.72) 100%
   ) !important;
 }
 
 .contact-canvas::after {
   background: linear-gradient(
     180deg,
-    rgba(9, 9, 11, 0.42) 0%,
-    rgba(9, 9, 11, 0.04) 45%,
-    rgba(9, 9, 11, 0.44) 100%
+    rgba(3, 7, 20, 0.56) 0%,
+    rgba(3, 7, 20, 0.08) 46%,
+    rgba(3, 7, 20, 0.64) 100%
   ) !important;
 }
 
 .sectors-section {
-  background-color: #050507 !important;
-  background-image: none !important;
+  background-color: #03081a !important;
+  background-image:
+    radial-gradient(ellipse 61.8% 45% at 50% 0%, rgba(45, 212, 191, 0.06), transparent 72%) !important;
 }
 
 .sage-arcs-sectors {
@@ -262,12 +290,13 @@ body.theme-light .hero-headline-divider {
 
 .hero-mechanism-strip {
   max-width: 980px;
-  margin: 22px auto 24px auto;
+  margin: var(--fib-3) auto var(--fib-3) auto;
   padding: 10px 16px;
-  background: rgba(9, 12, 16, 0.86);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(4, 11, 28, 0.86);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: rgba(45, 212, 191, 0.22);
+  border-radius: var(--fib-2);
 }
 
 .hero-btns {
@@ -275,10 +304,10 @@ body.theme-light .hero-headline-divider {
 }
 
 .hero-btns .btn-outline {
-  background: rgba(9, 11, 13, 0.78);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(4, 11, 28, 0.82);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: rgba(45, 212, 191, 0.28);
 }
 
 .partners-label {
@@ -355,13 +384,21 @@ body.theme-light .hero-headline-divider {
   }
 }
 
-.alc-obsidian-canvas {
+.alc-obsidian-canvas,
+.alc-fibonacci-3d-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
   pointer-events: none;
+  z-index: 0;
+}
+
+.alc-fibonacci-3d-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .alc-zellige-canvas {
@@ -2962,5 +2999,373 @@ body.theme-light .alc-flow-reset-btn {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   FIBONACCI DESIGN SYSTEM — PROPORTIONS φ (1.618) & THÈME NUIT COSMIQUE
+   ========================================================================== */
+body {
+  background-color: var(--fib-navy-abyss);
+  color: #f8fafc;
+}
+
+body::before {
+  background-image:
+    radial-gradient(rgba(45, 212, 191, 0.075) 1.2px, transparent 1.2px),
+    linear-gradient(rgba(45, 212, 191, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 65, 0.014) 1px, transparent 1px);
+  background-size: 34px 34px, 89px 89px, 89px 89px;
+}
+
+body::after {
+  background-image:
+    radial-gradient(circle at 72% 18%, rgba(0, 255, 65, 0.055), transparent 52%),
+    radial-gradient(circle at 20% 82%, rgba(45, 212, 191, 0.045), transparent 56%),
+    radial-gradient(circle at 50% 50%, rgba(3, 8, 22, 0.12) 0%, var(--fib-navy-abyss) 100%);
+}
+
+/* Navigation Header : Nuit cosmique & liseré émeraude-teal */
+nav#navbar {
+  background: rgba(3, 8, 22, 0.88);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid rgba(45, 212, 191, 0.16);
+}
+
+nav#navbar.scrolled {
+  background: rgba(3, 8, 22, 0.96);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid rgba(0, 255, 65, 0.28);
+  box-shadow: 0 13px 34px rgba(1, 4, 14, 0.72);
+}
+
+.nav-dropdown-menu {
+  background: rgba(4, 10, 26, 0.97);
+  border-color: rgba(45, 212, 191, 0.28);
+  border-radius: var(--fib-2);
+  box-shadow: 0 21px 55px rgba(1, 4, 14, 0.85), 0 0 21px rgba(45, 212, 191, 0.09);
+}
+
+.alc-lang-switcher {
+  border-radius: var(--fib-1);
+  border-color: rgba(45, 212, 191, 0.2);
+  background: rgba(6, 17, 42, 0.65);
+}
+
+@media (min-width: 1025px) {
+  .nav-links a:not(.btn).active::after {
+    background: linear-gradient(90deg, var(--fib-teal) 0%, var(--fib-emerald) 61.8%, var(--fib-lime) 100%);
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.55);
+  }
+}
+
+/* Kickers Éditoriaux Fibonacci (sans pilule, barre horizontale lime/émeraude) */
+.badge,
+.alc-subpage-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fib-1);
+  padding: 0 0 11px 0;
+  margin-bottom: var(--fib-3);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: #e2e8f0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.badge::after,
+.alc-subpage-badge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: var(--fib-4);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--fib-teal) 0%, var(--fib-emerald) 55%, var(--fib-lime) 100%);
+  box-shadow: 0 0 12px rgba(0, 255, 65, 0.45);
+}
+
+.section-header.text-center .badge::after,
+.hero-content .badge::after,
+.price-card .badge::after,
+.sage-poster-header:not(.sage-poster-left) .badge::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+html[dir="rtl"] .badge::after,
+html[dir="rtl"] .alc-subpage-badge::after,
+body[dir="rtl"] .badge::after,
+body[dir="rtl"] .alc-subpage-badge::after {
+  left: auto;
+  right: 0;
+}
+
+html[dir="rtl"] .section-header.text-center .badge::after,
+html[dir="rtl"] .hero-content .badge::after,
+html[dir="rtl"] .price-card .badge::after,
+html[dir="rtl"] .sage-poster-header:not(.sage-poster-left) .badge::after,
+body[dir="rtl"] .section-header.text-center .badge::after,
+body[dir="rtl"] .hero-content .badge::after,
+body[dir="rtl"] .price-card .badge::after,
+body[dir="rtl"] .sage-poster-header:not(.sage-poster-left) .badge::after {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+}
+
+.sage-poster-left .badge::after {
+  left: 0;
+  transform: none;
+}
+
+html[dir="rtl"] .sage-poster-left .badge::after,
+body[dir="rtl"] .sage-poster-left .badge::after {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+/* Boutons & Rythme Fibonacci */
+.btn {
+  border-radius: var(--fib-1);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #00ff41 0%, #84cc16 100%);
+  box-shadow: 0 10px 24px -4px rgba(0, 255, 65, 0.28);
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  background: linear-gradient(135deg, #22ff5e 0%, #a3e635 100%);
+  box-shadow: 0 16px 34px -4px rgba(0, 255, 65, 0.42);
+}
+
+.hero-btns .btn {
+  border-radius: var(--fib-1);
+}
+
+/* Rythme vertical Fibonacci des rubriques */
+.difference-section,
+.methode-section,
+.me-tech-section,
+.offers,
+.sectors-section,
+.faq-section,
+.contact {
+  padding: var(--fib-6) 0;
+  border-color: rgba(45, 212, 191, 0.12);
+}
+
+.stats-stripe {
+  padding: var(--fib-5) 0;
+  background: linear-gradient(180deg, rgba(4, 10, 26, 0.88) 0%, rgba(3, 8, 22, 0.94) 100%);
+  border-top: 1px solid rgba(45, 212, 191, 0.16);
+  border-bottom: 1px solid rgba(45, 212, 191, 0.16);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.stats-stripe-grid {
+  gap: var(--fib-4);
+}
+
+/* Cartes & Surfaces Angle d'Or (161.8deg) Nuit Cosmique */
+.stripe-stat,
+.sector-card,
+.price-card,
+.methode-step-card,
+.me-tech-card,
+.dashboard-card,
+.roi-controls,
+.roi-visual-container,
+.faq-item,
+.alc-comparison-card,
+.alc-portfolio-card,
+.alc-case-context-panel,
+.alc-blog-card,
+.alc-legal-card,
+.alc-siblings-panel,
+.alc-proof-slot,
+.contact-exclusivity-card,
+.contact-method-card,
+.contact-form-container,
+.maintenance-callout,
+.alc-methode-flow-card,
+.diff-table-wrapper {
+  background: linear-gradient(161.8deg, rgba(7, 15, 36, 0.92) 0%, rgba(3, 8, 22, 0.96) 100%);
+  border-color: rgba(45, 212, 191, 0.16);
+  border-radius: var(--fib-2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 40px -16px rgba(1, 4, 14, 0.72);
+}
+
+.stripe-stat:hover,
+.sector-card:hover,
+.price-card:hover,
+.methode-step-card:hover,
+.me-tech-card:hover,
+.faq-item:hover,
+.contact-method-card:hover,
+.alc-portfolio-card:hover,
+.alc-blog-card:hover,
+.alc-comparison-card:hover {
+  border-color: rgba(0, 255, 65, 0.44);
+  box-shadow:
+    inset 0 1px 0 rgba(163, 230, 53, 0.12),
+    0 21px 46px -14px rgba(1, 4, 14, 0.85),
+    0 0 26px rgba(45, 212, 191, 0.12);
+}
+
+.price-card.highlighted {
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(0, 255, 65, 0.11), transparent 72%),
+    linear-gradient(161.8deg, rgba(8, 21, 44, 0.95) 0%, rgba(3, 9, 24, 0.98) 100%);
+  border-color: rgba(0, 255, 65, 0.65);
+  box-shadow: 0 0 34px rgba(0, 255, 65, 0.12);
+}
+
+.price-card .popular-badge {
+  border-radius: 5px;
+}
+
+.me-tech-section {
+  background: linear-gradient(180deg, rgba(4, 11, 29, 0.95) 0%, rgba(3, 7, 20, 0.98) 100%);
+}
+
+.me-filter-bar {
+  background: rgba(6, 15, 36, 0.78);
+  border-color: rgba(45, 212, 191, 0.18);
+  border-radius: var(--fib-2);
+}
+
+.me-filter-btn {
+  border-radius: var(--fib-1);
+}
+
+.me-work-row {
+  border-bottom-color: rgba(45, 212, 191, 0.14);
+}
+
+.me-work-row:hover {
+  background: rgba(45, 212, 191, 0.05);
+  border-bottom-color: rgba(0, 255, 65, 0.42);
+}
+
+.diff-table th.col-feature,
+.diff-table td.cell-feature {
+  background: rgba(5, 13, 33, 0.96);
+}
+
+.diff-table th.col-assurlead,
+.diff-table td.cell-assurlead {
+  background: rgba(0, 255, 65, 0.055);
+  border-left-color: rgba(45, 212, 191, 0.24);
+}
+
+.methode-grid-4,
+.offers-grid,
+.alc-portfolio-cards-grid {
+  gap: var(--fib-3);
+}
+
+.sector-card,
+.methode-step-card,
+.price-card {
+  padding: var(--fib-4) var(--fib-3);
+}
+
+.roi-dynamic-frame {
+  border-radius: var(--fib-3);
+  border-color: rgba(45, 212, 191, 0.22);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(45, 212, 191, 0.06), transparent 62%),
+    linear-gradient(rgba(5, 12, 31, 0.78), rgba(3, 8, 22, 0.85)),
+    repeating-linear-gradient(0deg, transparent, transparent 20px, rgba(45, 212, 191, 0.025) 21px),
+    repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(0, 255, 65, 0.02) 21px),
+    var(--fib-navy-abyss);
+}
+
+.dashboard-header,
+.dashboard-body,
+.stat-box,
+.chart,
+.metric-card,
+.alc-comp-row,
+.alc-case-metric-item {
+  background-color: rgba(4, 11, 28, 0.84);
+  border-color: rgba(45, 212, 191, 0.14);
+}
+
+.city-interactive-prompt {
+  background: rgba(6, 18, 42, 0.84);
+  border-color: rgba(45, 212, 191, 0.3);
+  border-radius: var(--fib-1);
+}
+
+.sim-feat-item {
+  border-radius: var(--fib-1);
+  background: rgba(6, 16, 38, 0.75);
+  border-color: rgba(45, 212, 191, 0.2);
+}
+
+.alc-floating-actions {
+  border-color: rgba(45, 212, 191, 0.22);
+}
+
+.alc-float-call {
+  background: rgba(4, 11, 28, 0.94);
+  border-color: rgba(45, 212, 191, 0.34);
+}
+
+.alc-cookie-banner {
+  background: #061026;
+  border-color: rgba(45, 212, 191, 0.28);
+  border-radius: var(--fib-2);
+}
+
+footer,
+#footer {
+  background: linear-gradient(180deg, #030818 0%, #020510 100%);
+  border-top: 1px solid rgba(45, 212, 191, 0.18);
+  padding-top: var(--fib-5);
+  padding-bottom: var(--fib-4);
+}
+
+.alc-footer-legal-grid {
+  border-top-color: rgba(45, 212, 191, 0.16);
+}
+
+@media (max-width: 768px) {
+  .difference-section,
+  .methode-section,
+  .me-tech-section,
+  .offers,
+  .sectors-section,
+  .faq-section,
+  .contact {
+    padding: var(--fib-5) 0;
+  }
+
+  .stats-stripe {
+    padding: var(--fib-4) 0;
+  }
+
+  .stats-stripe-grid,
+  .methode-grid-4,
+  .offers-grid {
+    gap: var(--fib-2);
+  }
+}
+
 
 

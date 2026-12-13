@@ -20,7 +20,7 @@ import {
 import { FaqAccordion } from '../components/blocks/FaqAccordion';
 import { LeadForm } from '../components/blocks/LeadForm';
 import { GoogleCircleIcon } from '../components/common/GoogleCircleIcon';
-import { ObsidianSpheresCanvas } from '../components/visuals/ObsidianSpheresCanvas';
+import { FibonacciWave3DCanvas } from '../components/visuals/FibonacciWave3DCanvas';
 import { ZelligeTechCanvas } from '../components/visuals/ZelligeTechCanvas';
 import {
   buildWhatsAppHref,
@@ -150,7 +150,7 @@ export function CaseStudiesPage({
 
         <section className="hero alc-hero-static-bg alc-subpage-hero">
           <div className="hero-canvas" aria-hidden="true">
-            <ObsidianSpheresCanvas subtle />
+            <FibonacciWave3DCanvas subtle />
           </div>
           <div className="container hero-grid">
             <div className="hero-content">
@@ -258,7 +258,7 @@ export function CaseStudiesPage({
 
         <section className="contact">
           <div className="contact-canvas" aria-hidden="true">
-            <ObsidianSpheresCanvas subtle />
+            <FibonacciWave3DCanvas subtle />
           </div>
           <div className="container">
             <div className="section-header text-center">
@@ -322,7 +322,7 @@ export function CaseStudiesPage({
 
       <section className="hero alc-hero-static-bg alc-subpage-hero">
         <div className="hero-canvas" aria-hidden="true">
-          <ObsidianSpheresCanvas subtle />
+          <FibonacciWave3DCanvas subtle />
         </div>
         <div className="container hero-grid">
           <div className="hero-content">
@@ -464,7 +464,7 @@ export function CaseStudiesPage({
 
       <section className="contact">
         <div className="contact-canvas" aria-hidden="true">
-          <ObsidianSpheresCanvas subtle />
+          <FibonacciWave3DCanvas subtle />
         </div>
         <div className="container">
           <div className="section-header text-center">

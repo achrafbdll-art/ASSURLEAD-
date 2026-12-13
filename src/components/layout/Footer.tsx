@@ -16,11 +16,6 @@ const FOOTER_COPY = {
     seoCasaLabel: 'Référencement SEO Casablanca',
     pricingLabel: 'Prix création site web Maroc',
     blogLabel: 'Blog & Guides SEO',
-    legalAria: 'Liens légaux et informations',
-    about: 'À propos',
-    legal: 'Mentions légales',
-    privacy: 'Confidentialité (Loi 09-08)',
-    cgv: 'CGV',
     copyright: 'Création de sites web professionnels & SEO local au Maroc.',
   },
   ar: {
@@ -29,11 +24,6 @@ const FOOTER_COPY = {
     seoCasaLabel: 'تحسين السيو الدار البيضاء',
     pricingLabel: 'أسعار تصميم المواقع بالمغرب',
     blogLabel: 'المدونة وأدلة السيو',
-    legalAria: 'روابط قانونية ومعلومات',
-    about: 'عن الوكالة',
-    legal: 'الإشعارات القانونية',
-    privacy: 'سياسة الخصوصية (القانون 09-08)',
-    cgv: 'الشروط العامة للخدمة',
     copyright: 'تصميم مواقع ويب احترافية وتحسين محركات البحث المحلي في المغرب.',
   },
   en: {
@@ -42,11 +32,6 @@ const FOOTER_COPY = {
     seoCasaLabel: 'Local SEO Casablanca',
     pricingLabel: 'Website Pricing Morocco',
     blogLabel: 'SEO Blog & Guides',
-    legalAria: 'Legal & company links',
-    about: 'About Us',
-    legal: 'Legal Notice',
-    privacy: 'Privacy Policy (Law 09-08)',
-    cgv: 'Terms & Conditions',
     copyright: 'Professional website design & local SEO across Morocco.',
   },
 } as const;
@@ -94,19 +79,6 @@ export function Footer({ locale }: FooterProps) {
               <span>{t.blogLabel}</span>
             </Link>
           </div>
-        </div>
-
-        <div className="alc-footer-legal-grid">
-          <nav className="alc-footer-legal-links" aria-label={t.legalAria}>
-            <Link to={getLocalizedPath('/a-propos', locale)}>{t.about}</Link>
-            <Link to={getLocalizedPath('/mentions-legales', locale)}>
-              {t.legal}
-            </Link>
-            <Link to={getLocalizedPath('/confidentialite', locale)}>
-              {t.privacy}
-            </Link>
-            <Link to={getLocalizedPath('/cgv', locale)}>{t.cgv}</Link>
-          </nav>
         </div>
 
         <p className="footer-copy">

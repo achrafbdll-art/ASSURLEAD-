@@ -36,7 +36,7 @@ import {
 import { FaqAccordion } from '../components/blocks/FaqAccordion';
 import { LeadForm } from '../components/blocks/LeadForm';
 import { ProofSlot } from '../components/blocks/ProofSlot';
-import { ObsidianSpheresCanvas } from '../components/visuals/ObsidianSpheresCanvas';
+import { FibonacciWave3DCanvas } from '../components/visuals/FibonacciWave3DCanvas';
 import { ZelligeTechCanvas } from '../components/visuals/ZelligeTechCanvas';
 import { GoogleCircleIcon } from '../components/common/GoogleCircleIcon';
 import {
@@ -170,7 +170,7 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
       {/* 1. Hero Section — Sombre #09090b + sphères noires denses */}
       <section id="accueil" className="hero alc-hero-static-bg">
         <div className="hero-canvas" aria-hidden="true">
-          <ObsidianSpheresCanvas />
+          <FibonacciWave3DCanvas />
         </div>
 
         <div className="hero-shooting-stars" aria-hidden="true">
@@ -723,7 +723,7 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
       {/* 10. Contact & Audit Gratuit */}
       <section id="contact" className="contact">
         <div className="contact-canvas" aria-hidden="true">
-          <ObsidianSpheresCanvas />
+          <FibonacciWave3DCanvas subtle />
         </div>
 
         <div className="sage-arcs-bg sage-arcs-contact" aria-hidden="true">
