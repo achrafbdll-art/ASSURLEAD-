@@ -117,21 +117,31 @@ body[dir="rtl"] .sage-arcs-tech {
 html:not([dir="rtl"]) .hero-content h1 {
   text-transform: uppercase;
   letter-spacing: -0.025em;
-  font-size: clamp(19px, 2.65vw, 38px);
-  line-height: 1.15;
+  font-size: clamp(22px, 3vw, 42px);
+  line-height: 1.18;
   max-width: 1220px;
   margin: 0 auto 16px auto;
+  text-wrap: balance;
 }
 
 html:not([dir="rtl"]) .hero-headline-single {
+  display: inline;
   font-size: inherit;
-  white-space: nowrap;
+  white-space: normal;
+}
+
+html:not([dir="rtl"]) .hero-headline-line2 {
+  font-size: clamp(15px, 1.8vw, 25px);
 }
 
 @media (max-width: 960px) {
   html:not([dir="rtl"]) .hero-headline-single {
     font-size: inherit;
     white-space: normal;
+  }
+
+  html:not([dir="rtl"]) .hero-headline-line2 {
+    font-size: clamp(16px, 3.4vw, 23px);
   }
 }
 
@@ -147,21 +157,99 @@ html[dir="rtl"] .hero-headline-single {
   white-space: normal;
 }
 
+.hero-headline-divider {
+  display: block;
+  width: clamp(140px, 24vw, 320px);
+  height: 2px;
+  margin: 12px auto 14px auto;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.92) 16%,
+    #ffffff 50%,
+    rgba(255, 255, 255, 0.92) 84%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+}
+
+body.theme-light .hero-headline-divider {
+  background: linear-gradient(
+    90deg,
+    rgba(15, 23, 42, 0) 0%,
+    rgba(15, 23, 42, 0.72) 16%,
+    #0f172a 50%,
+    rgba(15, 23, 42, 0.72) 84%,
+    rgba(15, 23, 42, 0) 100%
+  );
+  box-shadow: none;
+}
+
 .hero-content p.hero-paragraph-glow {
+  position: relative;
+  isolation: isolate;
   max-width: 860px;
-  margin: 4px auto 0 auto;
+  margin: 6px auto 0 auto;
   padding: 16px 30px;
   font-size: clamp(14.5px, 1.12vw, 16px);
-  line-height: 1.55;
+  font-weight: 500;
+  line-height: 1.58;
+  color: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, #111218 0%, #0a0b0f 100%) padding-box,
+    linear-gradient(
+      90deg,
+      rgba(0, 148, 255, 0.58) 0%,
+      rgba(99, 102, 241, 0.28) 46%,
+      rgba(217, 70, 239, 0.58) 100%
+    ) border-box;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    -14px 4px 28px -6px rgba(0, 136, 255, 0.42),
+    14px 4px 28px -6px rgba(217, 70, 239, 0.4),
+    0 12px 32px -12px rgba(99, 102, 241, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-content p.hero-paragraph-glow::before {
+  content: "";
+  position: absolute;
+  inset: -3px -6px -4px -6px;
+  z-index: -1;
+  border-radius: 15px;
   background: linear-gradient(
-    135deg,
-    rgba(13, 35, 74, 0.78) 0%,
-    rgba(28, 22, 66, 0.8) 52%,
-    rgba(48, 18, 72, 0.78) 100%
+    90deg,
+    rgba(0, 148, 255, 0.85) 0%,
+    rgba(69, 98, 245, 0.52) 44%,
+    rgba(217, 70, 239, 0.82) 100%
   );
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-color: rgba(255, 255, 255, 0.16);
+  filter: blur(18px);
+  opacity: 0.78;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.hero-content p.hero-paragraph-glow:hover {
+  border-color: transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    -16px 5px 34px -4px rgba(0, 136, 255, 0.52),
+    16px 5px 34px -4px rgba(217, 70, 239, 0.5),
+    0 14px 36px -10px rgba(99, 102, 241, 0.34);
+}
+
+.hero-content p.hero-paragraph-glow:hover::before {
+  opacity: 0.94;
+}
+
+.hero-content p.hero-paragraph-glow strong {
+  color: #ffffff;
+  font-weight: 700;
 }
 
 .hero-content h1 .neon {
@@ -1163,10 +1251,20 @@ html[dir="rtl"] .alc-floating-actions {
     display: inline;
   }
 
+  html:not([dir="rtl"]) .hero-content h1 .hero-headline-line2 {
+    font-size: clamp(17px, 4.4vw, 24px);
+  }
+
+  .hero-headline-divider {
+    width: clamp(100px, 38vw, 200px);
+    margin: 10px auto 11px auto;
+  }
+
   .hero-content p.hero-paragraph-glow {
     padding: 14px 16px;
     font-size: 14px;
     line-height: 1.55;
+    border-radius: 11px;
   }
 
   .partners-label {

@@ -211,7 +211,7 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
             <div className="hero-rubrique-card">
               <h1>
                 <span className="hero-headline-single">{c.hero.h1Line1}</span>
-                <br />
+                <span className="hero-headline-divider" aria-hidden="true" />
                 <span className="hero-headline-single hero-headline-line2 neon">
                   {c.hero.h1Line2}
                 </span>{' '}
