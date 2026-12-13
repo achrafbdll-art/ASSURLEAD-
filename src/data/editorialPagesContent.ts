@@ -13,6 +13,8 @@ export interface PortfolioPageCopy {
   works: ReadonlyArray<
     ShowcaseWorkItem & {
       highlightTag?: string;
+      liveUrl?: string;
+      liveLabel?: string;
       summary: string;
       deliverables: string[];
     }
@@ -41,6 +43,8 @@ export interface ElOmraniCaseCopy {
     tag: string;
   }>;
   waMsg: string;
+  liveUrl: string;
+  liveLabel: string;
   faq: FaqItem[];
 }
 
@@ -149,6 +153,8 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
         meta: 'CASABLANCA · ASSURANCE & COURTAGE',
         title: 'Assurances El Omrani — Cabinet de Courtage',
         highlightTag: 'Première page Google — Assurances AXA Casablanca',
+        liveUrl: 'https://www.assuranceselomrani.com',
+        liveLabel: 'Visiter assuranceselomrani.com',
         metric: 'Parcours Auto, Santé & Pro connectés à WhatsApp',
         imageKey: 'elomrani',
         imageAlt: 'Interface web du cabinet Assurances El Omrani à Casablanca',
@@ -254,6 +260,8 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
         meta: 'الدار البيضاء · التأمين والوساطة',
         title: 'مكتب التأمينات العمراني — الدار البيضاء',
         highlightTag: 'الصفحة الأولى على جوجل — تأمينات AXA الدار البيضاء',
+        liveUrl: 'https://www.assuranceselomrani.com',
+        liveLabel: 'زيارة موقع assuranceselomrani.com',
         metric: 'مسارات تأمين السيارات والصحة والمقاولات عبر واتساب',
         imageKey: 'elomrani',
         imageAlt: 'واجهة موقع مكتب التأمينات العمراني بالدار البيضاء',
@@ -359,6 +367,8 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
         meta: 'CASABLANCA · INSURANCE BROKERAGE',
         title: 'Assurances El Omrani — Casablanca',
         highlightTag: 'Google Page 1 — AXA Insurance Casablanca',
+        liveUrl: 'https://www.assuranceselomrani.com',
+        liveLabel: 'Visit assuranceselomrani.com',
         metric: 'Auto, Health & Commercial WhatsApp quote flows',
         imageKey: 'elomrani',
         imageAlt: 'Assurances El Omrani Casablanca brokerage website interface',
@@ -489,6 +499,8 @@ export const EL_OMRANI_COPY: Record<Locale, ElOmraniCaseCopy> = {
       },
     ],
     waMsg: 'Bonjour AssurLeadCom, je dirige un cabinet d’assurance et je souhaite un dispositif similaire à Assurances El Omrani.',
+    liveUrl: 'https://www.assuranceselomrani.com',
+    liveLabel: 'Visiter assuranceselomrani.com',
     faq: [
       {
         question: 'Cette architecture convient-elle aux autres cabinets d’assurance au Maroc ?',
@@ -547,6 +559,8 @@ export const EL_OMRANI_COPY: Record<Locale, ElOmraniCaseCopy> = {
       },
     ],
     waMsg: 'مرحباً AssurLeadCom، أدير مكتباً للتأمين وأرغب في منظومة مشابهة لمشروع التأمينات العمراني.',
+    liveUrl: 'https://www.assuranceselomrani.com',
+    liveLabel: 'زيارة موقع assuranceselomrani.com',
     faq: [
       {
         question: 'هل يناسب هذا النموذج وكالات التأمين في مدن أخرى بالمغرب؟',
@@ -605,6 +619,8 @@ export const EL_OMRANI_COPY: Record<Locale, ElOmraniCaseCopy> = {
       },
     ],
     waMsg: 'Hello AssurLeadCom, I run an insurance agency and would like a setup similar to Assurances El Omrani.',
+    liveUrl: 'https://www.assuranceselomrani.com',
+    liveLabel: 'Visit assuranceselomrani.com',
     faq: [
       {
         question: 'Can this blueprint be tailored to agencies in other Moroccan cities?',

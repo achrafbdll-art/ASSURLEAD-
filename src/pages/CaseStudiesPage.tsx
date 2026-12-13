@@ -4,6 +4,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
+  ExternalLink,
   MessageCircle,
   Phone,
 } from 'lucide-react';
@@ -177,6 +178,15 @@ export function CaseStudiesPage({
                 >
                   <MessageCircle size={16} aria-hidden="true" />
                   <span>{PORTFOLIO_COPY[locale].auditCta}</span>
+                </a>
+                <a
+                  href={c.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline"
+                >
+                  <span>{c.liveLabel}</span>
+                  <ExternalLink size={14} aria-hidden="true" />
                 </a>
                 <Link to={portfolioPath} className="btn btn-outline">
                   <span>{ui.allPortfolio}</span>
@@ -410,15 +420,28 @@ export function CaseStudiesPage({
                       </li>
                     ))}
                   </ul>
-                  <Link
-                    to={getLocalizedPath(work.to, locale)}
-                    className="btn btn-outline btn-sm alc-portfolio-cta"
-                  >
-                    <span>
-                      {work.id === 'elomrani' ? c.elOmraniCta : work.metric}
-                    </span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </Link>
+                  <div className="alc-portfolio-actions">
+                    {work.liveUrl && work.liveLabel ? (
+                      <a
+                        href={work.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-primary btn-sm alc-portfolio-cta"
+                      >
+                        <span>{work.liveLabel}</span>
+                        <ExternalLink size={14} aria-hidden="true" />
+                      </a>
+                    ) : null}
+                    <Link
+                      to={getLocalizedPath(work.to, locale)}
+                      className="btn btn-outline btn-sm alc-portfolio-cta"
+                    >
+                      <span>
+                        {work.id === 'elomrani' ? c.elOmraniCta : work.metric}
+                      </span>
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
               </article>
             ))}

@@ -2167,9 +2167,21 @@ html[dir="rtl"] .alc-floating-actions {
   flex-shrink: 0;
 }
 
+.alc-portfolio-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
 .alc-portfolio-cta {
   margin-top: auto;
   align-self: flex-start;
+}
+
+.alc-portfolio-actions .alc-portfolio-cta {
+  margin-top: 0;
 }
 
 .alc-case-showcase-split {
@@ -2439,6 +2451,11 @@ html[dir="rtl"] .diff-table td.cell-assurlead {
 
   .alc-portfolio-body h2 {
     font-size: 18.5px;
+  }
+
+  .alc-portfolio-actions {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .alc-portfolio-cta {

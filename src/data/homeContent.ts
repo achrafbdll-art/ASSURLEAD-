@@ -188,12 +188,12 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
       canonicalPath: '/',
     },
     blackFriday: {
-      kicker: 'White Friday',
+      kicker: 'Black December',
       offer: 'Frais de maintenance offerts pour 12 mois',
       cta: 'En profiter',
-      aria: 'Offre White Friday : Frais de maintenance offerts pour 12 mois',
+      aria: 'Offre Black December : Frais de maintenance offerts pour 12 mois',
       whatsappMessage:
-        'Bonjour AssurLeadCom, je souhaite profiter de l’offre White Friday : frais de maintenance offerts pour 12 mois.',
+        'Bonjour AssurLeadCom, je souhaite profiter de l’offre Black December : frais de maintenance offerts pour 12 mois.',
     },
     hero: {
       h1Line1: 'Création de site web',
@@ -619,12 +619,12 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
       canonicalPath: '/ar',
     },
     blackFriday: {
-      kicker: 'الجمعة البيضاء',
+      kicker: 'Black December',
       offer: 'مصاريف الصيانة والاستضافة مجانية لمدة 12 شهراً',
       cta: 'استفد من العرض',
-      aria: 'عرض الجمعة البيضاء: مصاريف الصيانة مجانية لمدة 12 شهراً',
+      aria: 'عرض Black December: مصاريف الصيانة مجانية لمدة 12 شهراً',
       whatsappMessage:
-        'مرحباً AssurLeadCom، أرغب في الاستفادة من عرض الجمعة البيضاء: مصاريف الصيانة مجانية لمدة 12 شهراً.',
+        'مرحباً AssurLeadCom، أرغب في الاستفادة من عرض Black December: مصاريف الصيانة مجانية لمدة 12 شهراً.',
     },
     hero: {
       h1Line1: 'تصميم مواقع الويب',
@@ -1051,12 +1051,12 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
       canonicalPath: '/en',
     },
     blackFriday: {
-      kicker: 'White Friday',
+      kicker: 'Black December',
       offer: '12 months of maintenance fees waived',
       cta: 'Claim offer',
-      aria: 'White Friday Offer: 12 months of maintenance fees waived',
+      aria: 'Black December Offer: 12 months of maintenance fees waived',
       whatsappMessage:
-        'Hello AssurLeadCom, I would like to claim the White Friday offer: 12 months of maintenance fees waived.',
+        'Hello AssurLeadCom, I would like to claim the Black December offer: 12 months of maintenance fees waived.',
     },
     hero: {
       h1Line1: 'Website Creation',

@@ -386,9 +386,9 @@ const SEEDS: SeedEntry[] = [
         'Formule Starter à 2 000 DH (+ 100 DH/mois)',
         'Formule Growth recommandée à 4 500 DH (+ 150 DH/mois)',
         'Lead Engine 8 000 DH & Acquisition 12 000 DH+',
-        'Offre White Friday : 12 mois de maintenance offerts',
+        'Offre Black December : 12 mois de maintenance offerts',
       ],
-      deliverableTags: ['Starter 2 000 DH', 'Growth 4 500 DH', 'Lead Engine', 'White Friday'],
+      deliverableTags: ['Starter 2 000 DH', 'Growth 4 500 DH', 'Lead Engine', 'Black December'],
       faqs: [
         {
           question: 'Que couvre le forfait mensuel de 100 à 200 DH / mois ?',
@@ -401,9 +401,9 @@ const SEEDS: SeedEntry[] = [
             'Oui, à 100 %. Le nom de domaine et les contenus livrés vous appartiennent sans aucune clause de dépendance cachée.',
         },
         {
-          question: 'Comment profiter de l’offre White Friday ?',
+          question: 'Comment profiter de l’offre Black December ?',
           answer:
-            'Cliquez sur le bouton White Friday ou demandez votre audit gratuit sous 48 h ouvrées : les frais de maintenance sont offerts pendant 12 mois.',
+            'Cliquez sur le bouton Black December ou demandez votre audit gratuit sous 48 h ouvrées : les frais de maintenance sont offerts pendant 12 mois.',
         },
       ],
     },
@@ -421,9 +421,9 @@ const SEEDS: SeedEntry[] = [
         'باقة Starter بسعر 2 000 درهم (+ 100 درهم / شهر)',
         'باقة Growth الموصى بها 4 500 درهم (+ 150 درهم / شهر)',
         'باقة Lead Engine 8 000 درهم و Acquisition 12 000+ درهم',
-        'عرض الجمعة البيضاء: 12 شهراً من الصيانة مجاناً',
+        'عرض Black December: 12 شهراً من الصيانة مجاناً',
       ],
-      deliverableTags: ['Starter', 'Growth', 'Lead Engine', 'الجمعة البيضاء'],
+      deliverableTags: ['Starter', 'Growth', 'Lead Engine', 'Black December'],
       faqs: [
         {
           question: 'ماذا يشمل الاشتراك الشهري (100 إلى 200 درهم)؟',
@@ -436,7 +436,7 @@ const SEEDS: SeedEntry[] = [
             'نعم بنسبة 100%، اسم النطاق والمحتوى المنجز ملك خاص لمشروعك دون أي قيود مخفية.',
         },
         {
-          question: 'كيف أستفيد من عرض الجمعة البيضاء؟',
+          question: 'كيف أستفيد من عرض Black December؟',
           answer:
             'اطلب التدقيق المجاني خلال 48 ساعة عمل أو تواصل عبر واتساب للاستفادة من مجانية مصاريف الصيانة لمدة 12 شهراً.',
         },
@@ -456,9 +456,9 @@ const SEEDS: SeedEntry[] = [
         'Starter plan at 2,000 MAD (+ 100 MAD / month)',
         'Recommended Growth plan at 4,500 MAD (+ 150 MAD / month)',
         'Lead Engine 8,000 MAD & Custom Acquisition 12,000 MAD+',
-        'White Friday offer: 12 months maintenance waived',
+        'Black December offer: 12 months maintenance waived',
       ],
-      deliverableTags: ['Starter', 'Growth', 'Lead Engine', 'White Friday'],
+      deliverableTags: ['Starter', 'Growth', 'Lead Engine', 'Black December'],
       faqs: [
         {
           question: 'What is included in the 100–200 MAD monthly retainer?',
@@ -471,9 +471,9 @@ const SEEDS: SeedEntry[] = [
             'Yes, 100%. Your domain and delivered website remain under your full ownership.',
         },
         {
-          question: 'How do I claim the White Friday maintenance offer?',
+          question: 'How do I claim the Black December maintenance offer?',
           answer:
-            'Use the White Friday link or request your free 48h audit to get 12 months of maintenance fees waived.',
+            'Use the Black December link or request your free 48h audit to get 12 months of maintenance fees waived.',
         },
       ],
     },
