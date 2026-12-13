@@ -32,9 +32,7 @@ export function FaqAccordion({ items, idPrefix = 'faq' }: FaqAccordionProps) {
             <div
               className="faq-answer-container"
               id={answerId}
-              style={{
-                maxHeight: isOpen ? '420px' : '0px',
-              }}
+              aria-hidden={!isOpen}
             >
               <div className="faq-answer">
                 <p>{item.answer}</p>

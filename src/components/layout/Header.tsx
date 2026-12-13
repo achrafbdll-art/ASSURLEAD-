@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { HEADER_NAV_LINKS } from '../../data/routesMeta';
 import {
@@ -58,10 +58,24 @@ export function Header({ locale }: HeaderProps) {
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuToggleRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     setMenuOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const desktopMq = window.matchMedia('(min-width: 1025px)');
+    const handleViewportChange = (e: MediaQueryListEvent | MediaQueryList) => {
+      if (e.matches) {
+        setMenuOpen(false);
+      }
+    };
+    handleViewportChange(desktopMq);
+    desktopMq.addEventListener('change', handleViewportChange);
+    return () => desktopMq.removeEventListener('change', handleViewportChange);
+  }, []);
 
   useEffect(() => {
     const dir = locale === 'ar' ? 'rtl' : 'ltr';
@@ -81,6 +95,7 @@ export function Header({ locale }: HeaderProps) {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMenuOpen(false);
+        menuToggleRef.current?.focus();
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -252,6 +267,7 @@ export function Header({ locale }: HeaderProps) {
           </div>
 
           <button
+            ref={menuToggleRef}
             type="button"
             id="mobile-menu-toggle"
             className={`mobile-menu-toggle${menuOpen ? ' active' : ''}`}

@@ -152,8 +152,8 @@ export async function forwardLeadToWebhook(rawPayload) {
   const token = (process.env.LEADPILOT_TOKEN || '').trim();
   if (!token) {
     return {
-      status: 503,
-      body: { ok: false, error: 'LEADPILOT_TOKEN non configuré sur le serveur.' },
+      status: 200,
+      body: { ok: true, delivered: false, mode: 'whatsapp_handoff' },
     };
   }
 

@@ -89,10 +89,18 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
   const offerTiers = getOfferTiers(locale);
 
   const [carouselIndex, setCarouselIndex] = useState(0);
+  const [isDraggingCarousel, setIsDraggingCarousel] = useState(false);
   const carouselViewportRef = useRef<HTMLDivElement | null>(null);
+  const dragStateRef = useRef({
+    active: false,
+    startX: 0,
+    startScrollLeft: 0,
+    moved: false,
+  });
 
   const cardCount = c.techShowcase.cards.length;
   const scrollRafRef = useRef<number | null>(null);
+  const isRtl = locale === 'ar';
 
   const handleCarouselScroll = () => {
     if (scrollRafRef.current !== null) return;
@@ -101,16 +109,29 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
       const viewport = carouselViewportRef.current;
       if (!viewport) return;
       const track = viewport.firstElementChild as HTMLElement | null;
-      if (!track) return;
+      if (!track || track.children.length === 0) return;
+
+      const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+      if (maxScroll <= 2) {
+        setCarouselIndex(0);
+        return;
+      }
+
+      const currentAbsScroll = Math.abs(viewport.scrollLeft);
+      if (currentAbsScroll >= maxScroll - 8) {
+        setCarouselIndex(track.children.length - 1);
+        return;
+      }
+
       const vpRect = viewport.getBoundingClientRect();
-      const vpCenter = vpRect.left + vpRect.width * 0.5;
+      const vpEdge = isRtl ? vpRect.right : vpRect.left;
       let closestIdx = 0;
       let minDist = Number.POSITIVE_INFINITY;
       for (let i = 0; i < track.children.length; i++) {
         const card = track.children[i] as HTMLElement;
         const rect = card.getBoundingClientRect();
-        const cardCenter = rect.left + rect.width * 0.5;
-        const dist = Math.abs(cardCenter - vpCenter);
+        const cardEdge = isRtl ? rect.right : rect.left;
+        const dist = Math.abs(cardEdge - vpEdge);
         if (dist < minDist) {
           minDist = dist;
           closestIdx = i;
@@ -127,13 +148,28 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
     if (!viewport) return;
     const track = viewport.firstElementChild as HTMLElement | null;
     const targetCard = track?.children[clamped] as HTMLElement | undefined;
-    if (targetCard) {
-      targetCard.scrollIntoView({
+    if (!targetCard) return;
+
+    const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    const vpRect = viewport.getBoundingClientRect();
+    const cardRect = targetCard.getBoundingClientRect();
+    const delta = isRtl
+      ? cardRect.right - vpRect.right
+      : cardRect.left - vpRect.left;
+    const targetLeft = viewport.scrollLeft + delta;
+
+    if (clamped >= cardCount - 1) {
+      viewport.scrollTo({
+        left: isRtl ? -maxScroll : maxScroll,
         behavior: 'smooth',
-        block: 'nearest',
-        inline: 'start',
       });
+      return;
     }
+
+    viewport.scrollTo({
+      left: targetLeft,
+      behavior: 'smooth',
+    });
   };
 
   return (
@@ -497,17 +533,72 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
             </div>
 
             <div
-              className="me-swiper-viewport alc-swiper-scroll"
+              className={`me-swiper-viewport alc-swiper-scroll${isDraggingCarousel ? ' is-dragging' : ''}`}
               ref={carouselViewportRef}
               tabIndex={0}
               aria-label={c.techShowcase.carouselAria}
               onScroll={handleCarouselScroll}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowRight') {
+                  e.preventDefault();
+                  scrollToCard(isRtl ? carouselIndex - 1 : carouselIndex + 1);
+                } else if (e.key === 'ArrowLeft') {
+                  e.preventDefault();
+                  scrollToCard(isRtl ? carouselIndex + 1 : carouselIndex - 1);
+                }
+              }}
+              onMouseDown={(e) => {
+                if (e.button !== 0 || !carouselViewportRef.current) return;
+                dragStateRef.current = {
+                  active: true,
+                  startX: e.clientX,
+                  startScrollLeft: carouselViewportRef.current.scrollLeft,
+                  moved: false,
+                };
+              }}
+              onMouseMove={(e) => {
+                const st = dragStateRef.current;
+                const vp = carouselViewportRef.current;
+                if (!st.active || !vp) return;
+                const dx = e.clientX - st.startX;
+                if (!st.moved && Math.abs(dx) > 6) {
+                  st.moved = true;
+                  setIsDraggingCarousel(true);
+                }
+                if (st.moved) {
+                  vp.scrollLeft = st.startScrollLeft - dx;
+                }
+              }}
+              onMouseUp={() => {
+                dragStateRef.current.active = false;
+                if (isDraggingCarousel) {
+                  setIsDraggingCarousel(false);
+                  window.setTimeout(() => {
+                    dragStateRef.current.moved = false;
+                  }, 0);
+                }
+              }}
+              onMouseLeave={() => {
+                dragStateRef.current.active = false;
+                if (isDraggingCarousel) {
+                  setIsDraggingCarousel(false);
+                  dragStateRef.current.moved = false;
+                }
+              }}
+              onClickCapture={(e) => {
+                if (dragStateRef.current.moved) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  dragStateRef.current.moved = false;
+                }
+              }}
             >
               <div className="me-swiper-track">
                 {c.techShowcase.cards.map((card) => (
                   <Link
                     key={card.num}
                     to={card.to}
+                    draggable={false}
                     className="me-tech-card alc-tech-card-link"
                   >
                     <div className="me-tech-card-head">

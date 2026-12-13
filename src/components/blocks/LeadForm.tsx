@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, MessageCircle } from 'lucide-react';
 import {
@@ -13,6 +13,8 @@ interface LeadFormProps {
   locale?: Locale;
   defaultCityOrCompany?: string;
 }
+
+type InvalidField = 'name' | 'phone' | 'company' | 'consent' | null;
 
 const FORM_COPY = {
   fr: {
@@ -109,8 +111,31 @@ export function LeadForm({
   const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [invalidField, setInvalidField] = useState<InvalidField>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  const nameRef = useRef<HTMLInputElement | null>(null);
+  const phoneRef = useRef<HTMLInputElement | null>(null);
+  const companyRef = useRef<HTMLInputElement | null>(null);
+  const consentRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    setCompanyCity(defaultCityOrCompany);
+  }, [defaultCityOrCompany]);
+
+  useEffect(() => {
+    setSubmitted(false);
+    setError(null);
+    setInvalidField(null);
+  }, [pageSlug]);
+
+  const clearFieldError = (field: InvalidField) => {
+    if (invalidField === field) {
+      setError(null);
+      setInvalidField(null);
+    }
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -123,29 +148,38 @@ export function LeadForm({
 
     if (cleanName.length < 2) {
       setError(t.nameError);
+      setInvalidField('name');
+      nameRef.current?.focus();
       return;
     }
 
     if (cleanPhone.replace(/[^\d+]/g, '').length < 8) {
       setError(t.phoneError);
+      setInvalidField('phone');
+      phoneRef.current?.focus();
       return;
     }
 
     if (!cleanCompany) {
       setError(t.companyError);
+      setInvalidField('company');
+      companyRef.current?.focus();
       return;
     }
 
     if (!consent) {
       setError(t.consentError);
+      setInvalidField('consent');
+      consentRef.current?.focus();
       return;
     }
 
     setError(null);
+    setInvalidField(null);
     setSubmitting(true);
 
     try {
-      await fetch('/api/leads', {
+      const response = await fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -159,6 +193,9 @@ export function LeadForm({
           honeypot,
         }),
       });
+      if (!response.ok) {
+        // Fallback silencieux vers la confirmation WhatsApp ci-dessous
+      }
     } catch {
       // Ne bloque jamais la confirmation WhatsApp en cas de latence réseau
     } finally {
@@ -168,16 +205,21 @@ export function LeadForm({
     }
   };
 
+  const cleanName = name.trim();
+  const cleanPhone = phone.trim();
+  const cleanCompany = companyCity.trim();
+  const cleanGoal = goal.trim();
+
   const whatsappSummary =
     locale === 'ar'
-      ? `مرحباً AssurLeadCom، أرغب في تدقيق مجاني خلال 48 ساعة عمل.\nالاسم: ${name}\nالهاتف: ${phone}\nالمدينة/الشركة: ${companyCity}${goal ? `\nالهدف: ${goal}` : ''}`
+      ? `مرحباً AssurLeadCom، أرغب في تدقيق مجاني خلال 48 ساعة عمل.\nالاسم: ${cleanName}\nالهاتف: ${cleanPhone}\nالمدينة/الشركة: ${cleanCompany}${cleanGoal ? `\nالهدف: ${cleanGoal}` : ''}`
       : locale === 'en'
-        ? `Hello AssurLeadCom, I am requesting my free audit within 48 business hours.\nName: ${name}\nPhone: ${phone}\nCity / Company: ${companyCity}${goal ? `\nGoal: ${goal}` : ''}`
-        : `Bonjour AssurLeadCom, je demande mon audit gratuit sous 48 h ouvrées.\nNom : ${name}\nTéléphone : ${phone}\nVille / Entreprise : ${companyCity}${goal ? `\nObjectif : ${goal}` : ''}`;
+        ? `Hello AssurLeadCom, I am requesting my free audit within 48 business hours.\nName: ${cleanName}\nPhone: ${cleanPhone}\nCity / Company: ${cleanCompany}${cleanGoal ? `\nGoal: ${cleanGoal}` : ''}`
+        : `Bonjour AssurLeadCom, je demande mon audit gratuit sous 48 h ouvrées.\nNom : ${cleanName}\nTéléphone : ${cleanPhone}\nVille / Entreprise : ${cleanCompany}${cleanGoal ? `\nObjectif : ${cleanGoal}` : ''}`;
 
   if (submitted) {
     return (
-      <div className="contact-form-container alc-form-success" role="status">
+      <div className="contact-form-container alc-form-success" role="status" aria-live="polite">
         <div className="alc-form-success-icon">
           <CheckCircle2 size={28} aria-hidden="true" />
         </div>
@@ -211,6 +253,8 @@ export function LeadForm({
     );
   }
 
+  const errorId = error ? 'alc-form-error' : undefined;
+
   return (
     <div className="contact-form-container">
       <form
@@ -233,13 +277,19 @@ export function LeadForm({
         <div className="form-step">
           <label htmlFor="alc-name">{t.nameLabel}</label>
           <input
+            ref={nameRef}
             id="alc-name"
             type="text"
             name="name"
             autoComplete="name"
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => {
+              setName(e.target.value);
+              clearFieldError('name');
+            }}
             placeholder={t.namePlaceholder}
+            aria-invalid={invalidField === 'name' ? 'true' : undefined}
+            aria-describedby={invalidField === 'name' ? errorId : undefined}
             required
           />
         </div>
@@ -247,14 +297,20 @@ export function LeadForm({
         <div className="form-step">
           <label htmlFor="alc-phone">{t.phoneLabel}</label>
           <input
+            ref={phoneRef}
             id="alc-phone"
             type="tel"
             name="phone"
             autoComplete="tel"
             inputMode="tel"
             value={phone}
-            onChange={(e) => setPhone(e.target.value)}
+            onChange={(e) => {
+              setPhone(e.target.value);
+              clearFieldError('phone');
+            }}
             placeholder={t.phonePlaceholder}
+            aria-invalid={invalidField === 'phone' ? 'true' : undefined}
+            aria-describedby={invalidField === 'phone' ? errorId : undefined}
             required
           />
         </div>
@@ -262,13 +318,19 @@ export function LeadForm({
         <div className="form-step">
           <label htmlFor="alc-company">{t.companyLabel}</label>
           <input
+            ref={companyRef}
             id="alc-company"
             type="text"
             name="companyCity"
             autoComplete="organization"
             value={companyCity}
-            onChange={(e) => setCompanyCity(e.target.value)}
+            onChange={(e) => {
+              setCompanyCity(e.target.value);
+              clearFieldError('company');
+            }}
             placeholder={t.companyPlaceholder}
+            aria-invalid={invalidField === 'company' ? 'true' : undefined}
+            aria-describedby={invalidField === 'company' ? errorId : undefined}
             required
           />
         </div>
@@ -287,10 +349,16 @@ export function LeadForm({
 
         <label className="alc-consent-row" htmlFor="alc-consent">
           <input
+            ref={consentRef}
             id="alc-consent"
             type="checkbox"
             checked={consent}
-            onChange={(e) => setConsent(e.target.checked)}
+            onChange={(e) => {
+              setConsent(e.target.checked);
+              clearFieldError('consent');
+            }}
+            aria-invalid={invalidField === 'consent' ? 'true' : undefined}
+            aria-describedby={invalidField === 'consent' ? errorId : undefined}
             required
           />
           <span>
@@ -303,7 +371,7 @@ export function LeadForm({
         </label>
 
         {error && (
-          <p className="alc-form-error" role="alert">
+          <p id="alc-form-error" className="alc-form-error" role="alert">
             {error}
           </p>
         )}
@@ -320,3 +388,4 @@ export function LeadForm({
     </div>
   );
 }
+

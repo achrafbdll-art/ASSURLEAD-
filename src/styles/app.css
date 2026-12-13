@@ -12,6 +12,16 @@ button {
   touch-action: manipulation;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+.alc-swiper-scroll:focus-visible {
+  outline: 2px solid var(--brand-neon);
+  outline-offset: 2px;
+}
+
 section[id],
 form[id],
 #formulaire-audit {
@@ -1097,10 +1107,60 @@ html[dir="rtl"] .alc-floating-actions {
   -webkit-overflow-scrolling: touch;
 }
 
+@media (pointer: fine) {
+  .alc-swiper-scroll {
+    cursor: grab;
+  }
+
+  .alc-swiper-scroll.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+    scroll-snap-type: none;
+  }
+}
+
 .me-swiper-btn:disabled {
   opacity: 0.35;
   cursor: not-allowed;
   pointer-events: none;
+}
+
+.me-swiper-dot {
+  position: relative;
+}
+
+.me-swiper-dot::after {
+  content: "";
+  position: absolute;
+  inset: -14px -8px;
+}
+
+/* Accordéon FAQ fluide sans troncature et icône moins non inclinée */
+.faq-item.active .faq-icon {
+  transform: none;
+}
+
+.faq-answer-container {
+  display: grid;
+  grid-template-rows: 0fr;
+  max-height: none;
+  overflow: hidden;
+  transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-item.active .faq-answer-container {
+  grid-template-rows: 1fr;
+}
+
+.faq-answer {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 32px;
+  transition: padding-bottom 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-item.active .faq-answer {
+  padding-bottom: 24px;
 }
 
 @media (min-width: 1025px) {
@@ -1111,9 +1171,14 @@ html[dir="rtl"] .alc-floating-actions {
     gap: clamp(8px, 1.05vw, 18px);
   }
 
+  .nav-links li {
+    flex-shrink: 0;
+  }
+
   .nav-links a:not(.btn) {
     position: relative;
     padding: 6px 2px;
+    white-space: nowrap;
   }
 
   .nav-links a:not(.btn).active::after {
@@ -1176,7 +1241,14 @@ html[dir="rtl"] .alc-floating-actions {
     gap: 8px;
   }
 
+  nav#navbar .logo,
+  nav#navbar .nav-right {
+    position: relative;
+    z-index: 1003;
+  }
+
   .nav-links {
+    background-color: rgba(3, 8, 22, 0.98);
     padding-top: calc(82px + env(safe-area-inset-top, 0px));
     padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     gap: 8px;
@@ -1202,7 +1274,7 @@ html[dir="rtl"] .alc-floating-actions {
     right: auto;
   }
 
-  .nav-links.active a:not(.btn) {
+  .nav-links a:not(.btn) {
     font-size: 15.5px;
     letter-spacing: 0.02em;
     min-height: 46px;
@@ -1213,7 +1285,7 @@ html[dir="rtl"] .alc-floating-actions {
     background: rgba(255, 255, 255, 0.02);
   }
 
-  .nav-links.active a:not(.btn).active {
+  .nav-links a:not(.btn).active {
     border-color: rgba(0, 255, 65, 0.42);
     background: rgba(0, 255, 65, 0.1);
   }
@@ -1604,8 +1676,12 @@ html[dir="rtl"] .alc-floating-actions {
   }
 
   .faq-answer {
-    padding: 0 16px 18px;
+    padding: 0 16px;
     font-size: 13.5px;
+  }
+
+  .faq-item.active .faq-answer {
+    padding-bottom: 18px;
   }
 
   /* Zone Villes Marocaines : échelle propre sans distorsion ni débordement */
@@ -1625,6 +1701,8 @@ html[dir="rtl"] .alc-floating-actions {
   }
 
   .moroccan-cities-cluster {
+    width: 600px;
+    max-width: none;
     transform: scale(0.76);
     transform-origin: center center;
   }
@@ -1676,7 +1754,8 @@ html[dir="rtl"] .alc-floating-actions {
     padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   }
 
-  .alc-floating-actions {
+  .alc-floating-actions,
+  html[dir="rtl"] .alc-floating-actions {
     left: 10px;
     right: 10px;
     bottom: calc(10px + env(safe-area-inset-bottom, 0px));
@@ -1700,10 +1779,11 @@ html[dir="rtl"] .alc-floating-actions {
     box-shadow: none;
   }
 
-  .alc-cookie-banner {
+  .alc-cookie-banner,
+  html[dir="rtl"] .alc-cookie-banner {
     left: 10px;
     right: 10px;
-    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
     max-width: none;
   }
 
@@ -2030,6 +2110,8 @@ html[dir="rtl"] .alc-floating-actions {
 @media (max-width: 360px) {
   .moroccan-cities-cluster-wrapper {
     height: 190px;
+    margin: 0 auto;
+    transform: none;
   }
 
   .moroccan-cities-cluster {
@@ -2744,8 +2826,8 @@ html[dir="rtl"] .diff-table td.cell-assurlead {
 
 .alc-flow-milestone-dot-hit {
   display: block;
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
 }
 
@@ -2930,8 +3012,9 @@ body.theme-light .alc-flow-reset-btn {
 
   .alc-flow-input-btn {
     top: var(--top-mobile);
+    min-height: 28px;
     font-size: 11.5px;
-    padding: 4px;
+    padding: 4px 6px;
   }
 
   .alc-flow-canvas-wrap {
@@ -3343,6 +3426,13 @@ footer,
 
 .alc-footer-legal-grid {
   border-top-color: rgba(45, 212, 191, 0.16);
+}
+
+@media (max-width: 1024px) {
+  footer,
+  #footer {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 @media (max-width: 768px) {

@@ -552,8 +552,12 @@ export function MethodologyFlowDiagram({
                   ['--top-mobile' as string]: `${strand.topPercentMobile}%`,
                 }}
                 onClick={() => toggleSelect(strand.id)}
-                onMouseEnter={() => setHoveredId(strand.id)}
-                onMouseLeave={() => setHoveredId(null)}
+                onPointerEnter={(e) => {
+                  if (e.pointerType !== 'touch') setHoveredId(strand.id);
+                }}
+                onPointerLeave={(e) => {
+                  if (e.pointerType !== 'touch') setHoveredId(null);
+                }}
               >
                 <span className="alc-flow-input-label">{strand.label}</span>
               </button>
@@ -589,8 +593,12 @@ export function MethodologyFlowDiagram({
                   ['--top-mobile' as string]: topM,
                 }}
                 onClick={() => toggleSelect(m.id)}
-                onMouseEnter={() => setHoveredId(m.id)}
-                onMouseLeave={() => setHoveredId(null)}
+                onPointerEnter={(e) => {
+                  if (e.pointerType !== 'touch') setHoveredId(m.id);
+                }}
+                onPointerLeave={(e) => {
+                  if (e.pointerType !== 'touch') setHoveredId(null);
+                }}
               >
                 <span className="alc-flow-milestone-dot-hit" aria-hidden="true" />
                 <span className="alc-flow-milestone-text">

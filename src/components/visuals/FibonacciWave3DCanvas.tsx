@@ -322,18 +322,43 @@ export function FibonacciWave3DCanvas({ subtle = false }: FibonacciWave3DCanvasP
       const spiralMesh = new THREE.Line(spiralGeo, spiralMat);
       waveGroup.add(spiralMesh);
 
-      // Responsive viewport sizing
+      // Responsive viewport sizing & aspect-aware framing (portrait mobile vs wide desktop)
       let width = 1280;
       let height = 640;
+      let baseCamY = 0.25;
+      let baseCamZ = 13.5;
+
       const updateSize = () => {
         const rect = container.getBoundingClientRect();
-        width = Math.max(Math.floor(rect.width), 320);
-        height = Math.max(Math.floor(rect.height), 240);
-        camera.aspect = width / height;
+        width = Math.max(Math.floor(rect.width), 300);
+        height = Math.max(Math.floor(rect.height), 220);
+        const aspect = width / height;
+
+        renderer.setPixelRatio(
+          isSoftwareGl
+            ? 1
+            : Math.min(window.devicePixelRatio || 1, width < 768 ? 1.5 : 2)
+        );
+        camera.aspect = aspect;
         camera.updateProjectionMatrix();
         renderer.setSize(width, height, false);
-        const isMobile = width < 768;
-        waveGroup.scale.setScalar(isMobile ? 0.8 : 1.0);
+
+        if (aspect < 1.15) {
+          const portraitFactor = Math.min(1, (1.15 - aspect) / 0.7);
+          baseCamZ = 13.5 + portraitFactor * 4.2;
+          baseCamY = 0.15;
+          waveGroup.scale.set(
+            0.72 - portraitFactor * 0.14,
+            1.02 + portraitFactor * 0.14,
+            0.85
+          );
+        } else {
+          baseCamZ = 13.5;
+          baseCamY = 0.25;
+          waveGroup.scale.setScalar(width < 1024 ? 0.92 : 1.0);
+        }
+        camera.position.z = baseCamZ;
+        camera.position.y = baseCamY;
       };
       updateSize();
 
@@ -345,6 +370,7 @@ export function FibonacciWave3DCanvas({ subtle = false }: FibonacciWave3DCanvasP
 
       const onPointerMove = (e: Event) => {
         const pe = e as PointerEvent;
+        if (pe.pointerType === 'touch') return;
         const rect = container.getBoundingClientRect();
         if (rect.width <= 0 || rect.height <= 0) return;
         targetPtrX = ((pe.clientX - rect.left) / rect.width) * 2 - 1;
@@ -357,6 +383,7 @@ export function FibonacciWave3DCanvas({ subtle = false }: FibonacciWave3DCanvasP
 
       hostSection.addEventListener('pointermove', onPointerMove, { passive: true });
       hostSection.addEventListener('pointerleave', onPointerLeave, { passive: true });
+      hostSection.addEventListener('pointercancel', onPointerLeave, { passive: true });
 
       let inView = true;
       const intersectionObserver =
@@ -520,7 +547,8 @@ export function FibonacciWave3DCanvas({ subtle = false }: FibonacciWave3DCanvasP
           smoothPtrY += (targetPtrY - smoothPtrY) * damp;
 
           camera.position.x = smoothPtrX * 0.65;
-          camera.position.y = 0.25 + smoothPtrY * 0.35;
+          camera.position.y = baseCamY + smoothPtrY * 0.35;
+          camera.position.z = baseCamZ;
           camera.lookAt(0, 0, 0);
 
           waveGroup.rotation.y = smoothPtrX * 0.055;
@@ -557,6 +585,7 @@ export function FibonacciWave3DCanvas({ subtle = false }: FibonacciWave3DCanvasP
         resizeObserver?.disconnect();
         hostSection.removeEventListener('pointermove', onPointerMove);
         hostSection.removeEventListener('pointerleave', onPointerLeave);
+        hostSection.removeEventListener('pointercancel', onPointerLeave);
 
         for (const rec of ribbons) {
           rec.geometry.dispose();
