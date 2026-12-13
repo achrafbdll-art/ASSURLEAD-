@@ -101,6 +101,12 @@ export function SeoHead({
         title="LLMs Context"
         href={`${SITE_CONFIG.domain}/llms.txt`}
       />
+      <link
+        rel="alternate"
+        type="text/plain"
+        title="LLMs Full Context"
+        href={`${SITE_CONFIG.domain}/llms-full.txt`}
+      />
 
       <meta property="og:type" content={ogType} />
       <meta property="og:site_name" content={SITE_CONFIG.brandName} />
@@ -108,6 +114,7 @@ export function SeoHead({
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={`${SITE_CONFIG.domain}/logo-premium.png`} />
+      <meta property="og:image:type" content="image/png" />
       <meta property="og:image:width" content="512" />
       <meta property="og:image:height" content="512" />
       <meta property="og:image:alt" content={title} />

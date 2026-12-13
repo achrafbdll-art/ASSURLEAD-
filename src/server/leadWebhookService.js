@@ -1,3 +1,5 @@
+import { sendLeadEmail } from './leadEmailService.js';
+
 const DEFAULT_WEBHOOK_URL =
   'https://ais-dev-el7ybaj7f4bteyideebkul-164943913487.europe-west2.run.app/api/webhooks/leads';
 const DEFAULT_WORKSPACE_ID = 'ws_mxjjckzy_c6udvt';
@@ -118,6 +120,27 @@ function sanitizeString(value, maxLength) {
   return value.trim().slice(0, maxLength);
 }
 
+async function sendToLeadPilot(token, leadPayload) {
+  const webhookUrl = resolveValidatedWebhookUrl();
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 8000);
+
+  try {
+    const response = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-leadpilot-token': token,
+      },
+      body: JSON.stringify(leadPayload),
+      signal: controller.signal,
+    });
+    return response.ok;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
 export async function forwardLeadToWebhook(rawPayload) {
   if (!rawPayload || typeof rawPayload !== 'object' || Array.isArray(rawPayload)) {
     return { status: 400, body: { ok: false, error: 'Payload invalide.' } };
@@ -137,6 +160,7 @@ export async function forwardLeadToWebhook(rawPayload) {
   const companyCity = sanitizeString(rawPayload.companyCity, 160);
   const goal = sanitizeString(rawPayload.goal, 1000);
   const page = sanitizeString(rawPayload.page, 160) || '/';
+  const locale = sanitizeString(rawPayload.locale, 10) || 'fr';
   const email = sanitizeString(rawPayload.email, 160);
 
   if (name.length < 2) {
@@ -149,17 +173,8 @@ export async function forwardLeadToWebhook(rawPayload) {
     return { status: 400, body: { ok: false, error: 'Ville et entreprise requises.' } };
   }
 
-  const token = (process.env.LEADPILOT_TOKEN || '').trim();
-  if (!token) {
-    return {
-      status: 200,
-      body: { ok: true, delivered: false, mode: 'whatsapp_handoff' },
-    };
-  }
-
   const workspaceId =
     (process.env.LEADPILOT_WORKSPACE_ID || DEFAULT_WORKSPACE_ID).trim();
-  const webhookUrl = resolveValidatedWebhookUrl();
 
   const explicitFirstName = sanitizeString(rawPayload.firstName, 80);
   const explicitLastName = sanitizeString(rawPayload.lastName, 80);
@@ -172,25 +187,32 @@ export async function forwardLeadToWebhook(rawPayload) {
   const explicitCompany = sanitizeString(rawPayload.company, 120);
   const parsedCompanyCity = splitCityAndCompany(companyCity);
 
+  const resolvedCity = explicitCity || parsedCompanyCity.city;
+  const resolvedCompany = explicitCompany || parsedCompanyCity.company;
+  const resolvedNeed = goal || 'Demande d’audit gratuit sous 48 h ouvrées';
+
   const source =
     sanitizeString(rawPayload.source, 120) ||
     (page.includes('/assurance')
       ? 'Site Web Assurance'
       : `Site Web AssurLeadCom (${page})`);
 
+  const validEmail =
+    email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : '';
+
   const leadPayload = {
     workspaceId,
     firstName,
     lastName,
-    company: explicitCompany || parsedCompanyCity.company,
+    company: resolvedCompany,
     phone,
-    city: explicitCity || parsedCompanyCity.city,
+    city: resolvedCity,
     source,
-    need: goal || 'Demande d’audit gratuit sous 48 h ouvrées',
+    need: resolvedNeed,
   };
 
-  if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    leadPayload.email = email;
+  if (validEmail) {
+    leadPayload.email = validEmail;
   }
 
   if (
@@ -201,34 +223,53 @@ export async function forwardLeadToWebhook(rawPayload) {
     leadPayload.budget = Math.round(rawPayload.budget);
   }
 
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 8000);
+  const emailLead = {
+    name,
+    phone,
+    companyCity,
+    company: resolvedCompany,
+    city: resolvedCity,
+    firstName,
+    lastName,
+    source,
+    need: resolvedNeed,
+    goal,
+    page,
+    locale,
+    email: validEmail,
+  };
 
-  try {
-    const response = await fetch(webhookUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-leadpilot-token': token,
-      },
-      body: JSON.stringify(leadPayload),
-      signal: controller.signal,
-    });
+  const token = (process.env.LEADPILOT_TOKEN || '').trim();
 
-    if (!response.ok) {
-      return {
-        status: 502,
-        body: { ok: false, error: 'Erreur lors de la transmission au CRM.' },
-      };
-    }
+  const [emailSettled, webhookSettled] = await Promise.allSettled([
+    sendLeadEmail(emailLead),
+    token ? sendToLeadPilot(token, leadPayload) : Promise.resolve(false),
+  ]);
 
-    return { status: 200, body: { ok: true } };
-  } catch {
+  const emailResult =
+    emailSettled.status === 'fulfilled'
+      ? emailSettled.value
+      : { sent: false, provider: 'none', recipient: 'achrafbdll@gmail.com' };
+
+  const webhookSent =
+    webhookSettled.status === 'fulfilled' ? Boolean(webhookSettled.value) : false;
+
+  if (token && !webhookSent && !emailResult.sent) {
     return {
       status: 502,
-      body: { ok: false, error: 'Impossible de joindre le webhook LeadPilot.' },
+      body: { ok: false, error: 'Erreur lors de la transmission du formulaire.' },
     };
-  } finally {
-    clearTimeout(timeoutId);
   }
+
+  return {
+    status: 200,
+    body: {
+      ok: true,
+      delivered: emailResult.sent || webhookSent,
+      emailSent: emailResult.sent,
+      webhookSent,
+      provider: emailResult.provider,
+      recipient: emailResult.recipient,
+    },
+  };
 }

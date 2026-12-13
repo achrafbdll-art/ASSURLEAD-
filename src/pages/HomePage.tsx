@@ -28,6 +28,7 @@ import { SiteLayout } from '../components/layout/SiteLayout';
 import { SeoHead } from '../components/seo/SeoHead';
 import {
   buildFaqSchema,
+  buildHowToSchema,
   buildLocalBusinessSchema,
   buildOrganizationSchema,
   buildServiceSchema,
@@ -199,7 +200,17 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
             areaServed: 'Casablanca',
             keywords: c.seo.keywords,
           }),
-          buildFaqSchema(c.faq.items),
+          buildHowToSchema({
+            urlPath: c.seo.canonicalPath,
+            name: `${c.methode.titlePart1} ${c.methode.titlePart2}`,
+            description: c.methode.subtitle,
+            locale,
+            steps: c.methode.steps.map((step) => ({
+              title: step.title,
+              text: step.body,
+            })),
+          }),
+          buildFaqSchema(c.faq.items, `${SITE_CONFIG.domain}${c.seo.canonicalPath}`),
         ]}
       />
 

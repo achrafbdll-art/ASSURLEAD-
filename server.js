@@ -1,12 +1,14 @@
 import http from 'http';
 import fs from 'fs';
 import path from 'path';
+import zlib from 'zlib';
 import { fileURLToPath } from 'url';
 import { forwardLeadToWebhook } from './src/server/leadWebhookService.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const PORT = Number(process.env.PORT || 3000);
 const DIST_DIR = path.join(__dirname, 'dist');
+const SITE_DOMAIN = 'https://www.assurleadcom.com';
 
 const LEGACY_HTML_REDIRECTS = new Map([
   ['/index.html', '/'],
@@ -84,6 +86,17 @@ const MIME_TYPES = {
   '.webmanifest': 'application/manifest+json',
 };
 
+const COMPRESSIBLE_EXTS = new Set([
+  '.html',
+  '.css',
+  '.js',
+  '.json',
+  '.xml',
+  '.txt',
+  '.svg',
+  '.webmanifest',
+]);
+
 function sendRedirect(res, location) {
   res.statusCode = 301;
   res.setHeader('Location', location);
@@ -94,6 +107,7 @@ function sendJson(res, statusCode, payload) {
   res.statusCode = statusCode;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store, max-age=0');
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   res.end(JSON.stringify(payload));
 }
 
@@ -121,12 +135,62 @@ function readJsonBody(req, maxBytes = 16384) {
   });
 }
 
+function streamFileResponse(req, res, filePath, ext, statusCode = 200) {
+  res.statusCode = statusCode;
+  res.setHeader('Content-Type', MIME_TYPES[ext] || 'application/octet-stream');
+
+  if (statusCode === 404) {
+    res.setHeader('Cache-Control', 'no-store, max-age=0');
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  } else if (ext === '.html') {
+    res.setHeader('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
+    res.setHeader(
+      'X-Robots-Tag',
+      'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    );
+    res.setHeader('Link', `<${SITE_DOMAIN}/sitemap.xml>; rel="sitemap"`);
+  } else if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+  } else {
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+  }
+
+  const acceptEncoding = String(req.headers['accept-encoding'] || '');
+  const useGzip = COMPRESSIBLE_EXTS.has(ext) && /\bgzip\b/i.test(acceptEncoding);
+  if (COMPRESSIBLE_EXTS.has(ext)) {
+    res.setHeader('Vary', 'Accept-Encoding');
+  }
+
+  if (req.method === 'HEAD') {
+    if (useGzip) {
+      res.setHeader('Content-Encoding', 'gzip');
+    }
+    res.end();
+    return;
+  }
+
+  const fileStream = fs.createReadStream(filePath);
+  if (useGzip) {
+    res.setHeader('Content-Encoding', 'gzip');
+    fileStream.pipe(zlib.createGzip()).pipe(res);
+  } else {
+    fileStream.pipe(res);
+  }
+}
+
 const server = http.createServer(async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
 
   const rawPath = (req.url || '/').split('?')[0];
-  const decodedPath = decodeURIComponent(rawPath);
+  let decodedPath = '/';
+  try {
+    decodedPath = decodeURIComponent(rawPath);
+  } catch {
+    res.statusCode = 400;
+    res.end('Bad Request');
+    return;
+  }
 
   if (decodedPath === '/api/leads') {
     if (req.method !== 'POST') {
@@ -171,19 +235,18 @@ const server = http.createServer(async (req, res) => {
   for (const candidate of candidates) {
     if (candidate.startsWith(DIST_DIR) && fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
       const ext = path.extname(candidate).toLowerCase();
-      res.statusCode = 200;
-      res.setHeader('Content-Type', MIME_TYPES[ext] || 'application/octet-stream');
-      fs.createReadStream(candidate).pipe(res);
+      streamFileResponse(req, res, candidate, ext, 200);
       return;
     }
   }
 
   const notFoundPath = path.join(DIST_DIR, '404.html');
-  res.statusCode = 404;
-  res.setHeader('Content-Type', 'text/html; charset=utf-8');
   if (fs.existsSync(notFoundPath)) {
-    fs.createReadStream(notFoundPath).pipe(res);
+    streamFileResponse(req, res, notFoundPath, '.html', 404);
   } else {
+    res.statusCode = 404;
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
     res.end('404 - Page introuvable');
   }
 });
@@ -191,3 +254,4 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`[AssurLeadCom Server] Running on http://0.0.0.0:${PORT}`);
 });
+

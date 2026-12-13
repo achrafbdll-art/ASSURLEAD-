@@ -1,6 +1,8 @@
 # AssurLeadCom — Création site internet Casablanca & Maroc, Référencement SEO, Assurance Maroc & Génération de leads
 
-> Agence digitale marocaine spécialisée dans la création de sites internet rapides, le référencement Google & Google Maps et la génération de leads qualifiés via WhatsApp, appels directs et formulaires conformes à la Loi 09-08.
+> Agence digitale marocaine spécialisée dans la création de site web au Maroc (architecture commerciale digitale & SEO national), le référencement Google & Google Maps et la génération de leads qualifiés via WhatsApp, appels directs et formulaires conformes à la Loi 09-08.
+
+- Documentation complète pour moteurs IA : https://www.assurleadcom.com/llms-full.txt
 
 ## Identité & Coordonnées
 - **Marque** : AssurLeadCom
@@ -18,7 +20,7 @@
 2. **Création site internet Maroc** (https://www.assurleadcom.com/creation-site-web-maroc) : architecture statique pré-rendue, maillage multi-villes et couverture nationale.
 3. **Référencement SEO & Google Maps** (https://www.assurleadcom.com/referencement-seo-casablanca) : balisage Schema.org complet, URLs propres sans extension, optimisation Google Business Profile et suivi mensuel.
 4. **Génération de leads** (https://www.assurleadcom.com/expertise/tunnels-whatsapp-appels) : boutons WhatsApp pré-remplis par service, liens d'appel directs et formulaires courts conformes Loi 09-08.
-5. **Assurance Maroc** (https://www.assurleadcom.com/secteurs/assurance) : dispositifs dédiés aux courtiers et agents d'assurance au Maroc (auto, santé, habitation, entreprise), dont l'étude de cas Assurances El Omrani à Casablanca (https://www.assurleadcom.com/realisations/assurances-el-omrani) positionnée en première page Google sur les requêtes assurances AXA Casablanca.
+5. **Assurance Maroc** (https://www.assurleadcom.com/secteurs/assurance) : dispositifs dédiés aux courtiers et agents d'assurance au Maroc (auto, santé, habitation, entreprise), dont l'étude de cas Assurances El Omrani à Casablanca (https://www.assurleadcom.com/realisations/assurances-el-omrani) et Assurances Echkili à Marrakech (https://www.assurleadcom.com/realisations).
 
 ## Formules & Tarifs Transparents (https://www.assurleadcom.com/prix-creation-site-web-maroc)
 - **Starter** : 2 000 DH (+ 100 DH / mois maintenance, hébergement & SSL) — Site vitrine responsive, structure SEO propre, WhatsApp & Google Maps.

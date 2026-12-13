@@ -48,7 +48,7 @@ export function initAnalyticsIfConsented(): void {
 }
 
 export function trackEvent(
-  eventName: 'click_whatsapp' | 'click_tel' | 'submit_form',
+  eventName: 'click_whatsapp' | 'click_tel' | 'submit_form' | 'click_email_fallback',
   params: Record<string, string>
 ): void {
   if (typeof window === 'undefined' || !SITE_CONFIG.ga4Id) return;

@@ -232,6 +232,14 @@ if (existsSync(ASSETS_DIR)) {
   }
 }
 
+// 10. Verify generated SEO & AI discovery artifacts
+for (const seoFile of ['sitemap.xml', 'robots.txt', 'llms.txt', 'llms-full.txt']) {
+  const seoPath = join(DIST_DIR, seoFile);
+  if (!existsSync(seoPath) || statSync(seoPath).size < 100) {
+    fail(`Missing or empty generated SEO file: dist/${seoFile}`);
+  }
+}
+
 if (failed) {
   process.exit(1);
 }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, MessageCircle } from 'lucide-react';
+import { CheckCircle2, Mail, MessageCircle } from 'lucide-react';
 import {
   buildWhatsAppHref,
   getLocalizedPath,
@@ -25,9 +25,12 @@ const FORM_COPY = {
     consentError:
       'Veuillez accepter le traitement de vos données conformément à la loi 09-08.',
     successTitle: 'Demande d’audit enregistrée',
+    successEmailDeliveredBody:
+      'Votre demande a bien été transmise par e-mail pour traitement sous 48 h ouvrées. Pour une réponse immédiate, ouvrez la discussion WhatsApp pré-remplie :',
     successBody:
-      'Votre demande est prête : vous recevrez un audit gratuit sous 48 h ouvrées. Pour un traitement immédiat, ouvrez directement la discussion WhatsApp pré-remplie :',
+      'Votre demande est prête : vous recevrez un audit gratuit sous 48 h ouvrées. Pour un traitement immédiat, envoyez-la directement sur WhatsApp ou par e-mail :',
     sendWaNow: 'Envoyer sur WhatsApp maintenant',
+    sendEmailNow: 'Envoyer directement par e-mail',
     editInfo: 'Modifier mes informations',
     nameLabel: 'Nom complet *',
     namePlaceholder: 'Ex. Salma El Idrissi',
@@ -51,9 +54,12 @@ const FORM_COPY = {
     consentError:
       'يرجى الموافقة على معالجة بياناتك وفق مقتضيات القانون 09-08 قبل الإرسال.',
     successTitle: 'تم تسجيل طلب التدقيق المجاني',
+    successEmailDeliveredBody:
+      'تم إرسال طلبك بنجاح عبر البريد الإلكتروني للمعالجة خلال 48 ساعة عمل. وللرد الفوري، افتح محادثة واتساب المعبأة مسبقاً:',
     successBody:
-      'طلبك جاهز: ستتلقى تدقيقاً مجانياً خلال 48 ساعة عمل. وللمعالجة الفورية، افتح محادثة واتساب المعبأة مسبقاً:',
+      'طلبك جاهز: ستتلقى تدقيقاً مجانياً خلال 48 ساعة عمل. وللمعالجة الفورية، أرسله مباشرة عبر واتساب أو عبر البريد الإلكتروني:',
     sendWaNow: 'إرسال عبر واتساب الآن',
+    sendEmailNow: 'إرسال مباشرة عبر البريد الإلكتروني',
     editInfo: 'تعديل المعلومات',
     nameLabel: 'الاسم الكامل *',
     namePlaceholder: 'مثال: سلمى الإدريسي',
@@ -77,9 +83,12 @@ const FORM_COPY = {
     consentError:
       'Please accept the processing of your data in accordance with Law 09-08.',
     successTitle: 'Free Audit Request Saved',
+    successEmailDeliveredBody:
+      'Your request has been delivered directly by email for review within 48 business hours. For immediate discussion, open the pre-filled WhatsApp conversation below:',
     successBody:
-      'Your request is ready: you will receive a free audit within 48 business hours. For immediate review, open the pre-filled WhatsApp conversation below:',
+      'Your request is ready: you will receive a free audit within 48 business hours. For immediate review, send it via WhatsApp or directly by email below:',
     sendWaNow: 'Send via WhatsApp now',
+    sendEmailNow: 'Send directly by email',
     editInfo: 'Edit my details',
     nameLabel: 'Full Name *',
     namePlaceholder: 'e.g. Salma El Idrissi',
@@ -114,6 +123,7 @@ export function LeadForm({
   const [invalidField, setInvalidField] = useState<InvalidField>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [emailDelivered, setEmailDelivered] = useState(false);
 
   const nameRef = useRef<HTMLInputElement | null>(null);
   const phoneRef = useRef<HTMLInputElement | null>(null);
@@ -126,6 +136,7 @@ export function LeadForm({
 
   useEffect(() => {
     setSubmitted(false);
+    setEmailDelivered(false);
     setError(null);
     setInvalidField(null);
   }, [pageSlug]);
@@ -176,6 +187,7 @@ export function LeadForm({
 
     setError(null);
     setInvalidField(null);
+    setEmailDelivered(false);
     setSubmitting(true);
 
     try {
@@ -193,11 +205,10 @@ export function LeadForm({
           honeypot,
         }),
       });
-      if (!response.ok) {
-        // Fallback silencieux vers la confirmation WhatsApp ci-dessous
-      }
+      const data = await response.json().catch(() => null);
+      setEmailDelivered(Boolean(response.ok && data?.emailSent));
     } catch {
-      // Ne bloque jamais la confirmation WhatsApp en cas de latence réseau
+      setEmailDelivered(false);
     } finally {
       setSubmitting(false);
       trackEvent('submit_form', { page: pageSlug });
@@ -217,6 +228,16 @@ export function LeadForm({
         ? `Hello AssurLeadCom, I am requesting my free audit within 48 business hours.\nName: ${cleanName}\nPhone: ${cleanPhone}\nCity / Company: ${cleanCompany}${cleanGoal ? `\nGoal: ${cleanGoal}` : ''}`
         : `Bonjour AssurLeadCom, je demande mon audit gratuit sous 48 h ouvrées.\nNom : ${cleanName}\nTéléphone : ${cleanPhone}\nVille / Entreprise : ${cleanCompany}${cleanGoal ? `\nObjectif : ${cleanGoal}` : ''}`;
 
+  const emailSubject =
+    locale === 'ar'
+      ? `[طلب تدقيق جديد] ${cleanName} - ${cleanCompany}`
+      : locale === 'en'
+        ? `[New Lead AssurLeadCom] ${cleanName} - ${cleanCompany}`
+        : `[Nouveau Lead AssurLeadCom] ${cleanName} - ${cleanCompany}`;
+
+  const emailBody = `${whatsappSummary}\nPage: ${pageSlug}`;
+  const mailtoHref = `mailto:achrafbdll@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+
   if (submitted) {
     return (
       <div className="contact-form-container alc-form-success" role="status" aria-live="polite">
@@ -224,7 +245,7 @@ export function LeadForm({
           <CheckCircle2 size={28} aria-hidden="true" />
         </div>
         <h3>{t.successTitle}</h3>
-        <p>{t.successBody}</p>
+        <p>{emailDelivered ? t.successEmailDeliveredBody : t.successBody}</p>
         <div className="alc-form-success-actions">
           <a
             href={buildWhatsAppHref(whatsappSummary)}
@@ -241,6 +262,21 @@ export function LeadForm({
             <MessageCircle size={17} aria-hidden="true" />
             <span>{t.sendWaNow}</span>
           </a>
+          {!emailDelivered && (
+            <a
+              href={mailtoHref}
+              className="btn btn-outline full-width"
+              onClick={() =>
+                trackEvent('click_email_fallback', {
+                  page: pageSlug,
+                  placement: 'form_confirmation',
+                })
+              }
+            >
+              <Mail size={17} aria-hidden="true" />
+              <span>{t.sendEmailNow}</span>
+            </a>
+          )}
           <button
             type="button"
             className="btn btn-outline full-width"

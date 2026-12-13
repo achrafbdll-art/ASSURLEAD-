@@ -62,7 +62,19 @@ const OFFER_CATALOG_NODES: JsonLdNode[] = [
     price: '2000',
     priceCurrency: 'MAD',
     availability: 'https://schema.org/InStock',
+    eligibleRegion: { '@type': 'Country', name: 'Morocco' },
     url: `${SITE_CONFIG.domain}/prix-creation-site-web-maroc`,
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: '2000',
+      priceCurrency: 'MAD',
+      valueAddedTaxIncluded: false,
+    },
+    itemOffered: {
+      '@type': 'Service',
+      name: 'Création site vitrine professionnel au Maroc',
+      serviceType: 'Web Design & Technical SEO',
+    },
   },
   {
     '@type': 'Offer',
@@ -70,7 +82,19 @@ const OFFER_CATALOG_NODES: JsonLdNode[] = [
     price: '4500',
     priceCurrency: 'MAD',
     availability: 'https://schema.org/InStock',
+    eligibleRegion: { '@type': 'Country', name: 'Morocco' },
     url: `${SITE_CONFIG.domain}/prix-creation-site-web-maroc`,
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: '4500',
+      priceCurrency: 'MAD',
+      valueAddedTaxIncluded: false,
+    },
+    itemOffered: {
+      '@type': 'Service',
+      name: 'Création site multi-pages SEO local & Google Maps Maroc',
+      serviceType: 'Local SEO & Web Development',
+    },
   },
   {
     '@type': 'Offer',
@@ -78,7 +102,19 @@ const OFFER_CATALOG_NODES: JsonLdNode[] = [
     price: '8000',
     priceCurrency: 'MAD',
     availability: 'https://schema.org/InStock',
+    eligibleRegion: { '@type': 'Country', name: 'Morocco' },
     url: `${SITE_CONFIG.domain}/creation-site-web-maroc`,
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: '8000',
+      priceCurrency: 'MAD',
+      valueAddedTaxIncluded: false,
+    },
+    itemOffered: {
+      '@type': 'Service',
+      name: 'Architecture commerciale digitale, SEO national & génération de leads WhatsApp',
+      serviceType: 'Lead Generation & National SEO Morocco',
+    },
   },
   {
     '@type': 'Offer',
@@ -86,7 +122,19 @@ const OFFER_CATALOG_NODES: JsonLdNode[] = [
     price: '12000',
     priceCurrency: 'MAD',
     availability: 'https://schema.org/InStock',
+    eligibleRegion: { '@type': 'Country', name: 'Morocco' },
     url: `${SITE_CONFIG.domain}/secteurs/assurance`,
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: '12000',
+      priceCurrency: 'MAD',
+      valueAddedTaxIncluded: false,
+    },
+    itemOffered: {
+      '@type': 'Service',
+      name: 'Dispositif digital multi-villes, assurance Maroc & e-commerce sur mesure',
+      serviceType: 'Enterprise Web Architecture & Insurance Lead Generation',
+    },
   },
 ];
 
@@ -95,7 +143,9 @@ export function buildOrganizationSchema(): JsonLdNode {
     '@type': 'Organization',
     '@id': `${SITE_CONFIG.domain}/#organization`,
     name: SITE_CONFIG.brandName,
-    alternateName: 'AssurLeadCom Maroc',
+    legalName: SITE_CONFIG.brandName,
+    alternateName: ['AssurLeadCom Maroc', 'AssurLeadCom Casablanca'],
+    slogan: 'Création de site web au Maroc : architecture commerciale digitale & SEO national',
     url: `${SITE_CONFIG.domain}/`,
     logo: {
       '@type': 'ImageObject',
@@ -107,9 +157,17 @@ export function buildOrganizationSchema(): JsonLdNode {
     },
     image: `${SITE_CONFIG.domain}/logo-premium.png`,
     description:
-      'Agence marocaine spécialisée en création site internet Casablanca et Maroc, référencement SEO local, génération de leads et solutions digitales assurance Maroc.',
+      'Agence marocaine spécialisée en création site internet Casablanca et Maroc, référencement SEO local et national, génération de leads et solutions digitales assurance Maroc.',
     email: SITE_CONFIG.email,
     telephone: '+212707573162',
+    foundingLocation: {
+      '@type': 'Place',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Casablanca',
+        addressCountry: 'MA',
+      },
+    },
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Casablanca, Maroc',
@@ -127,6 +185,7 @@ export function buildOrganizationSchema(): JsonLdNode {
       { '@type': 'City', name: 'Fès' },
       { '@type': 'City', name: 'Agadir' },
     ],
+    knowsLanguage: ['fr-MA', 'ar-MA', 'en'],
     knowsAbout: [
       'Assurance Maroc',
       'Création site internet Casablanca',
@@ -135,6 +194,8 @@ export function buildOrganizationSchema(): JsonLdNode {
       'Référencement local Google Maps',
       'Génération de leads Maroc',
       'Tunnels de conversion WhatsApp',
+      'Core Web Vitals',
+      'Schema.org JSON-LD',
     ],
     contactPoint: [
       {
@@ -142,6 +203,7 @@ export function buildOrganizationSchema(): JsonLdNode {
         contactType: 'sales',
         telephone: '+212707573162',
         email: SITE_CONFIG.email,
+        url: `${SITE_CONFIG.domain}/contact`,
         availableLanguage: ['French', 'Arabic', 'English'],
         areaServed: 'MA',
       },
@@ -161,10 +223,21 @@ export function buildWebSiteSchema(): JsonLdNode {
     '@id': `${SITE_CONFIG.domain}/#website`,
     url: `${SITE_CONFIG.domain}/`,
     name: SITE_CONFIG.brandName,
+    alternateName: 'AssurLeadCom Maroc',
     description:
       'Création site internet Casablanca et Maroc, référencement SEO Google, assurance Maroc et génération de leads.',
     inLanguage: ['fr-MA', 'ar-MA', 'en'],
     publisher: { '@id': `${SITE_CONFIG.domain}/#organization` },
+    copyrightHolder: { '@id': `${SITE_CONFIG.domain}/#organization` },
+    significantLink: [
+      `${SITE_CONFIG.domain}/creation-site-web-casablanca`,
+      `${SITE_CONFIG.domain}/creation-site-web-maroc`,
+      `${SITE_CONFIG.domain}/prix-creation-site-web-maroc`,
+      `${SITE_CONFIG.domain}/referencement-seo-casablanca`,
+      `${SITE_CONFIG.domain}/secteurs/assurance`,
+      `${SITE_CONFIG.domain}/realisations`,
+      `${SITE_CONFIG.domain}/contact`,
+    ],
   };
 }
 
@@ -181,6 +254,8 @@ export function buildLocalBusinessSchema(areaServed = 'Casablanca'): JsonLdNode 
     image: `${SITE_CONFIG.domain}/logo-premium.png`,
     telephone: '+212707573162',
     email: SITE_CONFIG.email,
+    hasMap: SITE_CONFIG.googleMapsUrl,
+    sameAs: [SITE_CONFIG.facebookUrl, SITE_CONFIG.googleMapsUrl],
     address: {
       '@type': 'PostalAddress',
       streetAddress: `${locality}, Maroc`,
@@ -208,6 +283,7 @@ export function buildLocalBusinessSchema(areaServed = 'Casablanca'): JsonLdNode 
     ],
     openingHours: 'Mo-Fr 09:00-18:00',
     priceRange: '2000 MAD - 12000+ MAD',
+    makesOffer: OFFER_CATALOG_NODES,
     parentOrganization: { '@id': `${SITE_CONFIG.domain}/#organization` },
   };
 }
@@ -220,6 +296,7 @@ export function buildWebPageSchema(params: {
   keywords?: string;
   pageType?: 'WebPage' | 'CollectionPage' | 'AboutPage' | 'ContactPage' | 'Blog';
   hasBreadcrumb?: boolean;
+  speakableSelectors?: string[];
 }): JsonLdNode {
   const cleanUrl = `${SITE_CONFIG.domain}${params.urlPath === '/' ? '/' : params.urlPath}`;
   return {
@@ -235,6 +312,10 @@ export function buildWebPageSchema(params: {
     primaryImageOfPage: {
       '@type': 'ImageObject',
       url: `${SITE_CONFIG.domain}/logo-premium.png`,
+    },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: params.speakableSelectors || ['h1', '.hero-paragraph-glow'],
     },
     ...(params.hasBreadcrumb ? { breadcrumb: { '@id': `${cleanUrl}#breadcrumb` } } : {}),
   };
@@ -256,9 +337,10 @@ export function buildBreadcrumbSchema(
   };
 }
 
-export function buildFaqSchema(faqs: FaqItem[]): JsonLdNode {
+export function buildFaqSchema(faqs: FaqItem[], canonicalUrl?: string): JsonLdNode {
   return {
     '@type': 'FAQPage',
+    ...(canonicalUrl ? { '@id': `${canonicalUrl}#faq` } : {}),
     mainEntity: faqs.map((faq) => ({
       '@type': 'Question',
       name: faq.question,
@@ -266,6 +348,30 @@ export function buildFaqSchema(faqs: FaqItem[]): JsonLdNode {
         '@type': 'Answer',
         text: faq.answer,
       },
+    })),
+  };
+}
+
+export function buildHowToSchema(params: {
+  urlPath: string;
+  name: string;
+  description: string;
+  locale: Locale;
+  steps: ReadonlyArray<{ title: string; text: string }>;
+}): JsonLdNode {
+  const cleanUrl = `${SITE_CONFIG.domain}${params.urlPath === '/' ? '/' : params.urlPath}`;
+  return {
+    '@type': 'HowTo',
+    '@id': `${cleanUrl}#howto`,
+    name: params.name,
+    description: params.description,
+    inLanguage: LANG_TAG_MAP[params.locale],
+    totalTime: 'P14D',
+    step: params.steps.map((step, idx) => ({
+      '@type': 'HowToStep',
+      position: idx + 1,
+      name: step.title,
+      text: step.text,
     })),
   };
 }
@@ -327,6 +433,8 @@ export function buildCaseStudyArticleSchema(params: {
     '@id': `${fullUrl}#article`,
     headline: params.headline,
     description: params.description,
+    datePublished: '2026-01-15',
+    dateModified: '2026-12-13',
     mainEntityOfPage: { '@id': `${fullUrl}#webpage` },
     inLanguage: LANG_TAG_MAP[params.locale],
     ...(params.keywords ? { keywords: params.keywords } : {}),
@@ -388,3 +496,4 @@ export function buildItemListSchema(params: {
     })),
   };
 }
+
