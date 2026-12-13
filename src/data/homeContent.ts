@@ -196,8 +196,8 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
         'Bonjour AssurLeadCom, je souhaite profiter de l’offre Black December : frais de maintenance offerts pour 12 mois.',
     },
     hero: {
-      h1Line1: 'Création de site web',
-      h1Line2: 'votre agent commercial qui génère des appels, des WhatsApp et des devis',
+      h1Line1: 'Création de site web au Maroc',
+      h1Line2: 'architecture commercial digital & SEO national',
       flagLabel: 'Maroc',
       paragraphBeforeMaroc:
         'AssurLeadCom accompagne les agences d’assurance et les entreprises marocaines pour faire de leur site Internet un véritable outil commercial — ',
@@ -627,8 +627,8 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
         'مرحباً AssurLeadCom، أرغب في الاستفادة من عرض Black December: مصاريف الصيانة مجانية لمدة 12 شهراً.',
     },
     hero: {
-      h1Line1: 'تصميم مواقع الويب',
-      h1Line2: 'وكيلك التجاري لجلب المكالمات ورسائل واتساب وطلبات عروض الأسعار',
+      h1Line1: 'تصميم مواقع الويب في المغرب',
+      h1Line2: 'هندسة تجارية رقمية وتحسين محركات البحث على الصعيد الوطني',
       flagLabel: 'المغرب',
       paragraphBeforeMaroc:
         'ترافق وكالة AssurLeadCom وكالات التأمين والشركات المغربية لتحويل موقعها الإلكتروني إلى أداة تجارية فعلية — ',
@@ -1059,8 +1059,8 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
         'Hello AssurLeadCom, I would like to claim the Black December offer: 12 months of maintenance fees waived.',
     },
     hero: {
-      h1Line1: 'Website Creation',
-      h1Line2: 'your sales agent that drives calls, WhatsApp leads, and quotes',
+      h1Line1: 'Website Creation in Morocco',
+      h1Line2: 'digital commercial architecture & national SEO',
       flagLabel: 'Morocco',
       paragraphBeforeMaroc:
         'AssurLeadCom helps insurance agencies and Moroccan businesses turn their website into a practical commercial engine — ',
