@@ -19,6 +19,7 @@ type InvalidField = 'name' | 'phone' | 'company' | 'consent' | null;
 
 const DIRECT_EMAIL_RECIPIENT = 'achrafbdll@gmail.com';
 const FORMSUBMIT_AJAX_ENDPOINT = `https://formsubmit.co/ajax/${encodeURIComponent(DIRECT_EMAIL_RECIPIENT)}`;
+const FORMSUBMIT_DIRECT_ENDPOINT = `https://formsubmit.co/${encodeURIComponent(DIRECT_EMAIL_RECIPIENT)}`;
 
 const FORM_COPY = {
   fr: {
@@ -229,7 +230,6 @@ export function LeadForm({
 
     let sent = false;
     let pendingActivation = false;
-    let serverReached = false;
 
     try {
       const response = await fetchWithTimeout(
@@ -248,42 +248,60 @@ export function LeadForm({
             honeypot,
           }),
         },
-        6000
+        4500
       );
-      serverReached = response.ok;
       const data = await response.json().catch(() => null);
       sent = Boolean(response.ok && data?.emailSent);
       pendingActivation = Boolean(data?.activationPending);
     } catch {
-      serverReached = false;
       sent = false;
     }
 
-    // Fallback silencieux navigateur uniquement si la route serveur /api/leads n'a pas répondu
-    if (!sent && !serverReached && !honeypot.trim()) {
+    // Relais direct navigateur dès que le serveur n'a pas confirmé l'envoi d'e-mail
+    if (!sent && !honeypot.trim()) {
+      const resolvedGoal =
+        cleanGoal || 'Demande d’audit gratuit sous 48 h ouvrées';
+      const sourceUrl = `https://www.assurleadcom.com${pageSlug} (${locale.toUpperCase()})`;
+      const subjectLine = `[Nouveau Lead AssurLeadCom] ${cleanName} - ${cleanPhone} (${cleanCompany})`;
+      const fullMessage = [
+        'Nouveau prospect depuis le formulaire AssurLeadCom',
+        '--------------------------------------------------',
+        `Nom complet          : ${cleanName}`,
+        `Téléphone / WhatsApp : ${cleanPhone}`,
+        `Ville & Entreprise   : ${cleanCompany}`,
+        `Besoin / Projet      : ${resolvedGoal}`,
+        `Page source          : ${sourceUrl}`,
+        'Consentement 09-08   : Accepté',
+      ].join('\n');
+
+      const formFields: Record<string, string> = {
+        name: cleanName,
+        phone: cleanPhone,
+        company_city: cleanCompany,
+        goal: resolvedGoal,
+        source_page: sourceUrl,
+        message: fullMessage,
+        _subject: subjectLine,
+        _template: 'table',
+        _captcha: 'false',
+      };
+
       try {
+        const formData = new FormData();
+        Object.entries(formFields).forEach(([key, val]) => {
+          formData.append(key, val);
+        });
+
         const fsRes = await fetchWithTimeout(
           FORMSUBMIT_AJAX_ENDPOINT,
           {
             method: 'POST',
             headers: {
-              'Content-Type': 'application/json',
               Accept: 'application/json',
             },
-            body: JSON.stringify({
-              name: cleanName,
-              'Nom complet': cleanName,
-              'Téléphone / WhatsApp': cleanPhone,
-              'Ville & Entreprise': cleanCompany,
-              'Besoin / Projet':
-                cleanGoal || 'Demande d’audit gratuit sous 48 h ouvrées',
-              'Page source': `${pageSlug} (${locale.toUpperCase()})`,
-              _subject: `[Nouveau Lead AssurLeadCom] ${cleanName} (${cleanCompany})`,
-              _template: 'table',
-              _captcha: 'false',
-            }),
+            body: formData,
           },
-          3500
+          9000
         );
         const fsData = await fsRes.json().catch(() => null);
         const fsMsg = String(fsData?.message || '').toLowerCase();
@@ -298,6 +316,24 @@ export function LeadForm({
         }
       } catch {
         sent = false;
+      }
+
+      if (!sent) {
+        try {
+          const urlParams = new URLSearchParams(formFields);
+          await fetchWithTimeout(
+            FORMSUBMIT_DIRECT_ENDPOINT,
+            {
+              method: 'POST',
+              mode: 'no-cors',
+              body: urlParams,
+            },
+            6000
+          );
+          sent = true;
+        } catch {
+          sent = false;
+        }
       }
     }
 

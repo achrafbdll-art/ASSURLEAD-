@@ -215,7 +215,7 @@ async function sendViaResend(recipient, emailContent) {
 
 async function sendViaFormSubmit(recipient, emailContent, lead) {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 3000);
+  const timeoutId = setTimeout(() => controller.abort(), 1500);
 
   const safeName = stripHeaderBreaks(lead.name);
   const safePhone = stripHeaderBreaks(lead.phone);
@@ -238,11 +238,11 @@ async function sendViaFormSubmit(recipient, emailContent, lead) {
       },
       body: JSON.stringify({
         name: safeName,
-        'Nom complet': safeName,
-        'Téléphone / WhatsApp': safePhone,
-        'Ville & Entreprise': safeCompanyCity,
-        'Besoin / Projet': cleanGoal,
-        'Page source': `https://www.assurleadcom.com${safePage} (${safeLocale})`,
+        phone: safePhone,
+        company_city: safeCompanyCity,
+        goal: cleanGoal,
+        source_page: `https://www.assurleadcom.com${safePage} (${safeLocale})`,
+        message: emailContent.text,
         ...(emailContent.replyTo ? { email: emailContent.replyTo } : {}),
         _subject: emailContent.subject,
         _template: 'table',
