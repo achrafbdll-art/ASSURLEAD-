@@ -2,9 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  ArrowUpRight,
   CheckCircle2,
-  ExternalLink,
+  Lock,
   MessageCircle,
   Phone,
 } from 'lucide-react';
@@ -63,6 +62,11 @@ const LABELS = {
     contactTitle: 'Déployer une architecture équivalente',
     contactSub:
       'Recevez un diagnostic sur mesure sous 48 h ouvrées pour votre activité au Maroc.',
+    portfolioContactBadge: 'ACCÈS PRIVÉ AUX RÉALISATIONS',
+    portfolioContactTitle: 'Demander l’accès pour consulter nos réalisations',
+    portfolioContactSub:
+      'Toutes les informations de base sont présentées ci-dessus. Complétez ce formulaire pour recevoir par e-mail les liens et démonstrations détaillées.',
+    elOmraniRequestAccess: 'Demander l’accès au site en ligne',
     faqBadge: 'QUESTIONS FRÉQUENTES',
     faqTitle1: 'Questions sur',
     faqTitle2: 'nos déploiements',
@@ -75,6 +79,11 @@ const LABELS = {
     contactTitle: 'تطبيق هيكلة مماثلة لنشاطك',
     contactSub:
       'احصل على تشخيص مخصص خلال 48 ساعة عمل لمشروعك في المغرب.',
+    portfolioContactBadge: 'وصول خاص إلى الأعمال المنجزة',
+    portfolioContactTitle: 'اطلب الوصول للاطلاع على مشاريعنا المنجزة',
+    portfolioContactSub:
+      'جميع المعلومات الأساسية معروضة أعلاه. املأ هذا النموذج للتوصل بروابط المواقع الكاملة والعروض التفصيلية عبر البريد الإلكتروني.',
+    elOmraniRequestAccess: 'طلب الوصول إلى الموقع المباشر',
     faqBadge: 'الأسئلة الشائعة',
     faqTitle1: 'أسئلة حول',
     faqTitle2: 'مشاريعنا المنجزة',
@@ -87,6 +96,11 @@ const LABELS = {
     contactTitle: 'Deploy a comparable architecture',
     contactSub:
       'Receive a tailored audit within 48 business hours for your Moroccan business.',
+    portfolioContactBadge: 'PRIVATE PORTFOLIO ACCESS',
+    portfolioContactTitle: 'Request access to view our completed websites',
+    portfolioContactSub:
+      'All core project details are listed above. Complete this form to receive full live links and walkthroughs by email.',
+    elOmraniRequestAccess: 'Request access to live website',
     faqBadge: 'FREQUENTLY ASKED QUESTIONS',
     faqTitle1: 'Questions about',
     faqTitle2: 'our case studies',
@@ -106,6 +120,7 @@ export function CaseStudiesPage({
   const canonicalPath = localizedMeta.path;
 
   const [filter, setFilter] = useState<'all' | ShowcaseCategory>('all');
+  const [requestedAccessGoal, setRequestedAccessGoal] = useState('');
 
   if (mode === 'el-omrani') {
     const c = EL_OMRANI_COPY[locale];
@@ -180,13 +195,11 @@ export function CaseStudiesPage({
                   <span>{PORTFOLIO_COPY[locale].auditCta}</span>
                 </a>
                 <a
-                  href={c.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#demande-acces-realisations"
                   className="btn btn-outline"
                 >
-                  <span>{c.liveLabel}</span>
-                  <ExternalLink size={14} aria-hidden="true" />
+                  <Lock size={14} aria-hidden="true" />
+                  <span>{ui.elOmraniRequestAccess}</span>
                 </a>
                 <Link to={portfolioPath} className="btn btn-outline">
                   <span>{ui.allPortfolio}</span>
@@ -256,7 +269,7 @@ export function CaseStudiesPage({
           </div>
         </section>
 
-        <section className="contact">
+        <section id="demande-acces-realisations" className="contact">
           <div className="contact-canvas" aria-hidden="true">
             <FibonacciWave3DCanvas subtle />
           </div>
@@ -285,6 +298,18 @@ export function CaseStudiesPage({
       ? c.works
       : c.works.filter((w) => w.categories.includes(filter));
 
+  const handleRequestAccess = (workTitle: string) => {
+    setRequestedAccessGoal(`${c.accessGoalPrefix} ${workTitle}`);
+    const section = document.getElementById('demande-acces-realisations');
+    section?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.setTimeout(() => {
+      const nameInput = document.getElementById('alc-name');
+      if (nameInput instanceof HTMLInputElement) {
+        nameInput.focus({ preventScroll: true });
+      }
+    }, 320);
+  };
+
   return (
     <SiteLayout
       locale={locale}
@@ -310,10 +335,7 @@ export function CaseStudiesPage({
             name: `${c.h1} ${c.h1Highlight}`,
             items: c.works.map((w) => ({
               name: w.title,
-              urlPath:
-                w.id === 'elomrani'
-                  ? getLocalizedPath('/realisations/assurances-el-omrani', locale)
-                  : canonicalPath,
+              urlPath: canonicalPath,
             })),
           }),
           buildFaqSchema(c.faq),
@@ -338,18 +360,14 @@ export function CaseStudiesPage({
 
             <div className="hero-btns">
               <a
-                href={buildWhatsAppHref(c.waMsg)}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#demande-acces-realisations"
                 className="btn btn-primary"
-                onClick={() =>
-                  trackEvent('click_whatsapp', {
-                    page: canonicalPath,
-                    placement: 'portfolio_hero',
-                  })
-                }
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleRequestAccess(c.h1);
+                }}
               >
-                <MessageCircle size={16} aria-hidden="true" />
+                <Lock size={16} aria-hidden="true" />
                 <span>{c.auditCta}</span>
               </a>
               <a
@@ -420,27 +438,17 @@ export function CaseStudiesPage({
                       </li>
                     ))}
                   </ul>
+                  <p className="alc-portfolio-meta">{work.metric}</p>
                   <div className="alc-portfolio-actions">
-                    {work.liveUrl && work.liveLabel ? (
-                      <a
-                        href={work.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-primary btn-sm alc-portfolio-cta"
-                      >
-                        <span>{work.liveLabel}</span>
-                        <ExternalLink size={14} aria-hidden="true" />
-                      </a>
-                    ) : null}
-                    <Link
-                      to={getLocalizedPath(work.to, locale)}
-                      className="btn btn-outline btn-sm alc-portfolio-cta"
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm alc-portfolio-cta"
+                      onClick={() => handleRequestAccess(work.title)}
                     >
-                      <span>
-                        {work.id === 'elomrani' ? c.elOmraniCta : work.metric}
-                      </span>
-                      <ArrowUpRight size={14} aria-hidden="true" />
-                    </Link>
+                      <Lock size={14} aria-hidden="true" />
+                      <span>{c.requestAccessCta}</span>
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </button>
                   </div>
                 </div>
               </article>
@@ -462,18 +470,22 @@ export function CaseStudiesPage({
         </div>
       </section>
 
-      <section className="contact">
+      <section id="demande-acces-realisations" className="contact">
         <div className="contact-canvas" aria-hidden="true">
           <FibonacciWave3DCanvas subtle />
         </div>
         <div className="container">
           <div className="section-header text-center">
-            <span className="badge">{ui.contactBadge}</span>
-            <h2>{ui.contactTitle}</h2>
-            <p>{ui.contactSub}</p>
+            <span className="badge">{ui.portfolioContactBadge}</span>
+            <h2>{ui.portfolioContactTitle}</h2>
+            <p>{ui.portfolioContactSub}</p>
           </div>
           <div className="alc-single-form-wrap">
-            <LeadForm pageSlug={canonicalPath} locale={locale} />
+            <LeadForm
+              pageSlug={canonicalPath}
+              locale={locale}
+              defaultGoal={requestedAccessGoal}
+            />
           </div>
         </div>
       </section>

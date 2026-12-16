@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Mail, MessageCircle } from 'lucide-react';
+import { CheckCircle2, Loader2, Mail, MessageCircle } from 'lucide-react';
 import {
   buildWhatsAppHref,
   getLocalizedPath,
@@ -12,21 +12,27 @@ interface LeadFormProps {
   pageSlug: string;
   locale?: Locale;
   defaultCityOrCompany?: string;
+  defaultGoal?: string;
 }
 
 type InvalidField = 'name' | 'phone' | 'company' | 'consent' | null;
 
+const DIRECT_EMAIL_RECIPIENT = 'achrafbdll@gmail.com';
+const FORMSUBMIT_AJAX_ENDPOINT = `https://formsubmit.co/ajax/${encodeURIComponent(DIRECT_EMAIL_RECIPIENT)}`;
+
 const FORM_COPY = {
   fr: {
-    nameError: 'Merci d’indiquer votre nom complet.',
-    phoneError: 'Merci d’indiquer un numéro de téléphone ou WhatsApp valide.',
+    nameError: 'Merci d’indiquer votre nom complet (au moins 2 caractères).',
+    phoneError: 'Merci d’indiquer un numéro de téléphone ou WhatsApp valide (au moins 8 chiffres).',
     companyError:
       'Merci d’indiquer votre ville et le nom de votre entreprise.',
     consentError:
-      'Veuillez accepter le traitement de vos données conformément à la loi 09-08.',
-    successTitle: 'Demande d’audit enregistrée',
+      'Veuillez cocher la case d’acceptation conforme à la loi 09-08 avant l’envoi.',
+    successTitle: 'Demande d’audit envoyée',
     successEmailDeliveredBody:
       'Votre demande a bien été transmise par e-mail pour traitement sous 48 h ouvrées. Pour une réponse immédiate, ouvrez la discussion WhatsApp pré-remplie :',
+    successActivationNote:
+      'Première activation : vérifiez votre boîte mail pour confirmer le lien d’activation automatique si demandé.',
     successBody:
       'Votre demande est prête : vous recevrez un audit gratuit sous 48 h ouvrées. Pour un traitement immédiat, envoyez-la directement sur WhatsApp ou par e-mail :',
     sendWaNow: 'Envoyer sur WhatsApp maintenant',
@@ -45,17 +51,19 @@ const FORM_COPY = {
       'J’accepte que mes données soient utilisées pour me recontacter dans le cadre de ma demande d’audit, conformément à la',
     consentLink: 'politique de confidentialité (Loi 09-08)',
     submitBtn: 'Demander mon audit gratuit sous 48 h ouvrées',
-    submittingBtn: 'Envoi en cours...',
+    submittingBtn: 'Envoi direct en cours...',
   },
   ar: {
-    nameError: 'يرجى إدخال الاسم الكامل.',
-    phoneError: 'يرجى إدخال رقم هاتف أو واتساب صحيح.',
+    nameError: 'يرجى إدخال الاسم الكامل (حرفين على الأقل).',
+    phoneError: 'يرجى إدخال رقم هاتف أو واتساب صحيح (8 أرقام على الأقل).',
     companyError: 'يرجى تحديد المدينة واسم النشاط أو الشركة.',
     consentError:
-      'يرجى الموافقة على معالجة بياناتك وفق مقتضيات القانون 09-08 قبل الإرسال.',
-    successTitle: 'تم تسجيل طلب التدقيق المجاني',
+      'يرجى تحديد خانة الموافقة على معالجة بياناتك وفق القانون 09-08 قبل الإرسال.',
+    successTitle: 'تم إرسال طلب التدقيق المجاني',
     successEmailDeliveredBody:
       'تم إرسال طلبك بنجاح عبر البريد الإلكتروني للمعالجة خلال 48 ساعة عمل. وللرد الفوري، افتح محادثة واتساب المعبأة مسبقاً:',
+    successActivationNote:
+      'في أول استخدام: يرجى تأكيد رابط التفعيل المرسل إلى بريدك الإلكتروني لتفعيل الاستقبال التلقائي.',
     successBody:
       'طلبك جاهز: ستتلقى تدقيقاً مجانياً خلال 48 ساعة عمل. وللمعالجة الفورية، أرسله مباشرة عبر واتساب أو عبر البريد الإلكتروني:',
     sendWaNow: 'إرسال عبر واتساب الآن',
@@ -74,17 +82,19 @@ const FORM_COPY = {
       'أوافق على استخدام بياناتي للتواصل معي بخصوص طلب التدقيق المجاني، وفقاً لـ',
     consentLink: 'سياسة الخصوصية (القانون 09-08)',
     submitBtn: 'طلب تدقيق مجاني خلال 48 ساعة عمل',
-    submittingBtn: 'جاري الإرسال...',
+    submittingBtn: 'جاري الإرسال المباشر...',
   },
   en: {
-    nameError: 'Please enter your full name.',
-    phoneError: 'Please enter a valid phone or WhatsApp number.',
+    nameError: 'Please enter your full name (at least 2 characters).',
+    phoneError: 'Please enter a valid phone or WhatsApp number (at least 8 digits).',
     companyError: 'Please enter your city and company name.',
     consentError:
-      'Please accept the processing of your data in accordance with Law 09-08.',
-    successTitle: 'Free Audit Request Saved',
+      'Please check the Law 09-08 privacy consent box before sending.',
+    successTitle: 'Free Audit Request Sent',
     successEmailDeliveredBody:
       'Your request has been delivered directly by email for review within 48 business hours. For immediate discussion, open the pre-filled WhatsApp conversation below:',
+    successActivationNote:
+      'First-time setup: please confirm the one-time activation link sent to your inbox if prompted.',
     successBody:
       'Your request is ready: you will receive a free audit within 48 business hours. For immediate review, send it via WhatsApp or directly by email below:',
     sendWaNow: 'Send via WhatsApp now',
@@ -103,20 +113,35 @@ const FORM_COPY = {
       'I agree that my contact details may be used to respond to my audit request in accordance with the',
     consentLink: 'privacy policy (Law 09-08)',
     submitBtn: 'Request my free audit within 48 business hours',
-    submittingBtn: 'Sending...',
+    submittingBtn: 'Sending directly...',
   },
 } as const;
+
+async function fetchWithTimeout(
+  url: string,
+  options: RequestInit,
+  timeoutMs: number
+): Promise<Response> {
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    window.clearTimeout(timeoutId);
+  }
+}
 
 export function LeadForm({
   pageSlug,
   locale = 'fr',
   defaultCityOrCompany = '',
+  defaultGoal = '',
 }: LeadFormProps) {
   const t = FORM_COPY[locale];
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [companyCity, setCompanyCity] = useState(defaultCityOrCompany);
-  const [goal, setGoal] = useState('');
+  const [goal, setGoal] = useState(defaultGoal);
   const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -124,7 +149,9 @@ export function LeadForm({
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [emailDelivered, setEmailDelivered] = useState(false);
+  const [activationPending, setActivationPending] = useState(false);
 
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const nameRef = useRef<HTMLInputElement | null>(null);
   const phoneRef = useRef<HTMLInputElement | null>(null);
   const companyRef = useRef<HTMLInputElement | null>(null);
@@ -135,8 +162,15 @@ export function LeadForm({
   }, [defaultCityOrCompany]);
 
   useEffect(() => {
+    if (defaultGoal) {
+      setGoal(defaultGoal);
+    }
+  }, [defaultGoal]);
+
+  useEffect(() => {
     setSubmitted(false);
     setEmailDelivered(false);
+    setActivationPending(false);
     setError(null);
     setInvalidField(null);
   }, [pageSlug]);
@@ -148,9 +182,22 @@ export function LeadForm({
     }
   };
 
+  const focusInvalidField = (
+    field: Exclude<InvalidField, null>,
+    message: string,
+    el: HTMLElement | null
+  ) => {
+    setError(message);
+    setInvalidField(field);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.focus({ preventScroll: true });
+    }
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (honeypot.trim() !== '' || submitting) return;
+    if (submitting) return;
 
     const cleanName = name.trim();
     const cleanPhone = phone.trim();
@@ -158,62 +205,108 @@ export function LeadForm({
     const cleanGoal = goal.trim();
 
     if (cleanName.length < 2) {
-      setError(t.nameError);
-      setInvalidField('name');
-      nameRef.current?.focus();
+      focusInvalidField('name', t.nameError, nameRef.current);
       return;
     }
 
     if (cleanPhone.replace(/[^\d+]/g, '').length < 8) {
-      setError(t.phoneError);
-      setInvalidField('phone');
-      phoneRef.current?.focus();
+      focusInvalidField('phone', t.phoneError, phoneRef.current);
       return;
     }
 
     if (!cleanCompany) {
-      setError(t.companyError);
-      setInvalidField('company');
-      companyRef.current?.focus();
+      focusInvalidField('company', t.companyError, companyRef.current);
       return;
     }
 
     if (!consent) {
-      setError(t.consentError);
-      setInvalidField('consent');
-      consentRef.current?.focus();
+      focusInvalidField('consent', t.consentError, consentRef.current);
       return;
     }
 
     setError(null);
     setInvalidField(null);
     setEmailDelivered(false);
+    setActivationPending(false);
     setSubmitting(true);
 
+    let sent = false;
+    let pendingActivation = false;
+
     try {
-      const response = await fetch('/api/leads', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: cleanName,
-          phone: cleanPhone,
-          companyCity: cleanCompany,
-          goal: cleanGoal,
-          page: pageSlug,
-          locale,
-          consent: true,
-          honeypot,
-        }),
-      });
+      const response = await fetchWithTimeout(
+        '/api/leads',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: cleanName,
+            phone: cleanPhone,
+            companyCity: cleanCompany,
+            goal: cleanGoal,
+            page: pageSlug,
+            locale,
+            consent: true,
+            honeypot: '',
+          }),
+        },
+        10000
+      );
       const data = await response.json().catch(() => null);
-      setEmailDelivered(Boolean(response.ok && data?.emailSent));
+      sent = Boolean(response.ok && data?.emailSent);
+      pendingActivation = Boolean(data?.activationPending);
     } catch {
-      setEmailDelivered(false);
-    } finally {
-      setSubmitting(false);
-      trackEvent('submit_form', { page: pageSlug });
-      setSubmitted(true);
+      sent = false;
     }
+
+    // Fallback direct navigateur si le relais serveur n'a pas abouti
+    if (!sent) {
+      try {
+        const fsRes = await fetchWithTimeout(
+          FORMSUBMIT_AJAX_ENDPOINT,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify({
+              name: cleanName,
+              'Nom complet': cleanName,
+              'Téléphone / WhatsApp': cleanPhone,
+              'Ville & Entreprise': cleanCompany,
+              'Besoin / Projet':
+                cleanGoal || 'Demande d’audit gratuit sous 48 h ouvrées',
+              'Page source': `${pageSlug} (${locale.toUpperCase()})`,
+              _subject: `[Nouveau Lead AssurLeadCom] ${cleanName} (${cleanCompany})`,
+              _template: 'table',
+              _captcha: 'false',
+            }),
+          },
+          8000
+        );
+        const fsData = await fsRes.json().catch(() => null);
+        const fsMsg = String(fsData?.message || '').toLowerCase();
+        const fsPending =
+          fsMsg.includes('activat') || fsMsg.includes('confirm');
+        if (
+          fsRes.ok &&
+          (fsData?.success === true || fsData?.success === 'true' || fsPending)
+        ) {
+          sent = true;
+          pendingActivation = fsPending;
+        }
+      } catch {
+        sent = false;
+      }
+    }
+
+    setEmailDelivered(sent);
+    setActivationPending(pendingActivation);
+    setSubmitting(false);
+    trackEvent('submit_form', { page: pageSlug });
+    setSubmitted(true);
+    containerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
 
   const cleanName = name.trim();
@@ -236,16 +329,25 @@ export function LeadForm({
         : `[Nouveau Lead AssurLeadCom] ${cleanName} - ${cleanCompany}`;
 
   const emailBody = `${whatsappSummary}\nPage: ${pageSlug}`;
-  const mailtoHref = `mailto:achrafbdll@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+  const mailtoHref = `mailto:${DIRECT_EMAIL_RECIPIENT}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
 
   if (submitted) {
     return (
-      <div className="contact-form-container alc-form-success" role="status" aria-live="polite">
+      <div
+        id="formulaire-audit"
+        ref={containerRef}
+        className="contact-form-container alc-form-success"
+        role="status"
+        aria-live="polite"
+      >
         <div className="alc-form-success-icon">
           <CheckCircle2 size={28} aria-hidden="true" />
         </div>
         <h3>{t.successTitle}</h3>
         <p>{emailDelivered ? t.successEmailDeliveredBody : t.successBody}</p>
+        {emailDelivered && activationPending && (
+          <p className="alc-form-activation-note">{t.successActivationNote}</p>
+        )}
         <div className="alc-form-success-actions">
           <a
             href={buildWhatsAppHref(whatsappSummary)}
@@ -292,20 +394,21 @@ export function LeadForm({
   const errorId = error ? 'alc-form-error' : undefined;
 
   return (
-    <div className="contact-form-container">
+    <div id="formulaire-audit" ref={containerRef} className="contact-form-container">
       <form
-        id="formulaire-audit"
         className="questionnaire alc-short-form"
         onSubmit={handleSubmit}
         noValidate
       >
         <input
           type="text"
-          name="_gotcha"
+          name="alc_hp_check"
           value={honeypot}
           onChange={(e) => setHoneypot(e.target.value)}
           tabIndex={-1}
-          autoComplete="off"
+          autoComplete="new-password"
+          data-lpignore="true"
+          data-1p-ignore="true"
           aria-hidden="true"
           className="alc-honeypot"
         />
@@ -383,7 +486,10 @@ export function LeadForm({
           />
         </div>
 
-        <label className="alc-consent-row" htmlFor="alc-consent">
+        <label
+          className={`alc-consent-row${invalidField === 'consent' ? ' is-invalid' : ''}`}
+          htmlFor="alc-consent"
+        >
           <input
             ref={consentRef}
             id="alc-consent"
@@ -417,7 +523,11 @@ export function LeadForm({
           className="btn btn-primary full-width"
           disabled={submitting}
         >
-          <MessageCircle size={17} aria-hidden="true" />
+          {submitting ? (
+            <Loader2 size={17} className="alc-spin" aria-hidden="true" />
+          ) : (
+            <MessageCircle size={17} aria-hidden="true" />
+          )}
           <span>{submitting ? t.submittingBtn : t.submitBtn}</span>
         </button>
       </form>

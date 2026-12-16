@@ -169,6 +169,62 @@ async function sendViaResend(recipient, emailContent) {
   }
 }
 
+async function sendViaFormSubmit(recipient, emailContent, lead) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 8000);
+
+  const safeName = stripHeaderBreaks(lead.name);
+  const safePhone = stripHeaderBreaks(lead.phone);
+  const safeCompanyCity = stripHeaderBreaks(lead.companyCity);
+  const safePage = stripHeaderBreaks(lead.page || '/');
+  const safeLocale = stripHeaderBreaks(lead.locale || 'fr').toUpperCase();
+  const cleanGoal = String(
+    lead.need || lead.goal || 'Demande d’audit gratuit sous 48 h ouvrées'
+  ).trim();
+
+  try {
+    const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`;
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Origin: 'https://www.assurleadcom.com',
+        Referer: 'https://www.assurleadcom.com/',
+      },
+      body: JSON.stringify({
+        name: safeName,
+        'Nom complet': safeName,
+        'Téléphone / WhatsApp': safePhone,
+        'Ville & Entreprise': safeCompanyCity,
+        'Besoin / Projet': cleanGoal,
+        'Page source': `https://www.assurleadcom.com${safePage} (${safeLocale})`,
+        ...(emailContent.replyTo ? { email: emailContent.replyTo } : {}),
+        _subject: emailContent.subject,
+        _template: 'table',
+        _captcha: 'false',
+      }),
+      signal: controller.signal,
+    });
+
+    const data = await response.json().catch(() => null);
+    const msg = String(data?.message || '').toLowerCase();
+    const activationPending = msg.includes('activat') || msg.includes('confirm');
+    const isSuccess =
+      response.ok &&
+      (data?.success === true || data?.success === 'true' || activationPending);
+
+    return {
+      attempted: true,
+      sent: isSuccess,
+      activationPending,
+      provider: 'formsubmit',
+    };
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
 export async function sendLeadEmail(lead) {
   const recipient = resolveNotificationRecipient();
   const emailContent = formatLeadEmailContent(lead);
@@ -177,10 +233,10 @@ export async function sendLeadEmail(lead) {
     try {
       const smtpResult = await sendViaSmtp(recipient, emailContent);
       if (smtpResult.sent) {
-        return { sent: true, provider: 'smtp', recipient };
+        return { sent: true, provider: 'smtp', recipient, activationPending: false };
       }
     } catch {
-      // Fallback vers Resend si configuré
+      // Fallback vers Resend / FormSubmit si configuré
     }
   }
 
@@ -188,12 +244,28 @@ export async function sendLeadEmail(lead) {
     try {
       const resendResult = await sendViaResend(recipient, emailContent);
       if (resendResult.sent) {
-        return { sent: true, provider: 'resend', recipient };
+        return { sent: true, provider: 'resend', recipient, activationPending: false };
       }
     } catch {
-      // Fallback propre sans exposer d'erreur SMTP interne
+      // Fallback vers FormSubmit
     }
   }
 
-  return { sent: false, provider: 'none', recipient };
+  if ((process.env.DISABLE_FORMSUBMIT_RELAY || '').trim() !== '1') {
+    try {
+      const fsResult = await sendViaFormSubmit(recipient, emailContent, lead);
+      if (fsResult.sent) {
+        return {
+          sent: true,
+          provider: 'formsubmit',
+          recipient,
+          activationPending: Boolean(fsResult.activationPending),
+        };
+      }
+    } catch {
+      // Fallback propre sans exposer d'erreur réseau interne
+    }
+  }
+
+  return { sent: false, provider: 'none', recipient, activationPending: false };
 }

@@ -13,13 +13,12 @@ export interface PortfolioPageCopy {
   works: ReadonlyArray<
     ShowcaseWorkItem & {
       highlightTag?: string;
-      liveUrl?: string;
-      liveLabel?: string;
       summary: string;
       deliverables: string[];
     }
   >;
-  elOmraniCta: string;
+  requestAccessCta: string;
+  accessGoalPrefix: string;
   auditCta: string;
   waMsg: string;
   faq: FaqItem[];
@@ -148,18 +147,17 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
       {
         id: 'elomrani',
         index: '01',
-        to: '/realisations/assurances-el-omrani',
+        to: '#demande-acces-realisations',
         categories: ['web', 'seo', 'whatsapp'],
         meta: 'CASABLANCA · ASSURANCE & COURTAGE',
-        title: 'Assurances El Omrani — Cabinet de Courtage',
+        title: 'Domaine : Assurance & Courtage — Casablanca',
         highlightTag: 'Première page Google — Assurances AXA Casablanca',
-        liveUrl: 'https://www.assuranceselomrani.com',
-        liveLabel: 'Visiter assuranceselomrani.com',
         metric: 'Parcours Auto, Santé & Pro connectés à WhatsApp',
         imageKey: 'elomrani',
-        imageAlt: 'Interface web du cabinet Assurances El Omrani à Casablanca',
+        imageAlt:
+          'Aperçu d’une réalisation web dans le domaine de l’assurance à Casablanca',
         summary:
-          'Refonte complète orientée devis par branche d’assurance, optimisation Google Business Profile Casablanca et suivi mensuel des demandes.',
+          'Refonte complète orientée devis par branche d’assurance, optimisation Google Business Profile Casablanca et suivi mensuel des demandes. Accès au site complet sur demande.',
         deliverables: [
           'Pages dédiées Auto, Santé, Habitation & Multirisque Pro',
           'Boutons WhatsApp pré-remplis par branche',
@@ -169,18 +167,17 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
       {
         id: 'sechkili',
         index: '02',
-        to: '/secteurs/assurance',
+        to: '#demande-acces-realisations',
         categories: ['web', 'seo', 'whatsapp'],
         meta: 'MARRAKECH · ASSURANCE & COURTAGE',
-        title: 'Assurances Echkili',
+        title: 'Domaine : Assurance & Courtage — Marrakech',
         highlightTag: 'Première page Google — Assurances AXA Marrakech',
-        liveUrl: 'https://www.assurancesechkili.com',
-        liveLabel: 'Visiter assurancesechkili.com',
         metric: 'Devis Auto, Santé & Pro connectés à WhatsApp',
         imageKey: 'sechkili',
-        imageAlt: 'Interface web du cabinet Assurances Echkili à Marrakech',
+        imageAlt:
+          'Aperçu d’une réalisation web dans le domaine de l’assurance à Marrakech',
         summary:
-          'Plateforme dédiée aux assurances Auto, Santé, Habitation et Risques Pro à Marrakech avec demande de devis rapide et accès WhatsApp en un clic.',
+          'Plateforme dédiée aux assurances Auto, Santé, Habitation et Risques Pro à Marrakech avec demande de devis rapide et accès WhatsApp en un clic. Accès au site complet sur demande.',
         deliverables: [
           'Parcours devis clairs par branche (Auto, Santé, Pro)',
           'Affichage rapide sur mobile (< 2,5 s LCP)',
@@ -190,15 +187,16 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
       {
         id: 'nordair',
         index: '03',
-        to: '/creation-site-web-tanger',
+        to: '#demande-acces-realisations',
         categories: ['web', 'whatsapp'],
-        meta: 'TANGER · B2B & CLIMATISATION PRO',
-        title: 'NordAir Solutions — Génie Climatique B2B',
+        meta: 'TANGER · B2B & GÉNIE CLIMATIQUE',
+        title: 'Domaine : Génie Climatique & Industrie B2B — Tanger',
         metric: 'Demandes de devis B2B qualifiées sur Tanger Med',
         imageKey: 'nordair',
-        imageAlt: 'Site B2B NordAir Solutions à Tanger',
+        imageAlt:
+          'Aperçu d’une réalisation web dans le domaine du génie climatique B2B à Tanger',
         summary:
-          'Site vitrine B2B structuré par secteurs industriels et tertiaires pour faciliter les demandes d’étude technique dans le Nord.',
+          'Site vitrine B2B structuré par secteurs industriels et tertiaires pour faciliter les demandes d’étude technique dans le Nord. Accès au site complet sur demande.',
         deliverables: [
           'Pages solutions B2B claires en français et anglais',
           'Formulaire court de demande de devis technique',
@@ -208,15 +206,16 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
       {
         id: 'anfa',
         index: '04',
-        to: '/creation-site-web-casablanca',
+        to: '#demande-acces-realisations',
         categories: ['seo', 'whatsapp'],
-        meta: 'CASABLANCA · SOINS DENTAIRES ANFA',
-        title: 'Anfa Dental Studio — Casablanca',
+        meta: 'CASABLANCA · SOINS DENTAIRES & SANTÉ',
+        title: 'Domaine : Cabinet Dentaire & Santé — Casablanca Anfa',
         metric: 'Visibilité locale Anfa & agenda WhatsApp',
         imageKey: 'anfa',
-        imageAlt: 'Site cabinet dentaire Anfa Dental Studio à Casablanca',
+        imageAlt:
+          'Aperçu d’une réalisation web dans le domaine dentaire et santé à Casablanca',
         summary:
-          'Présence locale optimisée pour le quartier Anfa avec présentation claire des soins et prise de rendez-vous simplifiée.',
+          'Présence locale optimisée pour le quartier Anfa avec présentation claire des soins et prise de rendez-vous simplifiée. Accès au site complet sur demande.',
         deliverables: [
           'SEO local Casablanca Anfa & balisage médical',
           'Parcours patient bilingue FR / AR fluide',
@@ -224,14 +223,15 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
         ],
       },
     ],
-    elOmraniCta: 'Lire l’étude de cas Assurances El Omrani',
-    auditCta: 'Audit gratuit sous 48 h ouvrées',
-    waMsg: 'Bonjour AssurLeadCom, je souhaite découvrir vos réalisations et demander mon audit gratuit sous 48 h ouvrées.',
+    requestAccessCta: 'Demander l’accès pour consulter',
+    accessGoalPrefix: 'Demande d’accès pour consulter la réalisation :',
+    auditCta: 'Demander l’accès & audit gratuit',
+    waMsg: 'Bonjour AssurLead Communication, je souhaite demander l’accès pour consulter vos réalisations.',
     faq: [
       {
-        question: 'Comment adaptez-vous chaque réalisation au secteur du client ?',
+        question: 'Pourquoi demandez-vous une inscription pour consulter les liens ?',
         answer:
-          'Nous concevons une arborescence sur mesure selon les recherches locales réelles de vos clients et les questions clés qui déclenchent la prise de rendez-vous ou de devis.',
+          'Par discrétion envers nos clients et pour vous orienter vers les exemples les plus pertinents selon votre secteur et votre ville au Maroc, les liens directs sont envoyés après validation via le formulaire.',
       },
       {
         question: 'Quel délai faut-il compter pour un déploiement similaire ?',
@@ -246,7 +246,7 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
     h1: 'نماذج مواقع ويب وسيو محلي',
     h1Highlight: 'في المغرب',
     intro:
-      'اكتشف البنيات الرقمية وصفحات خرائط جوجل ومسارات واتساب المصممة لمكاتب التأمين والعيادات والشركات في المغرب.',
+      'اكتشف مجالات البنيات الرقمية وصفحات خرائط جوجل ومسارات واتساب المنجزة بالمغرب، واطلب الوصول عبر النموذج للاطلاع على الروابط الحية.',
     filterAll: 'كل المشاريع',
     filters: [
       { id: 'all', label: 'الكل' },
@@ -258,18 +258,16 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
       {
         id: 'elomrani',
         index: '01',
-        to: '/realisations/assurances-el-omrani',
+        to: '#demande-acces-realisations',
         categories: ['web', 'seo', 'whatsapp'],
         meta: 'الدار البيضاء · التأمين والوساطة',
-        title: 'مكتب التأمينات العمراني — الدار البيضاء',
+        title: 'المجال: التأمين والوساطة — الدار البيضاء',
         highlightTag: 'الصفحة الأولى على جوجل — تأمينات AXA الدار البيضاء',
-        liveUrl: 'https://www.assuranceselomrani.com',
-        liveLabel: 'زيارة موقع assuranceselomrani.com',
         metric: 'مسارات تأمين السيارات والصحة والمقاولات عبر واتساب',
         imageKey: 'elomrani',
-        imageAlt: 'واجهة موقع مكتب التأمينات العمراني بالدار البيضاء',
+        imageAlt: 'نموذج موقع إلكتروني في مجال التأمين والوساطة بالدار البيضاء',
         summary:
-          'تصميم متكامل موجه لطلب عروض الأسعار حسب كل فرع تأميني مع تهيئة ملف Google Business Profile بالدار البيضاء.',
+          'تصميم متكامل موجه لطلب عروض الأسعار حسب كل فرع تأميني مع تهيئة ملف Google Business Profile بالدار البيضاء. رابط المشروع متاح عند طلب الوصول.',
         deliverables: [
           'صفحات مستقلة لتأمين السيارات، الصحة، السكن والمقاولات',
           'أزرار واتساب معبأة مسبقاً حسب الضمان المطلوب',
@@ -279,18 +277,16 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
       {
         id: 'sechkili',
         index: '02',
-        to: '/secteurs/assurance',
+        to: '#demande-acces-realisations',
         categories: ['web', 'seo', 'whatsapp'],
         meta: 'مراكش · التأمين والوساطة',
-        title: 'تأمينات الشكيلي — مراكش',
+        title: 'المجال: التأمين والوساطة — مراكش',
         highlightTag: 'الصفحة الأولى على جوجل — تأمينات AXA مراكش',
-        liveUrl: 'https://www.assurancesechkili.com',
-        liveLabel: 'زيارة موقع assurancesechkili.com',
         metric: 'طلبات عروض أسعار السيارات والصحة عبر واتساب',
         imageKey: 'sechkili',
-        imageAlt: 'واجهة موقع مكتب تأمينات الشكيلي بمراكش',
+        imageAlt: 'نموذج موقع إلكتروني في مجال التأمين بمراكش',
         summary:
-          'موقع احترافي وسريع على الهاتف لخدمات تأمين السيارات، الصحة، السكن والمقاولات بمراكش مع طلب عرض سعر مباشر عبر واتساب.',
+          'موقع احترافي وسريع على الهاتف لخدمات تأمين السيارات، الصحة، السكن والمقاولات بمراكش مع طلب عرض سعر مباشر عبر واتساب. الرابط متاح عند طلب الوصول.',
         deliverables: [
           'صفحات واضحة لعروض تأمين السيارات، الصحة والمقاولات',
           'تحميل فوري على الجوال (< 2.5 ثانية)',
@@ -300,15 +296,15 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
       {
         id: 'nordair',
         index: '03',
-        to: '/creation-site-web-tanger',
+        to: '#demande-acces-realisations',
         categories: ['web', 'whatsapp'],
-        meta: 'طنجة · شركات B2B والهندسة',
-        title: 'نورد إير سولوشنز — طنجة المتوسط',
+        meta: 'طنجة · شركات B2B والهندسة المناخية',
+        title: 'المجال: الهندسة المناخية والصناعة B2B — طنجة',
         metric: 'طلبات عروض تقنية للشركات في جهة الشمال',
         imageKey: 'nordair',
-        imageAlt: 'موقع شركة NordAir Solutions في طنجة',
+        imageAlt: 'نموذج موقع إلكتروني لشركات الهندسة المناخية B2B في طنجة',
         summary:
-          'واجهة B2B واضحة لعرض الحلول الصناعية وتسهيل طلب الدراسات التقنية عبر واتساب والنموذج القصير.',
+          'واجهة B2B واضحة لعرض الحلول الصناعية وتسهيل طلب الدراسات التقنية عبر واتساب والنموذج القصير. رابط الموقع متاح عند طلب الوصول.',
         deliverables: [
           'عرض مهني للخدمات بالفرنسية والإنجليزية',
           'نموذج مختصر لطلب عرض سعر تقني',
@@ -318,15 +314,15 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
       {
         id: 'anfa',
         index: '04',
-        to: '/creation-site-web-casablanca',
+        to: '#demande-acces-realisations',
         categories: ['seo', 'whatsapp'],
-        meta: 'الدار البيضاء · طب الأسنان أنفا',
-        title: 'أنفا دينتال ستوديو — الدار البيضاء',
+        meta: 'الدار البيضاء · طب الأسنان والصحة',
+        title: 'المجال: طب الأسنان والعيادات — الدار البيضاء أنفا',
         metric: 'ظهور محلي في حي أنفا وحجز واتساب',
         imageKey: 'anfa',
-        imageAlt: 'موقع عيادة أنفا لطب الأسنان بالدار البيضاء',
+        imageAlt: 'نموذج موقع إلكتروني في مجال طب الأسنان والصحة بالدار البيضاء',
         summary:
-          'حضور محلي محسن لحي أنفا مع عرض واضح للعلاجات وتسهيل التواصل لحجز المواعيد.',
+          'حضور محلي محسن لحي أنفا مع عرض واضح للعلاجات وتسهيل التواصل لحجز المواعيد. رابط الموقع متاح عند طلب الوصول.',
         deliverables: [
           'سيو محلي للدار البيضاء وأنفا مع بيانات منظمة',
           'تجربة ثنائية اللغة عربية وفرنسية مريحة',
@@ -334,14 +330,15 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
         ],
       },
     ],
-    elOmraniCta: 'قراءة دراسة حالة التأمينات العمراني',
-    auditCta: 'تدقيق مجاني خلال 48 ساعة عمل',
-    waMsg: 'مرحباً AssurLeadCom، أود الاطلاع على أعمالكم وطلب التدقيق المجاني خلال 48 ساعة عمل.',
+    requestAccessCta: 'طلب الوصول للاطلاع على المشروع',
+    accessGoalPrefix: 'طلب الوصول للاطلاع على مشروع:',
+    auditCta: 'طلب الوصول والتدقيق المجاني',
+    waMsg: 'مرحباً AssurLead Communication، أود طلب الوصول للاطلاع على أعمالكم وطلب التدقيق المجاني.',
     faq: [
       {
-        question: 'كيف تكيفون كل موقع حسب طبيعة نشاط الشركة؟',
+        question: 'لماذا يتطلب الاطلاع على الروابط المباشرة تقديم طلب عبر النموذج؟',
         answer:
-          'نصمم هيكلة مخصصة بناءً على كلمات البحث المحلية الفعلية والأسئلة التي يطرحها الزبون قبل التواصل.',
+          'حرصاً على خصوصية عملائنا ولتزويدك بالنماذج الأقرب لمجال نشاطك ومدينتك في المغرب، يتم إرسال الروابط الكاملة مباشرة بعد ملء النموذج.',
       },
       {
         question: 'كم يستغرق إنجاز مشروع مماثل؟',
@@ -356,7 +353,7 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
     h1: 'Web architecture & local SEO',
     h1Highlight: 'case studies in Morocco',
     intro:
-      'Explore live websites, Google Maps alignments, and WhatsApp lead funnels delivered for insurance brokerages, medical clinics, and B2B firms across Morocco.',
+      'Review the core details of our delivered business domains across Morocco. Request access via the form below to consult the live links and full demos.',
     filterAll: 'All projects',
     filters: [
       { id: 'all', label: 'All' },
@@ -368,18 +365,17 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
       {
         id: 'elomrani',
         index: '01',
-        to: '/realisations/assurances-el-omrani',
+        to: '#demande-acces-realisations',
         categories: ['web', 'seo', 'whatsapp'],
         meta: 'CASABLANCA · INSURANCE BROKERAGE',
-        title: 'Assurances El Omrani — Casablanca',
+        title: 'Domain: Insurance & Brokerage — Casablanca',
         highlightTag: 'Google Page 1 — AXA Insurance Casablanca',
-        liveUrl: 'https://www.assuranceselomrani.com',
-        liveLabel: 'Visit assuranceselomrani.com',
         metric: 'Auto, Health & Commercial WhatsApp quote flows',
         imageKey: 'elomrani',
-        imageAlt: 'Assurances El Omrani Casablanca brokerage website interface',
+        imageAlt:
+          'Preview of a web platform in the insurance brokerage sector in Casablanca',
         summary:
-          'Complete redesign oriented around quote conversion per policy line, paired with Casablanca Google Business Profile alignment.',
+          'Complete redesign oriented around quote conversion per policy line, paired with Casablanca Google Business Profile alignment. Full link provided upon access request.',
         deliverables: [
           'Dedicated Auto, Health, Home & Commercial policy pages',
           'Pre-filled WhatsApp intent routing per insurance line',
@@ -389,18 +385,17 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
       {
         id: 'sechkili',
         index: '02',
-        to: '/secteurs/assurance',
+        to: '#demande-acces-realisations',
         categories: ['web', 'seo', 'whatsapp'],
         meta: 'MARRAKECH · INSURANCE BROKERAGE',
-        title: 'Assurances Echkili — Marrakech',
+        title: 'Domain: Insurance & Brokerage — Marrakech',
         highlightTag: 'Google Page 1 — AXA Insurance Marrakech',
-        liveUrl: 'https://www.assurancesechkili.com',
-        liveLabel: 'Visit assurancesechkili.com',
         metric: 'Auto, Health & Business WhatsApp quote flows',
         imageKey: 'sechkili',
-        imageAlt: 'Fast mobile insurance brokerage website for Assurances Echkili in Marrakech',
+        imageAlt:
+          'Preview of a fast mobile insurance brokerage website in Marrakech',
         summary:
-          'Fast mobile insurance portal covering Auto, Health, Home, and Commercial policies in Marrakech with one-click WhatsApp quote routing.',
+          'Fast mobile insurance portal covering Auto, Health, Home, and Commercial policies in Marrakech with one-click WhatsApp quote routing. Full link provided upon access request.',
         deliverables: [
           'Clear quote funnels by policy line (Auto, Health, Pro)',
           'Sub-2.5s mobile load performance',
@@ -410,15 +405,15 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
       {
         id: 'nordair',
         index: '03',
-        to: '/creation-site-web-tanger',
+        to: '#demande-acces-realisations',
         categories: ['web', 'whatsapp'],
-        meta: 'TANGIER · B2B ENGINEERING',
-        title: 'NordAir Solutions — Tangier Med',
+        meta: 'TANGIER · B2B HVAC ENGINEERING',
+        title: 'Domain: B2B HVAC & Industrial Engineering — Tangier',
         metric: 'B2B technical quote capture in North Morocco',
         imageKey: 'nordair',
-        imageAlt: 'B2B HVAC engineering website for NordAir Solutions Tangier',
+        imageAlt: 'Preview of a B2B HVAC engineering website in Tangier',
         summary:
-          'Clean bilingual B2B showcase presenting industrial capabilities and routing engineering RFQs directly to technical sales.',
+          'Clean bilingual B2B showcase presenting industrial capabilities and routing engineering RFQs directly to technical sales. Full link provided upon access request.',
         deliverables: [
           'Crisp bilingual B2B service & capability pages',
           'Short RFQ intake form with Law 09-08 compliance',
@@ -428,15 +423,16 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
       {
         id: 'anfa',
         index: '04',
-        to: '/creation-site-web-casablanca',
+        to: '#demande-acces-realisations',
         categories: ['seo', 'whatsapp'],
-        meta: 'CASABLANCA · DENTAL ANFA',
-        title: 'Anfa Dental Studio — Casablanca',
+        meta: 'CASABLANCA · DENTAL & HEALTHCARE',
+        title: 'Domain: Dental Care & Healthcare — Casablanca Anfa',
         metric: 'Local Anfa SEO & WhatsApp scheduling',
         imageKey: 'anfa',
-        imageAlt: 'Anfa Dental Studio website in Casablanca',
+        imageAlt:
+          'Preview of a dental and healthcare website in Casablanca',
         summary:
-          'Neighborhood-targeted visibility across Anfa with clear dental treatment explanations and seamless WhatsApp scheduling.',
+          'Neighborhood-targeted visibility across Anfa with clear dental treatment explanations and seamless WhatsApp scheduling. Full link provided upon access request.',
         deliverables: [
           'Anfa & Greater Casablanca local SEO markup',
           'Smooth French / Arabic RTL patient navigation',
@@ -444,14 +440,15 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
         ],
       },
     ],
-    elOmraniCta: 'Read Assurances El Omrani case study',
-    auditCta: 'Free audit within 48 business hours',
-    waMsg: 'Hello AssurLeadCom, I would like to review your case studies and request my free 48h business audit.',
+    requestAccessCta: 'Request access to view',
+    accessGoalPrefix: 'Access request to view case study:',
+    auditCta: 'Request access & free audit',
+    waMsg: 'Hello AssurLead Communication, I would like to request access to consult your case studies.',
     faq: [
       {
-        question: 'How do you tailor each deployment to a specific sector?',
+        question: 'Why do I need to request access to view live project links?',
         answer:
-          'We design custom page hierarchies around real local Moroccan search queries and the exact buyer questions that trigger calls or WhatsApp quotes.',
+          'To protect client confidentiality and share the most relevant examples for your industry and city in Morocco, direct links are sent after submitting the access request form.',
       },
       {
         question: 'How long does a similar project take to launch?',

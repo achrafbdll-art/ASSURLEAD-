@@ -249,17 +249,15 @@ export async function forwardLeadToWebhook(rawPayload) {
   const emailResult =
     emailSettled.status === 'fulfilled'
       ? emailSettled.value
-      : { sent: false, provider: 'none', recipient: 'achrafbdll@gmail.com' };
+      : {
+          sent: false,
+          provider: 'none',
+          recipient: 'achrafbdll@gmail.com',
+          activationPending: false,
+        };
 
   const webhookSent =
     webhookSettled.status === 'fulfilled' ? Boolean(webhookSettled.value) : false;
-
-  if (token && !webhookSent && !emailResult.sent) {
-    return {
-      status: 502,
-      body: { ok: false, error: 'Erreur lors de la transmission du formulaire.' },
-    };
-  }
 
   return {
     status: 200,
@@ -267,6 +265,7 @@ export async function forwardLeadToWebhook(rawPayload) {
       ok: true,
       delivered: emailResult.sent || webhookSent,
       emailSent: emailResult.sent,
+      activationPending: Boolean(emailResult.activationPending),
       webhookSent,
       provider: emailResult.provider,
       recipient: emailResult.recipient,

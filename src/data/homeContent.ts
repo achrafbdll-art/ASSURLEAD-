@@ -200,7 +200,7 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
       h1Line2: 'architecture commercial digital & SEO national',
       flagLabel: 'Maroc',
       paragraphBeforeMaroc:
-        'AssurLeadCom accompagne les agences d’assurance et les entreprises marocaines pour faire de leur site Internet un véritable outil commercial — ',
+        'AssurLead Communication accompagne les agences d’assurance et les entreprises marocaines pour faire de leur site Internet un véritable outil commercial — ',
       marocLinkLabel: 'création de site web Maroc',
       paragraphBeforeAudit:
         ' : meilleure visibilité sur Google, intégration directe de WhatsApp et parcours conçus pour générer des appels, messages et demandes de devis, avec ',
@@ -631,7 +631,7 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
       h1Line2: 'هندسة تجارية رقمية وتحسين محركات البحث على الصعيد الوطني',
       flagLabel: 'المغرب',
       paragraphBeforeMaroc:
-        'ترافق وكالة AssurLeadCom وكالات التأمين والشركات المغربية لتحويل موقعها الإلكتروني إلى أداة تجارية فعلية — ',
+        'ترافق وكالة AssurLead Communication وكالات التأمين والشركات المغربية لتحويل موقعها الإلكتروني إلى أداة تجارية فعلية — ',
       marocLinkLabel: 'تصميم موقع ويب المغرب',
       paragraphBeforeAudit:
         ': حضور أقوى على محرك بحث جوجل، ربط مباشر عبر واتساب، ومسار تصفح مصمم لتوليد المكالمات والرسائل وطلبات عروض الأسعار، مع ',
@@ -1063,7 +1063,7 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
       h1Line2: 'digital commercial architecture & national SEO',
       flagLabel: 'Morocco',
       paragraphBeforeMaroc:
-        'AssurLeadCom helps insurance agencies and Moroccan businesses turn their website into a practical commercial engine — ',
+        'AssurLead Communication helps insurance agencies and Moroccan businesses turn their website into a practical commercial engine — ',
       marocLinkLabel: 'website design Morocco',
       paragraphBeforeAudit:
         ': stronger local Google visibility, direct WhatsApp routing, and conversion journeys built to generate calls, messages, and quote requests, with a ',

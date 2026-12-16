@@ -75,6 +75,7 @@ export interface ServiceLandingCopy {
 type RelatedSlug =
   | ServiceLandingSlug
   | 'contact'
+  | 'realisations'
   | 'realisations/assurances-el-omrani';
 
 interface SeedEntry {
@@ -1420,7 +1421,7 @@ const SEEDS: SeedEntry[] = [
     areaServed: 'Maroc',
     showOffers: false,
     related: [
-      'realisations/assurances-el-omrani',
+      'realisations',
       'creation-site-web-casablanca',
       'prix-creation-site-web-maroc',
       'contact',
@@ -2161,6 +2162,11 @@ const SLUG_LABELS: Record<RelatedSlug, Record<Locale, string>> = {
     fr: 'Contact & Audit 48 h',
     ar: 'اتصل بنا وتدقيق 48 ساعة',
     en: 'Contact & 48h Audit',
+  },
+  realisations: {
+    fr: 'Réalisations par domaine',
+    ar: 'الأعمال المنجزة حسب المجال',
+    en: 'Portfolio by Domain',
   },
   'realisations/assurances-el-omrani': {
     fr: 'Étude de cas Assurances El Omrani',
