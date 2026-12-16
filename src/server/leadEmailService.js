@@ -96,19 +96,26 @@ function formatLeadEmailContent(lead) {
   return { subject, text, html, replyTo: safeEmail || undefined };
 }
 
+function cleanEnvSecret(rawValue) {
+  return String(rawValue || '')
+    .trim()
+    .replace(/^['"]|['"]$/g, '')
+    .trim();
+}
+
 async function sendViaSmtp(recipient, emailContent) {
-  const rawPass = (process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD || '').trim();
+  const rawPass = cleanEnvSecret(process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD);
   if (!rawPass) return { attempted: false, sent: false };
 
-  const smtpHost = stripHeaderBreaks(process.env.SMTP_HOST || 'smtp.gmail.com');
+  const smtpHost = stripHeaderBreaks(cleanEnvSecret(process.env.SMTP_HOST) || 'smtp.gmail.com');
   const compactPass = rawPass.replace(/\s+/g, '');
   const smtpPass =
     smtpHost.toLowerCase().includes('gmail') && compactPass.length === 16
       ? compactPass
       : rawPass;
 
-  const configuredPort = Number(process.env.SMTP_PORT || 465);
-  const smtpUser = stripHeaderBreaks(process.env.SMTP_USER || recipient);
+  const configuredPort = Number(cleanEnvSecret(process.env.SMTP_PORT) || 465);
+  const smtpUser = stripHeaderBreaks(cleanEnvSecret(process.env.SMTP_USER) || recipient);
 
   if (!smtpUser) return { attempted: false, sent: false };
 
@@ -151,51 +158,64 @@ async function sendViaSmtp(recipient, emailContent) {
 }
 
 async function sendViaResend(recipient, emailContent) {
-  const apiKey = (process.env.RESEND_API_KEY || '').trim();
+  const apiKey = cleanEnvSecret(process.env.RESEND_API_KEY);
   if (!apiKey) return { attempted: false, sent: false };
 
-  const from = stripHeaderBreaks(
-    process.env.RESEND_FROM_EMAIL || 'AssurLeadCom <onboarding@resend.dev>'
-  );
+  const configuredFrom = stripHeaderBreaks(cleanEnvSecret(process.env.RESEND_FROM_EMAIL));
+  const defaultFrom = 'AssurLeadCom <onboarding@resend.dev>';
+  const fromCandidates =
+    configuredFrom && configuredFrom !== defaultFrom
+      ? [configuredFrom, defaultFrom]
+      : [defaultFrom];
 
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 5000);
+  let lastStatus = 0;
 
-  try {
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from,
-        to: [recipient],
-        ...(emailContent.replyTo ? { reply_to: emailContent.replyTo } : {}),
-        subject: emailContent.subject,
-        text: emailContent.text,
-        html: emailContent.html,
-      }),
-      signal: controller.signal,
-    });
+  for (const from of fromCandidates) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 5000);
 
-    if (!response.ok) {
-      return {
-        attempted: true,
-        sent: false,
-        provider: 'resend',
-        statusCode: response.status,
-      };
+    try {
+      const response = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from,
+          to: [recipient],
+          ...(emailContent.replyTo ? { reply_to: emailContent.replyTo } : {}),
+          subject: emailContent.subject,
+          text: emailContent.text,
+          html: emailContent.html,
+        }),
+        signal: controller.signal,
+      });
+
+      if (response.ok) {
+        return { attempted: true, sent: true, provider: 'resend' };
+      }
+
+      lastStatus = response.status;
+      if (response.status === 401) {
+        break;
+      }
+    } finally {
+      clearTimeout(timeoutId);
     }
-    return { attempted: true, sent: true, provider: 'resend' };
-  } finally {
-    clearTimeout(timeoutId);
   }
+
+  return {
+    attempted: true,
+    sent: false,
+    provider: 'resend',
+    statusCode: lastStatus,
+  };
 }
 
 async function sendViaFormSubmit(recipient, emailContent, lead) {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 3500);
+  const timeoutId = setTimeout(() => controller.abort(), 3000);
 
   const safeName = stripHeaderBreaks(lead.name);
   const safePhone = stripHeaderBreaks(lead.phone);
@@ -243,7 +263,6 @@ async function sendViaFormSubmit(recipient, emailContent, lead) {
       sent: isSuccess,
       activationPending,
       provider: 'formsubmit',
-      statusCode: response.status,
     };
   } finally {
     clearTimeout(timeoutId);
@@ -253,49 +272,33 @@ async function sendViaFormSubmit(recipient, emailContent, lead) {
 export async function sendLeadEmail(lead) {
   const recipient = resolveNotificationRecipient();
   const emailContent = formatLeadEmailContent(lead);
-  const hasServerMailer = Boolean(
-    (process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD || '').trim() ||
-      (process.env.RESEND_API_KEY || '').trim()
-  );
 
-  if ((process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD || '').trim()) {
+  if (cleanEnvSecret(process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD)) {
     try {
       const smtpResult = await sendViaSmtp(recipient, emailContent);
       if (smtpResult.sent) {
-        return {
-          sent: true,
-          provider: 'smtp',
-          recipient,
-          activationPending: false,
-          hasServerMailer,
-        };
+        return { sent: true, provider: 'smtp', recipient, activationPending: false };
       }
     } catch (err) {
-      console.warn('[leadEmailService] SMTP error code:', err?.code || err?.responseCode || 'unknown');
+      console.warn('[leadEmailService] SMTP delivery error:', err?.responseCode || err?.code || 'unknown');
     }
   }
 
-  if ((process.env.RESEND_API_KEY || '').trim()) {
+  if (cleanEnvSecret(process.env.RESEND_API_KEY)) {
     try {
       const resendResult = await sendViaResend(recipient, emailContent);
       if (resendResult.sent) {
-        return {
-          sent: true,
-          provider: 'resend',
-          recipient,
-          activationPending: false,
-          hasServerMailer,
-        };
+        return { sent: true, provider: 'resend', recipient, activationPending: false };
       }
       if (resendResult.statusCode) {
         console.warn('[leadEmailService] Resend HTTP status:', resendResult.statusCode);
       }
     } catch {
-      console.warn('[leadEmailService] Resend request failed');
+      console.warn('[leadEmailService] Resend delivery failed');
     }
   }
 
-  if ((process.env.DISABLE_FORMSUBMIT_RELAY || '').trim() !== '1') {
+  if (cleanEnvSecret(process.env.DISABLE_FORMSUBMIT_RELAY) !== '1') {
     try {
       const fsResult = await sendViaFormSubmit(recipient, emailContent, lead);
       if (fsResult.sent) {
@@ -304,19 +307,12 @@ export async function sendLeadEmail(lead) {
           provider: 'formsubmit',
           recipient,
           activationPending: Boolean(fsResult.activationPending),
-          hasServerMailer,
         };
       }
     } catch {
-      // Fallback propre sans exposer d'erreur réseau interne
+      // Relais indisponible
     }
   }
 
-  return {
-    sent: false,
-    provider: 'none',
-    recipient,
-    activationPending: false,
-    hasServerMailer,
-  };
+  return { sent: false, provider: 'none', recipient, activationPending: false };
 }

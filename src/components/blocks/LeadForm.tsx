@@ -1,15 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Check,
-  CheckCircle2,
-  Copy,
-  ExternalLink,
-  Loader2,
-  Mail,
-  MessageCircle,
-  Send,
-} from 'lucide-react';
+import { CheckCircle2, Loader2, MessageCircle, Send } from 'lucide-react';
 import {
   buildWhatsAppHref,
   getLocalizedPath,
@@ -39,23 +30,13 @@ const FORM_COPY = {
       'Veuillez cocher la case d’acceptation conforme à la loi 09-08 avant l’envoi.',
     successTitle: 'Demande d’audit envoyée',
     successEmailDeliveredBody:
-      'Votre demande a bien été transmise par e-mail à achrafbdll@gmail.com pour traitement sous 48 h ouvrées. Pour une réponse immédiate, ouvrez la discussion WhatsApp :',
+      'Votre demande a bien été transmise par e-mail pour traitement sous 48 h ouvrées. Pour une réponse immédiate, ouvrez la discussion WhatsApp :',
     successActivationNote:
-      'Première activation : vérifiez la boîte achrafbdll@gmail.com pour confirmer le lien d’activation si demandé.',
-    readyTitle: 'Finalisez l’envoi en 1 clic vers achrafbdll@gmail.com',
+      'Première activation : vérifiez la boîte de réception achrafbdll@gmail.com pour valider le lien de confirmation si nécessaire.',
     successBody:
-      'Votre récapitulatif est prêt. Cliquez sur Gmail ou votre application Mail ci-dessous pour l’envoyer immédiatement avec tous vos champs pré-remplis :',
-    sendGmailNow: 'Envoyer via Gmail en 1 clic',
-    sendEmailNow: 'Ouvrir l’application Mail (mailto)',
-    copyBtn: 'Copier le message complet',
-    copiedBtn: 'Message copié',
-    sendWaNow: 'Envoyer sur WhatsApp maintenant',
+      'Votre demande a bien été enregistrée pour traitement sous 48 h ouvrées. Pour échanger directement dès maintenant, ouvrez la discussion WhatsApp :',
+    sendWaNow: 'Discuter sur WhatsApp maintenant',
     editInfo: 'Modifier mes informations',
-    quickStripLabel: 'Envoi direct en 1 clic vers achrafbdll@gmail.com :',
-    quickGmailBtn: 'Envoyer via Gmail',
-    quickMailAppBtn: 'Ouvrir Mail',
-    previewRecipientLabel: 'Destinataire :',
-    previewSubjectLabel: 'Objet :',
     nameLabel: 'Nom complet *',
     namePlaceholder: 'Ex. Salma El Idrissi',
     phoneLabel: 'Téléphone / WhatsApp *',
@@ -69,7 +50,7 @@ const FORM_COPY = {
       'J’accepte que mes données soient utilisées pour me recontacter dans le cadre de ma demande d’audit, conformément à la',
     consentLink: 'politique de confidentialité (Loi 09-08)',
     submitBtn: 'Demander mon audit gratuit sous 48 h ouvrées',
-    submittingBtn: 'Envoi vers achrafbdll@gmail.com...',
+    submittingBtn: 'Envoi en cours...',
   },
   ar: {
     nameError: 'يرجى إدخال الاسم الكامل (حرفين على الأقل).',
@@ -79,23 +60,13 @@ const FORM_COPY = {
       'يرجى تحديد خانة الموافقة على معالجة بياناتك وفق القانون 09-08 قبل الإرسال.',
     successTitle: 'تم إرسال طلب التدقيق المجاني',
     successEmailDeliveredBody:
-      'تم إرسال طلبك بنجاح عبر البريد الإلكتروني إلى achrafbdll@gmail.com للمعالجة خلال 48 ساعة عمل. وللرد الفوري، افتح محادثة واتساب:',
+      'تم إرسال طلبك بنجاح عبر البريد الإلكتروني للمعالجة خلال 48 ساعة عمل. وللرد الفوري، افتح محادثة واتساب:',
     successActivationNote:
-      'في أول استخدام: يرجى تأكيد رابط التفعيل المرسل إلى achrafbdll@gmail.com لتفعيل الاستقبال التلقائي.',
-    readyTitle: 'أكمل الإرسال بنقرة واحدة إلى achrafbdll@gmail.com',
+      'في أول استخدام: يرجى تأكيد رابط التفعيل المرسل إلى achrafbdll@gmail.com عند الحاجة.',
     successBody:
-      'ملخص طلبك جاهز. اضغط على Gmail أو تطبيق البريد أدناه لإرساله فوراً مع تعبئة جميع الحقول مسبقاً:',
-    sendGmailNow: 'إرسال عبر Gmail بنقرة واحدة',
-    sendEmailNow: 'فتح تطبيق البريد (Mail)',
-    copyBtn: 'نسخ نص الطلب كاملاً',
-    copiedBtn: 'تم نسخ الرسالة',
-    sendWaNow: 'إرسال عبر واتساب الآن',
+      'تم تسجيل طلبك بنجاح للمعالجة خلال 48 ساعة عمل. وللتواصل الفوري معنا، افتح محادثة واتساب:',
+    sendWaNow: 'التواصل عبر واتساب الآن',
     editInfo: 'تعديل المعلومات',
-    quickStripLabel: 'إرسال مباشر بنقرة واحدة إلى achrafbdll@gmail.com :',
-    quickGmailBtn: 'إرسال عبر Gmail',
-    quickMailAppBtn: 'فتح تطبيق البريد',
-    previewRecipientLabel: 'المستلم:',
-    previewSubjectLabel: 'الموضوع:',
     nameLabel: 'الاسم الكامل *',
     namePlaceholder: 'مثال: سلمى الإدريسي',
     phoneLabel: 'رقم الهاتف أو واتساب *',
@@ -109,7 +80,7 @@ const FORM_COPY = {
       'أوافق على استخدام بياناتي للتواصل معي بخصوص طلب التدقيق المجاني، وفقاً لـ',
     consentLink: 'سياسة الخصوصية (القانون 09-08)',
     submitBtn: 'طلب تدقيق مجاني خلال 48 ساعة عمل',
-    submittingBtn: 'جاري الإرسال إلى achrafbdll@gmail.com...',
+    submittingBtn: 'جاري الإرسال...',
   },
   en: {
     nameError: 'Please enter your full name (at least 2 characters).',
@@ -119,23 +90,13 @@ const FORM_COPY = {
       'Please check the Law 09-08 privacy consent box before sending.',
     successTitle: 'Free Audit Request Sent',
     successEmailDeliveredBody:
-      'Your request has been delivered by email to achrafbdll@gmail.com for review within 48 business hours. For immediate discussion, open WhatsApp below:',
+      'Your request has been sent by email for review within 48 business hours. For immediate discussion, open WhatsApp below:',
     successActivationNote:
       'First-time setup: please confirm the one-time activation link sent to achrafbdll@gmail.com if prompted.',
-    readyTitle: 'Finish sending in 1 click to achrafbdll@gmail.com',
     successBody:
-      'Your summary is ready. Click Gmail or your Mail app below to send it immediately with all fields pre-filled:',
-    sendGmailNow: 'Send via Gmail in 1 click',
-    sendEmailNow: 'Open default Mail app (mailto)',
-    copyBtn: 'Copy full message',
-    copiedBtn: 'Message copied',
-    sendWaNow: 'Send via WhatsApp now',
+      'Your request has been received for review within 48 business hours. For immediate assistance, chat with us directly on WhatsApp:',
+    sendWaNow: 'Chat on WhatsApp now',
     editInfo: 'Edit my details',
-    quickStripLabel: '1-click direct send to achrafbdll@gmail.com:',
-    quickGmailBtn: 'Send via Gmail',
-    quickMailAppBtn: 'Open Mail app',
-    previewRecipientLabel: 'To:',
-    previewSubjectLabel: 'Subject:',
     nameLabel: 'Full Name *',
     namePlaceholder: 'e.g. Salma El Idrissi',
     phoneLabel: 'Phone / WhatsApp *',
@@ -149,7 +110,7 @@ const FORM_COPY = {
       'I agree that my contact details may be used to respond to my audit request in accordance with the',
     consentLink: 'privacy policy (Law 09-08)',
     submitBtn: 'Request my free audit within 48 business hours',
-    submittingBtn: 'Sending to achrafbdll@gmail.com...',
+    submittingBtn: 'Sending...',
   },
 } as const;
 
@@ -186,7 +147,6 @@ export function LeadForm({
   const [submitted, setSubmitted] = useState(false);
   const [emailDelivered, setEmailDelivered] = useState(false);
   const [activationPending, setActivationPending] = useState(false);
-  const [copied, setCopied] = useState(false);
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const nameRef = useRef<HTMLInputElement | null>(null);
@@ -208,7 +168,6 @@ export function LeadForm({
     setSubmitted(false);
     setEmailDelivered(false);
     setActivationPending(false);
-    setCopied(false);
     setError(null);
     setInvalidField(null);
   }, [pageSlug]);
@@ -233,49 +192,39 @@ export function LeadForm({
     }
   };
 
-  const validateRequiredFields = () => {
-    const cleanName = name.trim();
-    const cleanPhone = phone.trim();
-    const cleanCompany = companyCity.trim();
-
-    if (cleanName.length < 2) {
-      focusInvalidField('name', t.nameError, nameRef.current);
-      return false;
-    }
-
-    if (cleanPhone.replace(/[^\d+]/g, '').length < 8) {
-      focusInvalidField('phone', t.phoneError, phoneRef.current);
-      return false;
-    }
-
-    if (!cleanCompany) {
-      focusInvalidField('company', t.companyError, companyRef.current);
-      return false;
-    }
-
-    if (!consent) {
-      focusInvalidField('consent', t.consentError, consentRef.current);
-      return false;
-    }
-
-    return true;
-  };
-
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (submitting) return;
-    if (!validateRequiredFields()) return;
 
     const cleanName = name.trim();
     const cleanPhone = phone.trim();
     const cleanCompany = companyCity.trim();
     const cleanGoal = goal.trim();
 
+    if (cleanName.length < 2) {
+      focusInvalidField('name', t.nameError, nameRef.current);
+      return;
+    }
+
+    if (cleanPhone.replace(/[^\d+]/g, '').length < 8) {
+      focusInvalidField('phone', t.phoneError, phoneRef.current);
+      return;
+    }
+
+    if (!cleanCompany) {
+      focusInvalidField('company', t.companyError, companyRef.current);
+      return;
+    }
+
+    if (!consent) {
+      focusInvalidField('consent', t.consentError, consentRef.current);
+      return;
+    }
+
     setError(null);
     setInvalidField(null);
     setEmailDelivered(false);
     setActivationPending(false);
-    setCopied(false);
     setSubmitting(true);
 
     let sent = false;
@@ -296,10 +245,10 @@ export function LeadForm({
             page: pageSlug,
             locale,
             consent: true,
-            honeypot: '',
+            honeypot,
           }),
         },
-        5000
+        6000
       );
       serverReached = response.ok;
       const data = await response.json().catch(() => null);
@@ -310,8 +259,8 @@ export function LeadForm({
       sent = false;
     }
 
-    // Fallback navigateur uniquement si la route serveur /api/leads n'était pas joignable
-    if (!sent && !serverReached) {
+    // Fallback silencieux navigateur uniquement si la route serveur /api/leads n'a pas répondu
+    if (!sent && !serverReached && !honeypot.trim()) {
       try {
         const fsRes = await fetchWithTimeout(
           FORMSUBMIT_AJAX_ENDPOINT,
@@ -367,121 +316,34 @@ export function LeadForm({
 
   const whatsappSummary =
     locale === 'ar'
-      ? `مرحباً AssurLeadCom، أرغب في تدقيق مجاني خلال 48 ساعة عمل.\nالاسم: ${cleanName || '—'}\nالهاتف: ${cleanPhone || '—'}\nالمدينة/الشركة: ${cleanCompany || '—'}${cleanGoal ? `\nالهدف: ${cleanGoal}` : ''}`
+      ? `مرحباً AssurLeadCom، أرغب في تدقيق مجاني خلال 48 ساعة عمل.\nالاسم: ${cleanName}\nالهاتف: ${cleanPhone}\nالمدينة/الشركة: ${cleanCompany}${cleanGoal ? `\nالهدف: ${cleanGoal}` : ''}`
       : locale === 'en'
-        ? `Hello AssurLeadCom, I am requesting my free audit within 48 business hours.\nName: ${cleanName || '—'}\nPhone: ${cleanPhone || '—'}\nCity / Company: ${cleanCompany || '—'}${cleanGoal ? `\nGoal: ${cleanGoal}` : ''}`
-        : `Bonjour AssurLeadCom, je demande mon audit gratuit sous 48 h ouvrées.\nNom : ${cleanName || '—'}\nTéléphone : ${cleanPhone || '—'}\nVille / Entreprise : ${cleanCompany || '—'}${cleanGoal ? `\nObjectif : ${cleanGoal}` : ''}`;
-
-  const emailSubject =
-    locale === 'ar'
-      ? `[طلب تدقيق جديد] ${cleanName || 'عميل جديد'}${cleanCompany ? ` - ${cleanCompany}` : ''}`
-      : locale === 'en'
-        ? `[New Lead AssurLeadCom] ${cleanName || 'New Prospect'}${cleanCompany ? ` - ${cleanCompany}` : ''}`
-        : `[Nouveau Lead AssurLeadCom] ${cleanName || 'Nouveau Prospect'}${cleanCompany ? ` - ${cleanCompany}` : ''}`;
-
-  const emailBody = `${whatsappSummary}\nPage: ${pageSlug}`;
-  const gmailComposeHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(DIRECT_EMAIL_RECIPIENT)}&su=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
-  const mailtoHref = `mailto:${DIRECT_EMAIL_RECIPIENT}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
-
-  const handleCopyEmailDraft = async () => {
-    const clipboardText = `À : ${DIRECT_EMAIL_RECIPIENT}\nObjet : ${emailSubject}\n\n${emailBody}`;
-    try {
-      await navigator.clipboard.writeText(clipboardText);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2600);
-    } catch {
-      setCopied(false);
-    }
-  };
+        ? `Hello AssurLeadCom, I am requesting my free audit within 48 business hours.\nName: ${cleanName}\nPhone: ${cleanPhone}\nCity / Company: ${cleanCompany}${cleanGoal ? `\nGoal: ${cleanGoal}` : ''}`
+        : `Bonjour AssurLeadCom, je demande mon audit gratuit sous 48 h ouvrées.\nNom : ${cleanName}\nTéléphone : ${cleanPhone}\nVille / Entreprise : ${cleanCompany}${cleanGoal ? `\nObjectif : ${cleanGoal}` : ''}`;
 
   if (submitted) {
     return (
       <div
         id="formulaire-audit"
         ref={containerRef}
-        className={`contact-form-container alc-form-success${!emailDelivered ? ' alc-form-manual-send' : ''}`}
+        className="contact-form-container alc-form-success"
         role="status"
         aria-live="polite"
       >
         <div className="alc-form-success-icon">
-          {emailDelivered ? (
-            <CheckCircle2 size={28} aria-hidden="true" />
-          ) : (
-            <Send size={26} aria-hidden="true" />
-          )}
+          <CheckCircle2 size={28} aria-hidden="true" />
         </div>
-        <h3>{emailDelivered ? t.successTitle : t.readyTitle}</h3>
+        <h3>{t.successTitle}</h3>
         <p>{emailDelivered ? t.successEmailDeliveredBody : t.successBody}</p>
         {emailDelivered && activationPending && (
           <p className="alc-form-activation-note">{t.successActivationNote}</p>
         )}
-
-        {!emailDelivered && (
-          <div className="alc-email-draft-preview">
-            <div>
-              <strong>{t.previewRecipientLabel}</strong>{' '}
-              <span dir="ltr">{DIRECT_EMAIL_RECIPIENT}</span>
-            </div>
-            <div>
-              <strong>{t.previewSubjectLabel}</strong> {emailSubject}
-            </div>
-          </div>
-        )}
-
         <div className="alc-form-success-actions">
-          {!emailDelivered && (
-            <>
-              <a
-                href={gmailComposeHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary full-width"
-                onClick={() =>
-                  trackEvent('click_email_fallback', {
-                    page: pageSlug,
-                    placement: 'form_confirmation_gmail',
-                  })
-                }
-              >
-                <Mail size={17} aria-hidden="true" />
-                <span>{t.sendGmailNow}</span>
-                <ExternalLink size={14} aria-hidden="true" />
-              </a>
-
-              <a
-                href={mailtoHref}
-                className="btn btn-outline full-width"
-                onClick={() =>
-                  trackEvent('click_email_fallback', {
-                    page: pageSlug,
-                    placement: 'form_confirmation_mailto',
-                  })
-                }
-              >
-                <Mail size={17} aria-hidden="true" />
-                <span>{t.sendEmailNow}</span>
-              </a>
-
-              <button
-                type="button"
-                className="btn btn-outline full-width"
-                onClick={handleCopyEmailDraft}
-              >
-                {copied ? (
-                  <Check size={17} aria-hidden="true" />
-                ) : (
-                  <Copy size={17} aria-hidden="true" />
-                )}
-                <span>{copied ? t.copiedBtn : t.copyBtn}</span>
-              </button>
-            </>
-          )}
-
           <a
             href={buildWhatsAppHref(whatsappSummary)}
             target="_blank"
             rel="noopener noreferrer"
-            className={`btn ${emailDelivered ? 'btn-primary' : 'btn-outline'} full-width`}
+            className="btn btn-primary full-width"
             onClick={() =>
               trackEvent('click_whatsapp', {
                 page: pageSlug,
@@ -492,7 +354,6 @@ export function LeadForm({
             <MessageCircle size={17} aria-hidden="true" />
             <span>{t.sendWaNow}</span>
           </a>
-
           <button
             type="button"
             className="btn btn-outline full-width"
@@ -644,41 +505,6 @@ export function LeadForm({
           )}
           <span>{submitting ? t.submittingBtn : t.submitBtn}</span>
         </button>
-
-        <div className="alc-quick-email-strip">
-          <span className="alc-quick-email-label">{t.quickStripLabel}</span>
-          <div className="alc-quick-email-actions">
-            <a
-              href={gmailComposeHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-outline btn-sm alc-quick-email-btn"
-              onClick={() =>
-                trackEvent('click_email_fallback', {
-                  page: pageSlug,
-                  placement: 'form_quick_gmail',
-                })
-              }
-            >
-              <Mail size={14} aria-hidden="true" />
-              <span>{t.quickGmailBtn}</span>
-              <ExternalLink size={12} aria-hidden="true" />
-            </a>
-            <a
-              href={mailtoHref}
-              className="btn btn-outline btn-sm alc-quick-email-btn"
-              onClick={() =>
-                trackEvent('click_email_fallback', {
-                  page: pageSlug,
-                  placement: 'form_quick_mailto',
-                })
-              }
-            >
-              <Mail size={14} aria-hidden="true" />
-              <span>{t.quickMailAppBtn}</span>
-            </a>
-          </div>
-        </div>
       </form>
     </div>
   );

@@ -254,7 +254,6 @@ export async function forwardLeadToWebhook(rawPayload) {
           provider: 'none',
           recipient: 'achrafbdll@gmail.com',
           activationPending: false,
-          hasServerMailer: false,
         };
 
   const webhookSent =
@@ -267,7 +266,6 @@ export async function forwardLeadToWebhook(rawPayload) {
       delivered: emailResult.sent || webhookSent,
       emailSent: emailResult.sent,
       activationPending: Boolean(emailResult.activationPending),
-      hasServerMailer: Boolean(emailResult.hasServerMailer),
       webhookSent,
       provider: emailResult.provider,
       recipient: emailResult.recipient,
