@@ -94,21 +94,21 @@ export interface ExpertiseIndexCopy {
 export const EXPERTISE_INDEX_COPY: Record<Locale, ExpertiseIndexCopy> = {
   fr: {
     seo: {
-      title: 'Expertise site web, assurance, leads | AssurLeadCom',
+      title: 'Expertises Web, Ads, Mobile, CRM, Cloud | AssurLeadCom',
       description:
-        'Pile technique AssurLeadCom : création site internet Casablanca, solutions assurance Maroc, SEO Core Web Vitals et génération de leads WhatsApp.',
+        'Site web, SEO & Ads, mobile Flutter, CRM & IA, hébergement .ma et design : 26 expertises expliquées par AssurLeadCom au Maroc.',
       keywords:
-        'expertise AssurLeadCom, création site internet Casablanca, assurance Maroc, génération de leads, Core Web Vitals',
+        'expertises AssurLeadCom, création site web Maroc, Google Ads SEO, application mobile Flutter, CRM automatisation IA, hébergement .ma, design UI/UX',
     },
     breadcrumbHome: 'Accueil',
-    breadcrumbExpertise: 'Expertise & Pile Technique',
-    heroBadge: 'Ingénierie 360° AssurLeadCom',
-    h1: 'La pile technologique',
-    h1Highlight: 'derrière vos résultats au Maroc',
+    breadcrumbExpertise: 'Expertises 360°',
+    heroBadge: 'Ingénierie & Conseil 360° AssurLeadCom',
+    h1: '6 pôles d’expertise &',
+    h1Highlight: '26 spécialités digitales au Maroc',
     intro:
-      'Chaque site livré par AssurLeadCom en 10 à 14 jours ouvrés (selon formule) repose sur six briques d’ingénierie indépendantes : vitesse Core Web Vitals, SEO local Google Maps, tunnels WhatsApp, Canvas 2D léger, multilingue par URL et pilotage mesurable.',
+      'Création de site web, marketing digital & Ads, applications mobiles Flutter, CRM & automatisation IA, hébergement .ma sécurisé Loi 09-08 et design vidéo : chaque spécialité expliquée clairement avec une architecture 3D orientée résultats.',
     whatsappMsg:
-      'Bonjour AssurLeadCom, je souhaite découvrir votre pile technologique et demander un audit gratuit sous 48 h ouvrées.',
+      'Bonjour AssurLeadCom, je souhaite découvrir vos expertises et demander un audit gratuit sous 48 h ouvrées.',
     primaryCta: 'Audit gratuit sous 48 h ouvrées',
     callPrefix: 'Appeler',
     cardExploreLabel: 'Voir la fiche technique',
@@ -116,27 +116,27 @@ export const EXPERTISE_INDEX_COPY: Record<Locale, ExpertiseIndexCopy> = {
     relatedCasablancaLabel: 'Création de site web Casablanca',
     relatedMoroccoLabel: 'Création de site web Maroc',
     relatedPricingLabel: 'Prix création site web Maroc',
-    contactHeading: 'Parlons de votre architecture digitale',
+    contactHeading: 'Parlons de votre projet digital',
     contactSub:
-      'Recevez votre audit gratuit sous 48 h ouvrées avec plan d’action prioritaire pour votre ville et votre secteur.',
+      'Sélectionnez une spécialité ou décrivez votre besoin pour recevoir votre audit gratuit sous 48 h ouvrées directement par e-mail.',
   },
   ar: {
     seo: {
-      title: 'الخبرة التقنية لمواقع الدار البيضاء | AssurLeadCom',
+      title: 'خبرات الويب، الإعلانات، التطبيقات وCRM | AssurLeadCom',
       description:
-        'البنية التقنية لدى AssurLeadCom: تصميم مواقع الدار البيضاء السريعة، تأمين المغرب، السيو واستقطاب العملاء عبر واتساب.',
+        'تصميم مواقع، سيو وإعلانات، تطبيقات Flutter، أنظمة CRM والذكاء الاصطناعي، استضافة .ma وتصميم هوية بصرية في المغرب.',
       keywords:
-        'الخبرة التقنية المغرب, تصميم مواقع الدار البيضاء, تأمين المغرب, استقطاب العملاء',
+        'خبرات AssurLeadCom, تصميم مواقع المغرب, إعلانات جوجل السيو, تطبيقات Flutter, أنظمة CRM والذكاء الاصطناعي, استضافة .ma',
     },
     breadcrumbHome: 'الرئيسية',
-    breadcrumbExpertise: 'الخبرة والبنية التقنية',
-    heroBadge: 'هندسة 360° من AssurLeadCom',
-    h1: 'البنية التقنية',
-    h1Highlight: 'التي تدعم نتائج موقعك في المغرب',
+    breadcrumbExpertise: 'الخبرات والتخصصات 360°',
+    heroBadge: 'هندسة واستشارات 360° من AssurLeadCom',
+    h1: '6 أقطاب خبرة رقمية و',
+    h1Highlight: '26 تخصصاً عملياً في المغرب',
     intro:
-      'كل موقع تسلمه وكالة AssurLeadCom خلال 10 إلى 14 يوم عمل (حسب الباقة) يرتكز على ست ركائز تقنية مستقلة: أداء Core Web Vitals، السيو المحلي وخرائط جوجل، مسارات واتساب، Canvas 2D الخفيف، تعدد اللغات عبر الروابط، والتتبع الشهري.',
+      'تصميم المواقع، التسويق الرقمي والإعلانات، تطبيقات الهواتف، أنظمة CRM والذكاء الاصطناعي، الاستضافة وحماية 09-08، والتصميم والفيديو: اكتشف كل تخصص بشرح واضح وتصميم 3D موجه للنتائج.',
     whatsappMsg:
-      'مرحباً AssurLeadCom، أرغب في التعرف على بنيتكم التقنية وطلب تدقيق مجاني خلال 48 ساعة عمل.',
+      'مرحباً AssurLeadCom، أرغب في التعرف على خبراتكم وطلب تدقيق مجاني خلال 48 ساعة عمل.',
     primaryCta: 'تدقيق مجاني خلال 48 ساعة عمل',
     callPrefix: 'اتصل بنا',
     cardExploreLabel: 'استكشاف التخصص التقني',
@@ -144,27 +144,27 @@ export const EXPERTISE_INDEX_COPY: Record<Locale, ExpertiseIndexCopy> = {
     relatedCasablancaLabel: 'تصميم موقع ويب الدار البيضاء',
     relatedMoroccoLabel: 'تصميم موقع ويب المغرب',
     relatedPricingLabel: 'أسعار تصميم المواقع بالمغرب',
-    contactHeading: 'لنناقش البنية الرقمية لمشروعك',
+    contactHeading: 'لنناقش مشروعك الرقمي',
     contactSub:
-      'احصل على تدقيق مجاني خلال 48 ساعة عمل مع خطة أولويات مخصصة لمدينتك وقطاعك.',
+      'اختر التخصص المطلوب أو اشرح احتياجك للحصول على تدقيق مجاني خلال 48 ساعة عمل.',
   },
   en: {
     seo: {
-      title: 'Web Engineering, Insurance SEO & Leads | AssurLeadCom',
+      title: 'Web, Ads, Mobile, CRM, Cloud & Design | AssurLeadCom',
       description:
-        'AssurLeadCom technical stack powering website design Casablanca, insurance Morocco platforms, Core Web Vitals, and lead generation.',
+        'Web engineering, SEO & Ads, Flutter apps, custom CRM & AI, .ma hosting, Law 09-08 security and UI/UX design explained by AssurLeadCom.',
       keywords:
-        'web engineering Morocco, website design Casablanca, insurance Morocco, lead generation',
+        'AssurLeadCom expertise, Morocco web development, Google Ads SEO, Flutter mobile apps, custom CRM AI automation, .ma hosting, UI/UX design',
     },
     breadcrumbHome: 'Home',
-    breadcrumbExpertise: 'Technical Expertise',
-    heroBadge: 'AssurLeadCom 360° Engineering',
-    h1: 'The technology stack',
-    h1Highlight: 'powering your results in Morocco',
+    breadcrumbExpertise: '360° Expertise',
+    heroBadge: 'AssurLeadCom 360° Digital Engineering',
+    h1: '6 digital practice pillars &',
+    h1Highlight: '26 capabilities built for Morocco',
     intro:
-      'Every website delivered by AssurLeadCom in 10 to 14 business days (depending on plan) relies on six dedicated engineering layers: Core Web Vitals speed, Google Maps local SEO, WhatsApp routing, lightweight 2D Canvas, URL localization, and measurable tracking.',
+      'Web platforms, paid Ads & SEO, Flutter mobile apps, custom CRM & AI automation, .ma cloud hosting with Law 09-08 compliance, and brand/video design — every specialty clearly explained.',
     whatsappMsg:
-      'Hello AssurLeadCom, I would like to review your technology stack and request a free audit within 48 business hours.',
+      'Hello AssurLeadCom, I would like to review your capabilities and request a free audit within 48 business hours.',
     primaryCta: 'Free audit within 48 business hours',
     callPrefix: 'Call',
     cardExploreLabel: 'Explore technical brief',
@@ -172,9 +172,9 @@ export const EXPERTISE_INDEX_COPY: Record<Locale, ExpertiseIndexCopy> = {
     relatedCasablancaLabel: 'Casablanca Web Design',
     relatedMoroccoLabel: 'Morocco Web Design',
     relatedPricingLabel: 'Website Design Pricing Morocco',
-    contactHeading: 'Let’s review your technical architecture',
+    contactHeading: 'Let’s review your digital project',
     contactSub:
-      'Receive a free audit within 48 business hours tailored to your city and business sector.',
+      'Select any specialty or describe your goals to receive your free audit within 48 business hours.',
   },
 };
 

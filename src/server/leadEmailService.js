@@ -97,38 +97,57 @@ function formatLeadEmailContent(lead) {
 }
 
 async function sendViaSmtp(recipient, emailContent) {
-  const smtpPass = (process.env.SMTP_PASS || '').trim();
-  if (!smtpPass) return { attempted: false, sent: false };
+  const rawPass = (process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD || '').trim();
+  if (!rawPass) return { attempted: false, sent: false };
 
   const smtpHost = stripHeaderBreaks(process.env.SMTP_HOST || 'smtp.gmail.com');
-  const smtpPort = Number(process.env.SMTP_PORT || 465);
+  const compactPass = rawPass.replace(/\s+/g, '');
+  const smtpPass =
+    smtpHost.toLowerCase().includes('gmail') && compactPass.length === 16
+      ? compactPass
+      : rawPass;
+
+  const configuredPort = Number(process.env.SMTP_PORT || 465);
   const smtpUser = stripHeaderBreaks(process.env.SMTP_USER || recipient);
 
   if (!smtpUser) return { attempted: false, sent: false };
 
-  const transporter = nodemailer.createTransport({
-    host: smtpHost,
-    port: Number.isFinite(smtpPort) ? smtpPort : 465,
-    secure: smtpPort === 465,
-    auth: {
-      user: smtpUser,
-      pass: smtpPass,
-    },
-    connectionTimeout: 6000,
-    greetingTimeout: 6000,
-    socketTimeout: 8000,
-  });
+  const portsToTry = Number.isFinite(configuredPort)
+    ? [configuredPort, configuredPort === 465 ? 587 : 465]
+    : [465, 587];
 
-  await transporter.sendMail({
-    from: `"AssurLeadCom Formulaire" <${smtpUser}>`,
-    to: recipient,
-    ...(emailContent.replyTo ? { replyTo: emailContent.replyTo } : {}),
-    subject: emailContent.subject,
-    text: emailContent.text,
-    html: emailContent.html,
-  });
+  let lastError = null;
+  for (const port of portsToTry) {
+    try {
+      const transporter = nodemailer.createTransport({
+        host: smtpHost,
+        port,
+        secure: port === 465,
+        auth: {
+          user: smtpUser,
+          pass: smtpPass,
+        },
+        connectionTimeout: 5000,
+        greetingTimeout: 5000,
+        socketTimeout: 7000,
+      });
 
-  return { attempted: true, sent: true, provider: 'smtp' };
+      await transporter.sendMail({
+        from: `"AssurLeadCom Formulaire" <${smtpUser}>`,
+        to: recipient,
+        ...(emailContent.replyTo ? { replyTo: emailContent.replyTo } : {}),
+        subject: emailContent.subject,
+        text: emailContent.text,
+        html: emailContent.html,
+      });
+
+      return { attempted: true, sent: true, provider: 'smtp' };
+    } catch (err) {
+      lastError = err;
+    }
+  }
+
+  throw lastError || new Error('SMTP delivery failed');
 }
 
 async function sendViaResend(recipient, emailContent) {
@@ -140,7 +159,7 @@ async function sendViaResend(recipient, emailContent) {
   );
 
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 8000);
+  const timeoutId = setTimeout(() => controller.abort(), 5000);
 
   try {
     const response = await fetch('https://api.resend.com/emails', {
@@ -161,7 +180,12 @@ async function sendViaResend(recipient, emailContent) {
     });
 
     if (!response.ok) {
-      return { attempted: true, sent: false, provider: 'resend' };
+      return {
+        attempted: true,
+        sent: false,
+        provider: 'resend',
+        statusCode: response.status,
+      };
     }
     return { attempted: true, sent: true, provider: 'resend' };
   } finally {
@@ -171,7 +195,7 @@ async function sendViaResend(recipient, emailContent) {
 
 async function sendViaFormSubmit(recipient, emailContent, lead) {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 8000);
+  const timeoutId = setTimeout(() => controller.abort(), 3500);
 
   const safeName = stripHeaderBreaks(lead.name);
   const safePhone = stripHeaderBreaks(lead.phone);
@@ -219,6 +243,7 @@ async function sendViaFormSubmit(recipient, emailContent, lead) {
       sent: isSuccess,
       activationPending,
       provider: 'formsubmit',
+      statusCode: response.status,
     };
   } finally {
     clearTimeout(timeoutId);
@@ -228,15 +253,25 @@ async function sendViaFormSubmit(recipient, emailContent, lead) {
 export async function sendLeadEmail(lead) {
   const recipient = resolveNotificationRecipient();
   const emailContent = formatLeadEmailContent(lead);
+  const hasServerMailer = Boolean(
+    (process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD || '').trim() ||
+      (process.env.RESEND_API_KEY || '').trim()
+  );
 
-  if ((process.env.SMTP_PASS || '').trim()) {
+  if ((process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD || '').trim()) {
     try {
       const smtpResult = await sendViaSmtp(recipient, emailContent);
       if (smtpResult.sent) {
-        return { sent: true, provider: 'smtp', recipient, activationPending: false };
+        return {
+          sent: true,
+          provider: 'smtp',
+          recipient,
+          activationPending: false,
+          hasServerMailer,
+        };
       }
-    } catch {
-      // Fallback vers Resend / FormSubmit si configuré
+    } catch (err) {
+      console.warn('[leadEmailService] SMTP error code:', err?.code || err?.responseCode || 'unknown');
     }
   }
 
@@ -244,10 +279,19 @@ export async function sendLeadEmail(lead) {
     try {
       const resendResult = await sendViaResend(recipient, emailContent);
       if (resendResult.sent) {
-        return { sent: true, provider: 'resend', recipient, activationPending: false };
+        return {
+          sent: true,
+          provider: 'resend',
+          recipient,
+          activationPending: false,
+          hasServerMailer,
+        };
+      }
+      if (resendResult.statusCode) {
+        console.warn('[leadEmailService] Resend HTTP status:', resendResult.statusCode);
       }
     } catch {
-      // Fallback vers FormSubmit
+      console.warn('[leadEmailService] Resend request failed');
     }
   }
 
@@ -260,6 +304,7 @@ export async function sendLeadEmail(lead) {
           provider: 'formsubmit',
           recipient,
           activationPending: Boolean(fsResult.activationPending),
+          hasServerMailer,
         };
       }
     } catch {
@@ -267,5 +312,11 @@ export async function sendLeadEmail(lead) {
     }
   }
 
-  return { sent: false, provider: 'none', recipient, activationPending: false };
+  return {
+    sent: false,
+    provider: 'none',
+    recipient,
+    activationPending: false,
+    hasServerMailer,
+  };
 }
