@@ -19,7 +19,6 @@ type InvalidField = 'name' | 'phone' | 'company' | 'consent' | null;
 
 const DIRECT_EMAIL_RECIPIENT = 'achrafbdll@gmail.com';
 const FORMSUBMIT_AJAX_ENDPOINT = `https://formsubmit.co/ajax/${encodeURIComponent(DIRECT_EMAIL_RECIPIENT)}`;
-const FORMSUBMIT_DIRECT_ENDPOINT = `https://formsubmit.co/${encodeURIComponent(DIRECT_EMAIL_RECIPIENT)}`;
 
 const FORM_COPY = {
   fr: {
@@ -29,6 +28,8 @@ const FORM_COPY = {
       'Merci d’indiquer votre ville et le nom de votre entreprise.',
     consentError:
       'Veuillez cocher la case d’acceptation conforme à la loi 09-08 avant l’envoi.',
+    deliveryError:
+      'L’envoi automatique par e-mail n’a pas pu être confirmé pour le moment. Merci de réessayer dans un instant ou de nous écrire directement sur WhatsApp.',
     successTitle: 'Demande d’audit envoyée',
     successEmailDeliveredBody:
       'Votre demande a bien été transmise par e-mail pour traitement sous 48 h ouvrées. Pour une réponse immédiate, ouvrez la discussion WhatsApp :',
@@ -59,6 +60,8 @@ const FORM_COPY = {
     companyError: 'يرجى تحديد المدينة واسم النشاط أو الشركة.',
     consentError:
       'يرجى تحديد خانة الموافقة على معالجة بياناتك وفق القانون 09-08 قبل الإرسال.',
+    deliveryError:
+      'تعذر تأكيد الإرسال التلقائي عبر البريد الإلكتروني حالياً. يرجى المحاولة مجدداً أو التواصل عبر واتساب.',
     successTitle: 'تم إرسال طلب التدقيق المجاني',
     successEmailDeliveredBody:
       'تم إرسال طلبك بنجاح عبر البريد الإلكتروني للمعالجة خلال 48 ساعة عمل. وللرد الفوري، افتح محادثة واتساب:',
@@ -89,6 +92,8 @@ const FORM_COPY = {
     companyError: 'Please enter your city and company name.',
     consentError:
       'Please check the Law 09-08 privacy consent box before sending.',
+    deliveryError:
+      'Automatic email confirmation could not be verified right now. Please try again or reach us directly on WhatsApp.',
     successTitle: 'Free Audit Request Sent',
     successEmailDeliveredBody:
       'Your request has been sent by email for review within 48 business hours. For immediate discussion, open WhatsApp below:',
@@ -230,6 +235,7 @@ export function LeadForm({
 
     let sent = false;
     let pendingActivation = false;
+    let webhookDelivered = false;
 
     try {
       const response = await fetchWithTimeout(
@@ -248,16 +254,17 @@ export function LeadForm({
             honeypot,
           }),
         },
-        4500
+        3800
       );
       const data = await response.json().catch(() => null);
       sent = Boolean(response.ok && data?.emailSent);
+      webhookDelivered = Boolean(response.ok && data?.webhookSent);
       pendingActivation = Boolean(data?.activationPending);
     } catch {
       sent = false;
     }
 
-    // Relais direct navigateur dès que le serveur n'a pas confirmé l'envoi d'e-mail
+    // Relais officiel FormSubmit /ajax/ en JSON dès que le serveur n'a pas confirmé l'e-mail
     if (!sent && !honeypot.trim()) {
       const resolvedGoal =
         cleanGoal || 'Demande d’audit gratuit sous 48 h ouvrées';
@@ -277,21 +284,41 @@ export function LeadForm({
       const formFields: Record<string, string> = {
         name: cleanName,
         phone: cleanPhone,
-        company_city: cleanCompany,
+        company: cleanCompany,
         goal: resolvedGoal,
-        source_page: sourceUrl,
+        page: sourceUrl,
         message: fullMessage,
         _subject: subjectLine,
-        _template: 'table',
         _captcha: 'false',
       };
 
-      try {
-        const formData = new FormData();
-        Object.entries(formFields).forEach(([key, val]) => {
-          formData.append(key, val);
-        });
+      const tryAjaxJson = async () => {
+        const fsRes = await fetchWithTimeout(
+          FORMSUBMIT_AJAX_ENDPOINT,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify(formFields),
+          },
+          10000
+        );
+        const fsData = await fsRes.json().catch(() => null);
+        const fsMsg = String(fsData?.message || '').toLowerCase();
+        const fsPending =
+          fsMsg.includes('activat') || fsMsg.includes('confirm');
+        if (
+          fsRes.ok &&
+          (fsData?.success === true || fsData?.success === 'true' || fsPending)
+        ) {
+          sent = true;
+          pendingActivation = fsPending;
+        }
+      };
 
+      const tryAjaxUrlEncoded = async () => {
         const fsRes = await fetchWithTimeout(
           FORMSUBMIT_AJAX_ENDPOINT,
           {
@@ -299,7 +326,7 @@ export function LeadForm({
             headers: {
               Accept: 'application/json',
             },
-            body: formData,
+            body: new URLSearchParams(formFields),
           },
           9000
         );
@@ -314,27 +341,27 @@ export function LeadForm({
           sent = true;
           pendingActivation = fsPending;
         }
+      };
+
+      try {
+        await tryAjaxJson();
       } catch {
         sent = false;
       }
 
       if (!sent) {
         try {
-          const urlParams = new URLSearchParams(formFields);
-          await fetchWithTimeout(
-            FORMSUBMIT_DIRECT_ENDPOINT,
-            {
-              method: 'POST',
-              mode: 'no-cors',
-              body: urlParams,
-            },
-            6000
-          );
-          sent = true;
+          await tryAjaxUrlEncoded();
         } catch {
           sent = false;
         }
       }
+    }
+
+    if (!sent && !webhookDelivered && !honeypot.trim()) {
+      setSubmitting(false);
+      setError(t.deliveryError);
+      return;
     }
 
     setEmailDelivered(sent);
