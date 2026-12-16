@@ -38,6 +38,8 @@ import {
   getServiceLandingCopy,
   type ServiceLandingSlug,
 } from '../data/serviceLandingContent';
+import { CASABLANCA_PAGE_CONTENT } from '../data/casablancaPageContent';
+import { CasablancaLandingSections } from '../components/blocks/CasablancaLandingSections';
 import type { RouteMetaEntry } from '../types/seo';
 
 interface ServiceLandingPageProps {
@@ -101,6 +103,8 @@ export function ServiceLandingPage({
   locale = 'fr',
 }: ServiceLandingPageProps) {
   const copy = getServiceLandingCopy(slug, locale);
+  const isCasablanca = slug === 'creation-site-web-casablanca';
+  const casablancaCopy = isCasablanca ? CASABLANCA_PAGE_CONTENT[locale] : null;
   const localizedMeta = getRouteMetaLocalized(meta, locale);
   const homeCopy = HOME_CONTENT[locale];
   const offerTiers = getOfferTiers(locale);
@@ -110,14 +114,26 @@ export function ServiceLandingPage({
   const canonicalPath = localizedMeta.path;
   const breadcrumbs = [
     { label: ui.homeLabel, to: homePath },
-    { label: copy.breadcrumbLabel },
+    {
+      label: casablancaCopy
+        ? casablancaCopy.breadcrumbLabel
+        : copy.breadcrumbLabel,
+    },
   ];
+
+  const activeFaqItems = casablancaCopy ? casablancaCopy.faqItems : copy.faq.items;
+  const activeServiceName = casablancaCopy
+    ? `${casablancaCopy.h1} — ${casablancaCopy.h1Highlight}`
+    : `${copy.h1} ${copy.h1Highlight}`;
+  const activeWhatsapp = casablancaCopy
+    ? casablancaCopy.whatsappMsg
+    : copy.whatsappMsg;
 
   return (
     <SiteLayout
       locale={locale}
       pageSlug={canonicalPath}
-      whatsappText={copy.whatsappMsg}
+      whatsappText={activeWhatsapp}
       breadcrumbs={breadcrumbs}
     >
       <SeoHead
@@ -134,22 +150,30 @@ export function ServiceLandingPage({
           buildOrganizationSchema(),
           buildLocalBusinessSchema(copy.areaServed),
           buildServiceSchema({
-            name: `${copy.h1} ${copy.h1Highlight}`,
+            name: activeServiceName,
             description: localizedMeta.description,
             urlPath: canonicalPath,
             locale,
             areaServed: copy.areaServed,
             keywords: localizedMeta.keywords,
           }),
-          buildFaqSchema(copy.faq.items),
+          buildFaqSchema(activeFaqItems),
         ]}
       />
 
-      {/* 1. Hero Section */}
-      <section className="hero alc-hero-static-bg alc-subpage-hero">
-        <div className="hero-canvas" aria-hidden="true">
-          <FibonacciWave3DCanvas subtle />
-        </div>
+      {casablancaCopy ? (
+        <CasablancaLandingSections
+          copy={casablancaCopy}
+          locale={locale}
+          canonicalPath={canonicalPath}
+        />
+      ) : (
+        <>
+          {/* 1. Hero Section */}
+          <section className="hero alc-hero-static-bg alc-subpage-hero">
+            <div className="hero-canvas" aria-hidden="true">
+              <FibonacciWave3DCanvas subtle />
+            </div>
 
         <div className="container hero-grid">
           <div className="hero-content">
@@ -448,6 +472,8 @@ export function ServiceLandingPage({
           </div>
         </div>
       </section>
+        </>
+      )}
     </SiteLayout>
   );
 }

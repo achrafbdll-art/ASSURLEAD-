@@ -3920,5 +3920,323 @@ body.theme-light .alc-3d-card-action {
   }
 }
 
+/* ==========================================================================
+   PAGE CRÉATION SITE WEB CASABLANCA — SECTIONS DÉTAILLÉES
+   ========================================================================== */
+.alc-casa-three-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.alc-casa-two-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.alc-casa-card,
+.alc-casa-type-card,
+.alc-casa-editorial-panel,
+.alc-casa-reasons-box,
+.alc-casa-banner {
+  border-radius: 16px;
+  border: 1px solid rgba(45, 212, 191, 0.2);
+  background: linear-gradient(160deg, rgba(9, 19, 46, 0.9) 0%, rgba(4, 9, 24, 0.96) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 16px 34px -14px rgba(1, 4, 14, 0.85);
+}
+
+.alc-casa-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 22px;
+}
+
+.alc-casa-card h2,
+.alc-casa-card h3,
+.alc-casa-card h4 {
+  color: var(--white);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.alc-casa-card h3,
+.alc-casa-card h4 {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.alc-casa-card p {
+  color: var(--zinc-300);
+  font-size: 14.5px;
+  line-height: 1.65;
+  margin: 0;
+  flex: 1 1 auto;
+}
+
+.alc-casa-card-cta {
+  align-self: flex-start;
+  margin-top: 6px;
+}
+
+.alc-casa-banner {
+  margin-top: 28px;
+  padding: 28px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-color: rgba(0, 255, 65, 0.28);
+  background:
+    radial-gradient(ellipse 65% 85% at 0% 50%, rgba(0, 255, 65, 0.08), transparent 60%),
+    linear-gradient(160deg, rgba(10, 22, 52, 0.94) 0%, rgba(4, 10, 26, 0.98) 100%);
+}
+
+.alc-casa-banner-copy {
+  flex: 1 1 auto;
+}
+
+.alc-casa-banner-copy h3 {
+  color: var(--white);
+  font-size: clamp(20px, 2.2vw, 25px);
+  font-weight: 800;
+  margin: 10px 0 8px;
+}
+
+.alc-casa-banner-copy p {
+  color: var(--zinc-300);
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin: 0 0 8px;
+}
+
+.alc-casa-banner-sub {
+  color: var(--brand-neon) !important;
+  font-weight: 700;
+}
+
+.alc-casa-banner-actions {
+  flex-shrink: 0;
+}
+
+.alc-casa-editorial-panel {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.alc-casa-editorial-panel p {
+  color: var(--zinc-200);
+  font-size: 15.5px;
+  line-height: 1.72;
+  margin: 0;
+}
+
+.alc-casa-type-card {
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.alc-casa-type-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.alc-casa-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fib-teal);
+  margin-bottom: 4px;
+}
+
+.alc-casa-type-head h3 {
+  color: var(--white);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.alc-casa-type-desc {
+  color: var(--zinc-300);
+  font-size: 14.5px;
+  line-height: 1.62;
+  margin: 0;
+}
+
+.alc-casa-bullet-list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.alc-casa-bullet-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--zinc-200);
+  font-size: 13.8px;
+  line-height: 1.45;
+}
+
+.alc-casa-bullet-list svg {
+  color: var(--brand-neon);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.alc-casa-refonte-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.alc-casa-refonte-copy h2 {
+  color: var(--white);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800;
+  margin: 12px 0 14px;
+  line-height: 1.22;
+}
+
+.alc-casa-refonte-copy p {
+  color: var(--zinc-300);
+  font-size: 15px;
+  line-height: 1.68;
+  margin: 0 0 14px;
+}
+
+.alc-casa-reasons-box {
+  padding: 26px 24px;
+}
+
+.alc-casa-reasons-box h3 {
+  color: var(--white);
+  font-size: 19px;
+  font-weight: 800;
+  margin: 0 0 16px;
+}
+
+.alc-casa-reasons-box .alc-casa-bullet-list {
+  grid-template-columns: 1fr;
+}
+
+.alc-casa-complementary-wrap {
+  margin-top: 34px;
+}
+
+.alc-casa-complementary-title {
+  color: var(--white);
+  font-size: 21px;
+  font-weight: 800;
+  text-align: center;
+  margin: 0 0 20px;
+}
+
+.alc-casa-signature-bar {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(45, 212, 191, 0.18);
+  text-align: center;
+}
+
+.alc-casa-signature-tagline {
+  color: var(--brand-neon);
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+
+body.theme-light .alc-casa-card,
+body.theme-light .alc-casa-type-card,
+body.theme-light .alc-casa-editorial-panel,
+body.theme-light .alc-casa-reasons-box,
+body.theme-light .alc-casa-banner {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 14px 30px -14px rgba(15, 23, 42, 0.1);
+}
+
+body.theme-light .alc-casa-card h2,
+body.theme-light .alc-casa-card h3,
+body.theme-light .alc-casa-card h4,
+body.theme-light .alc-casa-type-head h3,
+body.theme-light .alc-casa-banner-copy h3,
+body.theme-light .alc-casa-refonte-copy h2,
+body.theme-light .alc-casa-reasons-box h3,
+body.theme-light .alc-casa-complementary-title {
+  color: #0f172a;
+}
+
+body.theme-light .alc-casa-card p,
+body.theme-light .alc-casa-type-desc,
+body.theme-light .alc-casa-editorial-panel p,
+body.theme-light .alc-casa-banner-copy p,
+body.theme-light .alc-casa-refonte-copy p,
+body.theme-light .alc-casa-bullet-list li {
+  color: #334155;
+}
+
+@media (max-width: 980px) {
+  .alc-casa-three-grid,
+  .alc-casa-refonte-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .alc-casa-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 680px) {
+  .alc-casa-three-grid,
+  .alc-casa-two-grid,
+  .alc-casa-refonte-grid,
+  .alc-casa-bullet-list {
+    grid-template-columns: 1fr;
+  }
+
+  .alc-casa-card,
+  .alc-casa-type-card,
+  .alc-casa-editorial-panel,
+  .alc-casa-reasons-box,
+  .alc-casa-banner {
+    padding: 20px 16px;
+  }
+}
+
+html[dir="rtl"] .alc-casa-card,
+html[dir="rtl"] .alc-casa-type-card,
+html[dir="rtl"] .alc-casa-editorial-panel,
+html[dir="rtl"] .alc-casa-reasons-box,
+html[dir="rtl"] .alc-casa-banner-copy,
+html[dir="rtl"] .alc-casa-refonte-copy {
+  text-align: right;
+}
+
+html[dir="rtl"] .alc-casa-card-cta svg,
+html[dir="rtl"] .alc-casa-banner-actions svg,
+html[dir="rtl"] .alc-casa-refonte-copy .btn svg {
+  transform: scaleX(-1);
+}
+
+
 
 
