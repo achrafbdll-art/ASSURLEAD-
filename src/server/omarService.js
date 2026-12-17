@@ -96,7 +96,7 @@ export function getLocalOmarResponse(userMessage, lang = 'fr') {
         { label: "🟢 Lancer mon projet sur WhatsApp (+212 707 573 162)", type: "whatsapp", url: "https://wa.me/212707573162?text=Bonjour%20Omar%2C%20je%20souhaite%20un%20devis%20personnalis%C3%A9%20pour%20mon%20site%20web" },
         { label: "⚡ Réserver mon Audit SEO Gratuit (15 min)", type: "modal" },
         { label: "📞 Appeler Omar directement", type: "call", url: "tel:+212707573162" },
-        { label: "📊 Voir nos réalisations en ligne", type: "link", url: "/realisations.html" }
+        { label: "📊 Voir nos réalisations en ligne", type: "link", url: "/realisations" }
       ]
     };
   }
@@ -131,7 +131,7 @@ export function getLocalOmarResponse(userMessage, lang = 'fr') {
       actions: [
         { label: "⚡ Réserver mon Audit SEO Gratuit (15 min)", type: "modal" },
         { label: "🟢 Analyser mon positionnement sur WhatsApp", type: "whatsapp", url: "https://wa.me/212707573162?text=Bonjour%20Omar%2C%20je%20souhaite%20analyser%20la%20visibilit%C3%A9%20Google%20de%20mon%20entreprise" },
-        { label: "📈 Voir notre méthode SEO détaillée", type: "link", url: "/referencement-seo-casablanca.html" }
+        { label: "📈 Voir notre méthode SEO détaillée", type: "link", url: "/referencement-seo-casablanca" }
       ]
     };
   }
@@ -205,7 +205,7 @@ export function getLocalOmarResponse(userMessage, lang = 'fr') {
       { label: "🟢 Échanger avec Omar sur WhatsApp (+212 707 573 162)", type: "whatsapp", url: `https://wa.me/212707573162?text=Bonjour%20Omar%2C%20j'ai%20une%20question%20concernant%20mon%20projet%20:%20${encodeURIComponent(userMessage.slice(0, 80))}` },
       { label: "⚡ Réserver mon Audit Gratuit de 15 min", type: "modal" },
       { label: "📞 Appeler Omar directement", type: "call", url: "tel:+212707573162" },
-      { label: "📂 Découvrir nos réalisations en ligne", type: "link", url: "/realisations.html" }
+      { label: "📂 Découvrir nos réalisations en ligne", type: "link", url: "/realisations" }
     ]
   };
 }
@@ -292,7 +292,7 @@ export async function handleOmarChat({ message, history = [], lang = 'fr' }) {
           actions.push({
             label: "📂 Voir nos réalisations en ligne",
             type: "link",
-            url: "/realisations.html"
+            url: "/realisations"
           });
         }
 

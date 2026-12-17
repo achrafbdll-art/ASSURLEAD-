@@ -254,7 +254,7 @@ export function LeadForm({
             honeypot,
           }),
         },
-        3800
+        9000
       );
       const data = await response.json().catch(() => null);
       sent = Boolean(response.ok && data?.emailSent);
@@ -268,17 +268,15 @@ export function LeadForm({
     if (!sent && !honeypot.trim()) {
       const resolvedGoal =
         cleanGoal || 'Demande d’audit gratuit sous 48 h ouvrées';
-      const sourceUrl = `https://www.assurleadcom.com${pageSlug} (${locale.toUpperCase()})`;
+      const sourceLabel = `${pageSlug} (${locale.toUpperCase()})`;
       const subjectLine = `[Nouveau Lead AssurLeadCom] ${cleanName} - ${cleanPhone} (${cleanCompany})`;
       const fullMessage = [
-        'Nouveau prospect depuis le formulaire AssurLeadCom',
-        '--------------------------------------------------',
-        `Nom complet          : ${cleanName}`,
+        'Nouveau prospect AssurLeadCom',
+        `Nom complet : ${cleanName}`,
         `Téléphone / WhatsApp : ${cleanPhone}`,
-        `Ville & Entreprise   : ${cleanCompany}`,
-        `Besoin / Projet      : ${resolvedGoal}`,
-        `Page source          : ${sourceUrl}`,
-        'Consentement 09-08   : Accepté',
+        `Ville & Entreprise : ${cleanCompany}`,
+        `Besoin / Projet : ${resolvedGoal}`,
+        `Page source : ${sourceLabel}`,
       ].join('\n');
 
       const formFields: Record<string, string> = {
@@ -286,7 +284,7 @@ export function LeadForm({
         phone: cleanPhone,
         company: cleanCompany,
         goal: resolvedGoal,
-        page: sourceUrl,
+        page: sourceLabel,
         message: fullMessage,
         _subject: subjectLine,
         _captcha: 'false',
@@ -551,9 +549,26 @@ export function LeadForm({
         </label>
 
         {error && (
-          <p id="alc-form-error" className="alc-form-error" role="alert">
-            {error}
-          </p>
+          <div id="alc-form-error" className="alc-form-error" role="alert">
+            <p>{error}</p>
+            {error === t.deliveryError && (
+              <a
+                href={buildWhatsAppHref(whatsappSummary)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline full-width alc-form-error-wa"
+                onClick={() =>
+                  trackEvent('click_whatsapp', {
+                    page: pageSlug,
+                    placement: 'form_delivery_fallback',
+                  })
+                }
+              >
+                <MessageCircle size={16} aria-hidden="true" />
+                <span>{t.sendWaNow}</span>
+              </a>
+            )}
+          </div>
         )}
 
         <button

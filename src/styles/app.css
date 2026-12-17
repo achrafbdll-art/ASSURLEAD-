@@ -4237,6 +4237,10 @@ html[dir="rtl"] .alc-casa-refonte-copy .btn svg {
   transform: scaleX(-1);
 }
 
+.alc-form-error-wa {
+  margin-top: 10px;
+}
+
 
 
 

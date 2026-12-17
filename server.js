@@ -192,7 +192,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  if (decodedPath === '/api/leads') {
+  if (decodedPath === '/api/leads' || decodedPath === '/api/leads/') {
     if (req.method !== 'POST') {
       res.setHeader('Allow', 'POST');
       return sendJson(res, 405, { ok: false, error: 'Method not allowed' });

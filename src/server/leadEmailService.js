@@ -104,53 +104,63 @@ function cleanEnvSecret(rawValue) {
 }
 
 async function sendViaSmtp(recipient, emailContent) {
-  const rawPass = cleanEnvSecret(process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD);
-  if (!rawPass) return { attempted: false, sent: false };
+  const secretCandidates = [
+    cleanEnvSecret(process.env.SMTP_PASS),
+    cleanEnvSecret(process.env.GMAIL_APP_PASSWORD),
+  ].filter((val, idx, arr) => Boolean(val) && arr.indexOf(val) === idx);
 
-  const smtpHost = stripHeaderBreaks(cleanEnvSecret(process.env.SMTP_HOST) || 'smtp.gmail.com');
-  const compactPass = rawPass.replace(/\s+/g, '');
-  const smtpPass =
-    smtpHost.toLowerCase().includes('gmail') && compactPass.length === 16
-      ? compactPass
-      : rawPass;
+  if (secretCandidates.length === 0) return { attempted: false, sent: false };
 
+  const rawHost = stripHeaderBreaks(
+    cleanEnvSecret(process.env.SMTP_HOST) || 'smtp.gmail.com'
+  );
+  const smtpHost = /^(gmail|gmail\.com)$/i.test(rawHost)
+    ? 'smtp.gmail.com'
+    : rawHost;
   const configuredPort = Number(cleanEnvSecret(process.env.SMTP_PORT) || 465);
-  const smtpUser = stripHeaderBreaks(cleanEnvSecret(process.env.SMTP_USER) || recipient);
-
-  if (!smtpUser) return { attempted: false, sent: false };
+  const rawUser = stripHeaderBreaks(cleanEnvSecret(process.env.SMTP_USER));
+  const smtpUser = EMAIL_REGEX.test(rawUser) ? rawUser : recipient;
 
   const portsToTry = Number.isFinite(configuredPort)
     ? [configuredPort, configuredPort === 465 ? 587 : 465]
     : [465, 587];
 
   let lastError = null;
-  for (const port of portsToTry) {
-    try {
-      const transporter = nodemailer.createTransport({
-        host: smtpHost,
-        port,
-        secure: port === 465,
-        auth: {
-          user: smtpUser,
-          pass: smtpPass,
-        },
-        connectionTimeout: 5000,
-        greetingTimeout: 5000,
-        socketTimeout: 7000,
-      });
+  for (const rawPass of secretCandidates) {
+    const compactPass = rawPass.replace(/\s+/g, '');
+    const smtpPass =
+      smtpHost.toLowerCase().includes('gmail') && compactPass.length === 16
+        ? compactPass
+        : rawPass;
 
-      await transporter.sendMail({
-        from: `"AssurLeadCom Formulaire" <${smtpUser}>`,
-        to: recipient,
-        ...(emailContent.replyTo ? { replyTo: emailContent.replyTo } : {}),
-        subject: emailContent.subject,
-        text: emailContent.text,
-        html: emailContent.html,
-      });
+    for (const port of portsToTry) {
+      try {
+        const transporter = nodemailer.createTransport({
+          host: smtpHost,
+          port,
+          secure: port === 465,
+          auth: {
+            user: smtpUser,
+            pass: smtpPass,
+          },
+          connectionTimeout: 5000,
+          greetingTimeout: 5000,
+          socketTimeout: 7000,
+        });
 
-      return { attempted: true, sent: true, provider: 'smtp' };
-    } catch (err) {
-      lastError = err;
+        await transporter.sendMail({
+          from: `"AssurLeadCom Formulaire" <${smtpUser}>`,
+          to: recipient,
+          ...(emailContent.replyTo ? { replyTo: emailContent.replyTo } : {}),
+          subject: emailContent.subject,
+          text: emailContent.text,
+          html: emailContent.html,
+        });
+
+        return { attempted: true, sent: true, provider: 'smtp' };
+      } catch (err) {
+        lastError = err;
+      }
     }
   }
 
@@ -213,6 +223,44 @@ async function sendViaResend(recipient, emailContent) {
   };
 }
 
+async function sendViaWeb3Forms(emailContent, lead) {
+  const accessKey = cleanEnvSecret(process.env.WEB3FORMS_ACCESS_KEY);
+  if (!accessKey) return { attempted: false, sent: false };
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+  try {
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        access_key: accessKey,
+        subject: emailContent.subject,
+        from_name: 'AssurLeadCom Formulaire',
+        name: stripHeaderBreaks(lead.name),
+        phone: stripHeaderBreaks(lead.phone),
+        company: stripHeaderBreaks(lead.companyCity),
+        page: stripHeaderBreaks(lead.page || '/'),
+        message: emailContent.text,
+      }),
+      signal: controller.signal,
+    });
+
+    const data = await response.json().catch(() => null);
+    return {
+      attempted: true,
+      sent: Boolean(response.ok && data?.success),
+      provider: 'web3forms',
+    };
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
 async function sendViaFormSubmit(recipient, emailContent, lead) {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 900);
@@ -241,8 +289,14 @@ async function sendViaFormSubmit(recipient, emailContent, lead) {
         phone: safePhone,
         company: safeCompanyCity,
         goal: cleanGoal,
-        page: `https://www.assurleadcom.com${safePage} (${safeLocale})`,
-        message: emailContent.text,
+        page: `${safePage} (${safeLocale})`,
+        message: [
+          `Nom complet : ${safeName}`,
+          `Téléphone / WhatsApp : ${safePhone}`,
+          `Ville & Entreprise : ${safeCompanyCity}`,
+          `Besoin / Projet : ${cleanGoal}`,
+          `Page source : ${safePage} (${safeLocale})`,
+        ].join('\n'),
         ...(emailContent.replyTo ? { email: emailContent.replyTo } : {}),
         _subject: emailContent.subject,
         _captcha: 'false',
@@ -294,6 +348,17 @@ export async function sendLeadEmail(lead) {
       }
     } catch {
       console.warn('[leadEmailService] Resend delivery failed');
+    }
+  }
+
+  if (cleanEnvSecret(process.env.WEB3FORMS_ACCESS_KEY)) {
+    try {
+      const w3fResult = await sendViaWeb3Forms(emailContent, lead);
+      if (w3fResult.sent) {
+        return { sent: true, provider: 'web3forms', recipient, activationPending: false };
+      }
+    } catch {
+      console.warn('[leadEmailService] Web3Forms delivery failed');
     }
   }
 
