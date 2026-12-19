@@ -1,18 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Accessibility,
   ArrowRight,
-  BarChart3,
   CheckCircle2,
   Compass,
   Gauge,
-  Layers,
   MapPin,
   MessageCircle,
   Phone,
   Send,
-  Zap,
 } from 'lucide-react';
 import { SiteLayout } from '../components/layout/SiteLayout';
 import { SeoHead } from '../components/seo/SeoHead';
@@ -36,7 +32,6 @@ import {
   EXPERTISE_INDEX_COPY,
   EXPERTISE_PAGES,
   EXPERTISE_SLUG_ORDER,
-  type ExpertisePageCopy,
 } from '../data/expertiseContent';
 import { EXPERTISE_CATALOG } from '../data/expertiseCatalog';
 import { HOME_CONTENT } from '../data/homeContent';
@@ -56,15 +51,6 @@ function MethodStepIcon({
   if (icon === 'gauge') return <Gauge size={13} aria-hidden="true" />;
   if (icon === 'mappin') return <MapPin size={13} aria-hidden="true" />;
   return <CheckCircle2 size={13} aria-hidden="true" />;
-}
-
-function CardIcon({ icon }: { icon: ExpertisePageCopy['icon'] }) {
-  if (icon === 'bolt') return <Zap size={20} aria-hidden="true" />;
-  if (icon === 'map') return <MapPin size={20} aria-hidden="true" />;
-  if (icon === 'whatsapp') return <MessageCircle size={20} aria-hidden="true" />;
-  if (icon === 'canvas') return <Layers size={20} aria-hidden="true" />;
-  if (icon === 'access') return <Accessibility size={20} aria-hidden="true" />;
-  return <BarChart3 size={20} aria-hidden="true" />;
 }
 
 export function ExpertiseIndexPage({ locale = 'fr' }: ExpertiseIndexPageProps) {
@@ -316,42 +302,6 @@ export function ExpertiseIndexPage({ locale = 'fr' }: ExpertiseIndexPageProps) {
               </article>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* 3. Socle Technique : Les 6 Fiches d'Ingénierie Détaillées */}
-      <section className="difference-section">
-        <div className="container">
-          <div className="section-header text-center">
-            <span className="badge">{catalog.stackSectionKicker}</span>
-            <h2>{catalog.stackSectionTitle}</h2>
-            <p>{catalog.stackSectionSubtitle}</p>
-          </div>
-
-          <div className="alc-expertise-grid-6">
-            {EXPERTISE_SLUG_ORDER.map((slug) => {
-              const item = EXPERTISE_PAGES[locale][slug];
-              return (
-                <Link
-                  key={slug}
-                  to={getLocalizedPath(item.frPath, locale)}
-                  className="me-tech-card alc-tech-card-link"
-                >
-                  <div className="me-tech-card-head">
-                    <span className="me-tech-num">{item.num}</span>
-                    <CardIcon icon={item.icon} />
-                  </div>
-                  <h3>{item.breadcrumbLabel}</h3>
-                  <p>{item.seo.description}</p>
-                  <span className="alc-tech-card-cta">
-                    <span>{c.cardExploreLabel}</span>
-                    <ArrowRight size={13} aria-hidden="true" />
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-
           <div className="alc-siblings-panel">
             <h3>{c.relatedHeading}</h3>
             <div className="alc-sibling-links">
@@ -378,7 +328,7 @@ export function ExpertiseIndexPage({ locale = 'fr' }: ExpertiseIndexPageProps) {
         </div>
       </section>
 
-      {/* 4. Déploiement Pragmatique en 4 Étapes + Diagramme Dynamique */}
+      {/* 3. Déploiement Pragmatique en 4 Étapes + Diagramme Dynamique */}
       <section id="methode" className="methode-section">
         <div className="sage-arcs-bg sage-arcs-methode" aria-hidden="true">
           <svg

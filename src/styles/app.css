@@ -666,6 +666,12 @@ html[dir="rtl"] .alc-siblings-panel {
   }
 }
 
+.alc-tech-grid-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
 .alc-siblings-panel {
   margin-top: 32px;
   padding: 24px 26px;

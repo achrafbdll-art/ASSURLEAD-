@@ -1,8 +1,7 @@
-import { Fragment, useRef, useState } from 'react';
+import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Accessibility,
-  ArrowLeft,
   ArrowRight,
   Award,
   BarChart3,
@@ -88,90 +87,6 @@ function TechCardIcon({ icon }: { icon: TechStackCardItem['icon'] }) {
 export function HomePage({ locale = 'fr' }: HomePageProps) {
   const c = HOME_CONTENT[locale];
   const offerTiers = getOfferTiers(locale);
-
-  const [carouselIndex, setCarouselIndex] = useState(0);
-  const [isDraggingCarousel, setIsDraggingCarousel] = useState(false);
-  const carouselViewportRef = useRef<HTMLDivElement | null>(null);
-  const dragStateRef = useRef({
-    active: false,
-    startX: 0,
-    startScrollLeft: 0,
-    moved: false,
-  });
-
-  const cardCount = c.techShowcase.cards.length;
-  const scrollRafRef = useRef<number | null>(null);
-  const isRtl = locale === 'ar';
-
-  const handleCarouselScroll = () => {
-    if (scrollRafRef.current !== null) return;
-    scrollRafRef.current = window.requestAnimationFrame(() => {
-      scrollRafRef.current = null;
-      const viewport = carouselViewportRef.current;
-      if (!viewport) return;
-      const track = viewport.firstElementChild as HTMLElement | null;
-      if (!track || track.children.length === 0) return;
-
-      const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-      if (maxScroll <= 2) {
-        setCarouselIndex(0);
-        return;
-      }
-
-      const currentAbsScroll = Math.abs(viewport.scrollLeft);
-      if (currentAbsScroll >= maxScroll - 8) {
-        setCarouselIndex(track.children.length - 1);
-        return;
-      }
-
-      const vpRect = viewport.getBoundingClientRect();
-      const vpEdge = isRtl ? vpRect.right : vpRect.left;
-      let closestIdx = 0;
-      let minDist = Number.POSITIVE_INFINITY;
-      for (let i = 0; i < track.children.length; i++) {
-        const card = track.children[i] as HTMLElement;
-        const rect = card.getBoundingClientRect();
-        const cardEdge = isRtl ? rect.right : rect.left;
-        const dist = Math.abs(cardEdge - vpEdge);
-        if (dist < minDist) {
-          minDist = dist;
-          closestIdx = i;
-        }
-      }
-      setCarouselIndex((prev) => (prev === closestIdx ? prev : closestIdx));
-    });
-  };
-
-  const scrollToCard = (nextIdx: number) => {
-    const clamped = Math.max(0, Math.min(cardCount - 1, nextIdx));
-    setCarouselIndex(clamped);
-    const viewport = carouselViewportRef.current;
-    if (!viewport) return;
-    const track = viewport.firstElementChild as HTMLElement | null;
-    const targetCard = track?.children[clamped] as HTMLElement | undefined;
-    if (!targetCard) return;
-
-    const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-    const vpRect = viewport.getBoundingClientRect();
-    const cardRect = targetCard.getBoundingClientRect();
-    const delta = isRtl
-      ? cardRect.right - vpRect.right
-      : cardRect.left - vpRect.left;
-    const targetLeft = viewport.scrollLeft + delta;
-
-    if (clamped >= cardCount - 1) {
-      viewport.scrollTo({
-        left: isRtl ? -maxScroll : maxScroll,
-        behavior: 'smooth',
-      });
-      return;
-    }
-
-    viewport.scrollTo({
-      left: targetLeft,
-      behavior: 'smooth',
-    });
-  };
 
   return (
     <SiteLayout
@@ -477,8 +392,8 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
         </div>
       </section>
 
-      {/* 5. Technologies Déployées & Pile 360° */}
-      <section id="tech-showcase" className="me-tech-section">
+      {/* 5. Socle Technique Garanti — 6 fondations techniques */}
+      <section id="socle-technique" className="me-tech-section">
         <div className="sage-arcs-bg sage-arcs-tech" aria-hidden="true">
           <svg
             className="sage-arcs-svg"
@@ -496,152 +411,41 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
         </div>
 
         <div className="container">
-          <div className="me-tech-header">
-            <div className="me-tech-header-left">
-              <span className="badge">{c.techShowcase.badge}</span>
-              <h2>
-                {c.techShowcase.titlePart1}{' '}
-                <span className="neon">{c.techShowcase.titlePart2Neon}</span>
-              </h2>
-            </div>
-            <p className="me-tech-lead">{c.techShowcase.lead}</p>
+          <div className="section-header text-center">
+            <span className="badge">{c.techShowcase.stackKicker}</span>
+            <h2>{c.techShowcase.stackTitle}</h2>
+            <p>{c.techShowcase.stackSubtitle}</p>
           </div>
 
-          <div className="me-swiper-section">
-            <div className="me-swiper-top">
-              <div className="me-swiper-label">
-                <span className="me-swiper-kicker">
-                  {c.techShowcase.stackKicker}
+          <div className="alc-expertise-grid-6">
+            {c.techShowcase.cards.map((card) => (
+              <Link
+                key={card.num}
+                to={card.to}
+                className="me-tech-card alc-tech-card-link"
+              >
+                <div className="me-tech-card-head">
+                  <span className="me-tech-num">{card.num}</span>
+                  <TechCardIcon icon={card.icon} />
+                </div>
+                <h3>{card.title}</h3>
+                <p>{card.description}</p>
+                <span className="alc-tech-card-cta">
+                  <span>{c.techShowcase.cardCta}</span>
+                  <ArrowRight size={13} aria-hidden="true" />
                 </span>
-                <h3>{c.techShowcase.stackTitle}</h3>
-              </div>
-              <div className="me-swiper-controls">
-                <Link
-                  to={c.techShowcase.stackAllTo}
-                  className="btn btn-outline btn-sm alc-stack-all-btn"
-                >
-                  {c.techShowcase.stackAllLabel}
-                </Link>
-                <button
-                  type="button"
-                  className="me-swiper-btn"
-                  aria-label={c.techShowcase.prevLabel}
-                  disabled={carouselIndex <= 0}
-                  onClick={() => scrollToCard(carouselIndex - 1)}
-                >
-                  <ArrowLeft size={16} aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  className="me-swiper-btn"
-                  aria-label={c.techShowcase.nextLabel}
-                  disabled={carouselIndex >= cardCount - 1}
-                  onClick={() => scrollToCard(carouselIndex + 1)}
-                >
-                  <ArrowRight size={16} aria-hidden="true" />
-                </button>
-              </div>
-            </div>
+              </Link>
+            ))}
+          </div>
 
-            <div
-              className={`me-swiper-viewport alc-swiper-scroll${isDraggingCarousel ? ' is-dragging' : ''}`}
-              ref={carouselViewportRef}
-              tabIndex={0}
-              aria-label={c.techShowcase.carouselAria}
-              onScroll={handleCarouselScroll}
-              onKeyDown={(e) => {
-                if (e.key === 'ArrowRight') {
-                  e.preventDefault();
-                  scrollToCard(isRtl ? carouselIndex - 1 : carouselIndex + 1);
-                } else if (e.key === 'ArrowLeft') {
-                  e.preventDefault();
-                  scrollToCard(isRtl ? carouselIndex + 1 : carouselIndex - 1);
-                }
-              }}
-              onMouseDown={(e) => {
-                if (e.button !== 0 || !carouselViewportRef.current) return;
-                dragStateRef.current = {
-                  active: true,
-                  startX: e.clientX,
-                  startScrollLeft: carouselViewportRef.current.scrollLeft,
-                  moved: false,
-                };
-              }}
-              onMouseMove={(e) => {
-                const st = dragStateRef.current;
-                const vp = carouselViewportRef.current;
-                if (!st.active || !vp) return;
-                const dx = e.clientX - st.startX;
-                if (!st.moved && Math.abs(dx) > 6) {
-                  st.moved = true;
-                  setIsDraggingCarousel(true);
-                }
-                if (st.moved) {
-                  vp.scrollLeft = st.startScrollLeft - dx;
-                }
-              }}
-              onMouseUp={() => {
-                dragStateRef.current.active = false;
-                if (isDraggingCarousel) {
-                  setIsDraggingCarousel(false);
-                  window.setTimeout(() => {
-                    dragStateRef.current.moved = false;
-                  }, 0);
-                }
-              }}
-              onMouseLeave={() => {
-                dragStateRef.current.active = false;
-                if (isDraggingCarousel) {
-                  setIsDraggingCarousel(false);
-                  dragStateRef.current.moved = false;
-                }
-              }}
-              onClickCapture={(e) => {
-                if (dragStateRef.current.moved) {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  dragStateRef.current.moved = false;
-                }
-              }}
+          <div className="alc-tech-grid-footer">
+            <Link
+              to={c.techShowcase.stackAllTo}
+              className="btn btn-outline btn-sm"
             >
-              <div className="me-swiper-track">
-                {c.techShowcase.cards.map((card) => (
-                  <Link
-                    key={card.num}
-                    to={card.to}
-                    draggable={false}
-                    className="me-tech-card alc-tech-card-link"
-                  >
-                    <div className="me-tech-card-head">
-                      <span className="me-tech-num">{card.num}</span>
-                      <TechCardIcon icon={card.icon} />
-                    </div>
-                    <h4>{card.title}</h4>
-                    <p>{card.description}</p>
-                    <span className="alc-tech-card-cta">
-                      <span>{c.techShowcase.cardCta}</span>
-                      <ArrowRight size={13} aria-hidden="true" />
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div
-              className="me-swiper-dots"
-              aria-label={c.techShowcase.dotsAria}
-            >
-              {c.techShowcase.cards.map((card, idx) => (
-                <button
-                  key={card.num}
-                  type="button"
-                  aria-label={card.title}
-                  aria-current={carouselIndex === idx ? 'true' : undefined}
-                  className={`me-swiper-dot${carouselIndex === idx ? ' is-active' : ''}`}
-                  onClick={() => scrollToCard(idx)}
-                />
-              ))}
-            </div>
+              <span>{c.techShowcase.stackAllLabel}</span>
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>

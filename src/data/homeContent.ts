@@ -113,6 +113,7 @@ export interface HomePageContent {
     works: ReadonlyArray<ShowcaseWorkItem>;
     stackKicker: string;
     stackTitle: string;
+    stackSubtitle: string;
     stackAllLabel: string;
     stackAllTo: string;
     cardCta: string;
@@ -415,8 +416,10 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
           imageAlt: 'Interface d’accueil mobile pour cabinet médical à Casablanca',
         },
       ],
-      stackKicker: 'INGÉNIERIE 360° INTÉGRÉE',
-      stackTitle: 'La pile technologique derrière vos résultats',
+      stackKicker: 'SOCLE TECHNIQUE GARANTI',
+      stackTitle: '6 fondations techniques intégrées à nos déploiements',
+      stackSubtitle:
+        'Consultez les fiches d’ingénierie détaillées qui assurent la rapidité, la conformité et le référencement durable de vos plateformes.',
       stackAllLabel: 'Toutes nos pages expertise',
       stackAllTo: '/expertise',
       cardCta: 'Découvrir cette expertise',
@@ -839,8 +842,10 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
           imageAlt: 'تصميم تجربة المريض على الجوال للعيادات الطبية في الدار البيضاء',
         },
       ],
-      stackKicker: 'هندسة رقمية متكاملة 360°',
-      stackTitle: 'البنية التقنية التي تدعم نتائج مشروعك',
+      stackKicker: 'البنية الهندسية المضمونة',
+      stackTitle: '6 ركائز تقنية مدمجة في مشاريعنا',
+      stackSubtitle:
+        'اطلع على البطاقات التقنية التفصيلية التي تضمن السرعة، الامتثال القانوني، وتصدر نتائج البحث المحلية.',
       stackAllLabel: 'جميع صفحات الخبرة',
       stackAllTo: '/ar/expertise',
       cardCta: 'استكشاف التخصص التقني',
@@ -1277,8 +1282,10 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
           imageAlt: 'Mobile reception and booking flow for medical clinics in Casablanca',
         },
       ],
-      stackKicker: 'INTEGRATED 360° ENGINEERING',
-      stackTitle: 'The technology stack powering your results',
+      stackKicker: 'CORE ENGINEERING FOUNDATION',
+      stackTitle: '6 built-in technical pillars behind every launch',
+      stackSubtitle:
+        'Explore the technical briefs covering loading speed, local search compliance, WhatsApp conversion funnels, and long-term measurability.',
       stackAllLabel: 'All technical briefs',
       stackAllTo: '/en/expertise',
       cardCta: 'Explore expertise',
