@@ -2,10 +2,6 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  CheckCircle2,
-  Compass,
-  Gauge,
-  MapPin,
   MessageCircle,
   Phone,
   Send,
@@ -20,7 +16,6 @@ import {
 } from '../components/common/Expertise3DIcon';
 import { FibonacciWave3DCanvas } from '../components/visuals/FibonacciWave3DCanvas';
 import { ZelligeTechCanvas } from '../components/visuals/ZelligeTechCanvas';
-import { MethodologyFlowDiagram } from '../components/visuals/MethodologyFlowDiagram';
 import {
   buildWhatsAppHref,
   getLocalizedPath,
@@ -34,7 +29,6 @@ import {
   EXPERTISE_SLUG_ORDER,
 } from '../data/expertiseContent';
 import { EXPERTISE_CATALOG } from '../data/expertiseCatalog';
-import { HOME_CONTENT } from '../data/homeContent';
 
 interface ExpertiseIndexPageProps {
   locale?: Locale;
@@ -42,21 +36,9 @@ interface ExpertiseIndexPageProps {
 
 type DomainFilter = 'all' | Expertise3DDomainKey;
 
-function MethodStepIcon({
-  icon,
-}: {
-  icon: 'compass' | 'gauge' | 'mappin' | 'check';
-}) {
-  if (icon === 'compass') return <Compass size={13} aria-hidden="true" />;
-  if (icon === 'gauge') return <Gauge size={13} aria-hidden="true" />;
-  if (icon === 'mappin') return <MapPin size={13} aria-hidden="true" />;
-  return <CheckCircle2 size={13} aria-hidden="true" />;
-}
-
 export function ExpertiseIndexPage({ locale = 'fr' }: ExpertiseIndexPageProps) {
   const c = EXPERTISE_INDEX_COPY[locale];
   const catalog = EXPERTISE_CATALOG[locale];
-  const methode = HOME_CONTENT[locale].methode;
   const homePath = getLocalizedPath('/', locale);
   const canonicalPath = getLocalizedPath('/expertise', locale);
 
@@ -328,55 +310,7 @@ export function ExpertiseIndexPage({ locale = 'fr' }: ExpertiseIndexPageProps) {
         </div>
       </section>
 
-      {/* 3. Déploiement Pragmatique en 4 Étapes + Diagramme Dynamique */}
-      <section id="methode" className="methode-section">
-        <div className="sage-arcs-bg sage-arcs-methode" aria-hidden="true">
-          <svg
-            className="sage-arcs-svg"
-            viewBox="0 0 600 600"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <circle cx="0" cy="260" r="100" stroke="#00FF41" strokeWidth="26" strokeOpacity="0.9" />
-            <circle cx="0" cy="260" r="165" stroke="#00FF41" strokeWidth="26" strokeOpacity="0.9" />
-            <circle cx="0" cy="260" r="230" stroke="#00FF41" strokeWidth="26" strokeOpacity="0.9" />
-            <circle cx="0" cy="260" r="295" stroke="#00FF41" strokeWidth="26" strokeOpacity="0.9" />
-            <circle cx="0" cy="260" r="360" stroke="#00FF41" strokeWidth="26" strokeOpacity="0.9" />
-            <circle cx="0" cy="260" r="425" stroke="#00FF41" strokeWidth="26" strokeOpacity="0.9" />
-          </svg>
-        </div>
-
-        <div className="container">
-          <div className="section-header text-center">
-            <span className="badge">{methode.badge}</span>
-            <h2 className="methode-title-aligned">
-              <span className="nowrap-phrase">{methode.titlePart1}</span>{' '}
-              <span className="nowrap-phrase neon">{methode.titlePart2}</span>
-            </h2>
-            <p>{methode.subtitle}</p>
-          </div>
-
-          <MethodologyFlowDiagram locale={locale} />
-
-          <div className="methode-grid-4">
-            {methode.steps.map((step) => (
-              <div key={step.num} className="methode-step-card">
-                <span className="methode-step-num">{step.num}</span>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-                <div className="step-tag">
-                  <MethodStepIcon icon={step.icon} /> {step.tag}
-                </div>
-                <Link to={step.linkTo} className="pillar-dedicated-link">
-                  {step.linkLabel} <ArrowRight size={13} aria-hidden="true" />
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Conversion Directe vers achrafbdll@gmail.com */}
+      {/* 3. Conversion Directe vers achrafbdll@gmail.com */}
       <section className="contact">
         <div className="contact-canvas" aria-hidden="true">
           <FibonacciWave3DCanvas subtle />
