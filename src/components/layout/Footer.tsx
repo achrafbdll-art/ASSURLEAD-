@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
-import { MapPin, ShieldCheck } from 'lucide-react';
+import { MapPin, ShieldCheck, SlidersHorizontal } from 'lucide-react';
 import { CITY_FOOTER_LINKS } from '../../data/routesMeta';
 import { getLocalizedPath, SITE_CONFIG, type Locale } from '../../config/site';
+import { openCookieSettings } from '../../config/analytics';
 import { ZelligeTechCanvas } from '../visuals/ZelligeTechCanvas';
 
 interface FooterProps {
@@ -17,6 +18,7 @@ const FOOTER_COPY = {
     pricingLabel: 'Prix création site web Maroc',
     blogLabel: 'Blog & Guides SEO',
     copyright: 'Création de sites web professionnels & SEO local au Maroc.',
+    manageCookies: 'Gérer mes cookies',
   },
   ar: {
     seoTitle: 'تصميم المواقع والسيو المحلي حسب المدينة في المغرب',
@@ -25,6 +27,7 @@ const FOOTER_COPY = {
     pricingLabel: 'أسعار تصميم المواقع بالمغرب',
     blogLabel: 'المدونة وأدلة السيو',
     copyright: 'تصميم مواقع ويب احترافية وتحسين محركات البحث المحلي في المغرب.',
+    manageCookies: 'إدارة ملفات الارتباط',
   },
   en: {
     seoTitle: 'Website Design & Local SEO by City in Morocco',
@@ -33,6 +36,7 @@ const FOOTER_COPY = {
     pricingLabel: 'Website Pricing Morocco',
     blogLabel: 'SEO Blog & Guides',
     copyright: 'Professional website design & local SEO across Morocco.',
+    manageCookies: 'Cookie settings',
   },
 } as const;
 
@@ -81,9 +85,21 @@ export function Footer({ locale }: FooterProps) {
           </div>
         </div>
 
-        <p className="footer-copy">
-          © {new Date().getFullYear()} {SITE_CONFIG.brandName} — {t.copyright}
-        </p>
+        <div className="footer-bottom-row">
+          <p className="footer-copy">
+            © {new Date().getFullYear()} {SITE_CONFIG.brandName} — {t.copyright}
+          </p>
+          {SITE_CONFIG.ga4Id && (
+            <button
+              type="button"
+              className="alc-footer-cookie-btn"
+              onClick={openCookieSettings}
+            >
+              <SlidersHorizontal size={13} aria-hidden="true" />
+              <span>{t.manageCookies}</span>
+            </button>
+          )}
+        </div>
       </div>
     </footer>
   );

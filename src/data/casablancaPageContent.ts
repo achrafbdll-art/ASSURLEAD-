@@ -115,7 +115,7 @@ export const CASABLANCA_PAGE_CONTENT: Record<Locale, CasablancaPageCopy> = {
       },
       {
         title: 'Nom de domaine, hébergement web et email marketing',
-        body: 'Nous vous proposons des packages clé en main comprenant la création de site web + nom de domaine et hébergement sur des serveurs sécurisés et performants, installés chez le n°1 en France, avec un trafic mensuel illimité de manière à ce que votre site web ne s’arrête jamais même si vous avez plus de visiteurs que prévu.',
+        body: 'Nous vous proposons des packages clé en main comprenant la création de site web + nom de domaine et hébergement sur des serveurs sécurisés et performants, avec un trafic mensuel illimité de manière à ce que votre site web ne s’arrête jamais même si vous avez plus de visiteurs que prévu.',
         ctaLabel: 'Voir nos formules',
         ctaHref: '#formules-casablanca',
         ctaIsAnchor: true,
@@ -140,7 +140,7 @@ export const CASABLANCA_PAGE_CONTENT: Record<Locale, CasablancaPageCopy> = {
     editorialParagraphs: [
       'La création d’un site web ne consiste pas seulement à assembler quelques pages et à les mettre en ligne. Votre site doit présenter clairement votre activité, rassurer vos futurs clients, faciliter la prise de contact et accompagner le développement de votre entreprise.',
       'Basée à Casablanca, AssurLead Communication crée des sites web professionnels pour les entreprises, les commerces, les associations, les établissements, les professions libérales et les porteurs de projets. Chaque site est adapté à l’activité du client, à son positionnement, à ses objectifs et aux attentes de ses visiteurs.',
-      'Le choix de l’agence est également déterminant : s’appuyer sur une agence reconnue, expérimentée et disposant de références solides permet de réduire fortement les risques de devoir reprendre le projet quelques mois plus tard. AssurLead Communication a déjà réalisé plusieurs centaines de sites web et accompagné plus de 600 clients. Nous recevons régulièrement des entreprises qui avaient d’abord choisi une solution moins chère ou un prestataire insuffisamment expérimenté, avant de devoir refaire entièrement leur site. L’économie recherchée au départ finit alors par coûter plus cher, puisque le projet doit être payé une seconde fois pour obtenir un résultat réellement professionnel, fiable et durable.',
+      'Le choix de l’agence est également déterminant : s’appuyer sur une agence spécialisée, transparente et disposant d’une méthodologie éprouvée permet de réduire fortement les risques de devoir reprendre le projet quelques mois plus tard. Nous accompagnons régulièrement des entreprises qui avaient d’abord choisi une solution moins chère ou un prestataire insuffisamment expérimenté, avant de devoir refaire entièrement leur site. L’économie recherchée au départ finit alors par coûter plus cher, puisque le projet doit être payé une seconde fois pour obtenir un résultat réellement professionnel, fiable et durable.',
       'Nous pouvons intervenir sur l’ensemble du projet : organisation des pages, préparation des contenus, création graphique, développement, adaptation aux mobiles, hébergement, mise en ligne, référencement naturel initial, maintenance et évolution du site.',
       'L’objectif n’est pas seulement de créer un site agréable à regarder. Il doit également être clair, rapide, crédible, facile à utiliser et capable d’accompagner vos actions commerciales et votre communication digitale.',
     ],
@@ -447,7 +447,7 @@ export const CASABLANCA_PAGE_CONTENT: Record<Locale, CasablancaPageCopy> = {
     editorialParagraphs: [
       'إنشاء موقع ويب لا يقتصر على تجميع بعض الصفحات ونشرها، بل يجب أن يقدم نشاطك بوضوح، ويعزز ثقة عملائك المحتملين، ويسهل التواصل المباشر لدعم نمو شركتك.',
       'انطلاقاً من الدار البيضاء، تصمم AssurLead Communication مواقع احترافية للشركات، المتاجر، الجمعيات، المؤسسات، المهن الحرة وأصحاب المشاريع بما يناسب طبيعة كل نشاط وتوقعات زواره.',
-      'الاعتماد على وكالة ذات خبرة ومراجع قوية يجنبك مخاطر إعادة بناء الموقع بعد أشهر قليلة. أشرفت AssurLead Communication على مئات المواقع وواكبت أكثر من 600 عميل، وغالباً ما نساعد شركات اضطرت لإعادة بناء مواقعها بعد تجربة حلول منخفضة الجودة.',
+      'الاعتماد على وكالة متخصصة ومنهجية عمل واضحة يجنبك مخاطر إعادة بناء الموقع بعد أشهر قليلة، وغالباً ما نساعد شركات اضطرت لإعادة بناء مواقعها بعد تجربة حلول منخفضة الجودة.',
       'نتولى المشروع بالكامل: هيكلة الصفحات، إعداد المحتوى، التصميم الجرافيكي، البرمجة، التوافق مع الهواتف، الاستضافة، النشر، السيو الأولي، الصيانة والتطوير المستمر.',
     ],
     siteTypesBadge: 'أنواع المواقع',
@@ -750,7 +750,7 @@ export const CASABLANCA_PAGE_CONTENT: Record<Locale, CasablancaPageCopy> = {
     editorialParagraphs: [
       'Building a website goes far beyond putting a few pages online. Your website must explain your business clearly, reassure prospective buyers, make contacting you effortless, and support your sales goals.',
       'Based in Casablanca, AssurLead Communication builds tailored websites for companies, shops, institutions, liberal professions, and project leaders—adapting every architecture to your market positioning and customer expectations.',
-      'Choosing an experienced agency with proven track record reduces the risk of having to rebuild from scratch months later. AssurLead Communication has delivered hundreds of websites and supported over 600 clients, often rescuing projects after low-cost initial builds fell short.',
+      'Choosing a specialized agency with a clear, structured methodology reduces the risk of having to rebuild from scratch months later. We regularly help businesses redesign websites after low-cost initial builds fell short.',
       'We handle the complete scope: page architecture, copy structuring, visual design, development, mobile responsiveness, hosting, launch, foundational SEO, ongoing maintenance, and future upgrades.',
     ],
     siteTypesBadge: 'WEBSITE TYPES',

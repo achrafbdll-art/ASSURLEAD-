@@ -303,6 +303,12 @@ export function ServiceLandingPage({
                   rel="noopener noreferrer"
                   className="bf-tape-banner bf-tape-banner--offers"
                   aria-label={homeCopy.blackFriday.aria}
+                  onClick={() =>
+                    trackEvent('click_whatsapp', {
+                      page: canonicalPath,
+                      placement: 'promo_banner',
+                    })
+                  }
                 >
                   <span className="bf-tape-surface" aria-hidden="true" />
                   <span className="bf-tape-kicker">

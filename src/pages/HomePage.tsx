@@ -35,7 +35,6 @@ import {
 } from '../components/seo/jsonLd';
 import { FaqAccordion } from '../components/blocks/FaqAccordion';
 import { LeadForm } from '../components/blocks/LeadForm';
-import { ProofSlot } from '../components/blocks/ProofSlot';
 import { FibonacciWave3DCanvas } from '../components/visuals/FibonacciWave3DCanvas';
 import { ZelligeTechCanvas } from '../components/visuals/ZelligeTechCanvas';
 import { GoogleCircleIcon } from '../components/common/GoogleCircleIcon';
@@ -600,13 +599,6 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
               </Link>
             ))}
           </div>
-
-          <ProofSlot
-            locale={locale}
-            title={c.sectors.proofTitle}
-            placeholderLabel={c.sectors.proofPlaceholder}
-            hint={c.sectors.proofHint}
-          />
         </div>
       </section>
 

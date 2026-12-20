@@ -21,7 +21,6 @@ import {
 } from '../components/seo/jsonLd';
 import { FaqAccordion } from '../components/blocks/FaqAccordion';
 import { LeadForm } from '../components/blocks/LeadForm';
-import { ProofSlot } from '../components/blocks/ProofSlot';
 import { FibonacciWave3DCanvas } from '../components/visuals/FibonacciWave3DCanvas';
 import { ZelligeTechCanvas } from '../components/visuals/ZelligeTechCanvas';
 import {
@@ -310,13 +309,6 @@ export function ExpertisePage({ slug, locale = 'fr' }: ExpertisePageProps) {
               </div>
             ))}
           </div>
-
-          <ProofSlot
-            locale={locale}
-            title={page.proof.title}
-            placeholderLabel={page.proof.placeholderLabel}
-            hint={page.proof.hint}
-          />
 
           {/* Maillage interne structuré vers pages clés & autres expertises */}
           <div className="alc-siblings-panel">

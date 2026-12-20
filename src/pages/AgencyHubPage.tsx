@@ -161,11 +161,26 @@ export function AgencyHubPage({
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-primary"
+                  onClick={() =>
+                    trackEvent('click_whatsapp', {
+                      page: canonicalPath,
+                      placement: 'about_hero',
+                    })
+                  }
                 >
                   <MessageCircle size={16} aria-hidden="true" />
                   <span>{ui.auditBtn}</span>
                 </a>
-                <a href={SITE_CONFIG.phoneHref} className="btn btn-outline">
+                <a
+                  href={SITE_CONFIG.phoneHref}
+                  className="btn btn-outline"
+                  onClick={() =>
+                    trackEvent('click_tel', {
+                      page: canonicalPath,
+                      placement: 'about_hero',
+                    })
+                  }
+                >
                   <Phone size={15} aria-hidden="true" />
                   <span>
                     {ui.callPrefix} ·{' '}
@@ -320,11 +335,26 @@ export function AgencyHubPage({
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-primary"
+                  onClick={() =>
+                    trackEvent('click_whatsapp', {
+                      page: canonicalPath,
+                      placement: 'blog_hero',
+                    })
+                  }
                 >
                   <MessageCircle size={16} aria-hidden="true" />
                   <span>{ui.auditBtn}</span>
                 </a>
-                <a href={SITE_CONFIG.phoneHref} className="btn btn-outline">
+                <a
+                  href={SITE_CONFIG.phoneHref}
+                  className="btn btn-outline"
+                  onClick={() =>
+                    trackEvent('click_tel', {
+                      page: canonicalPath,
+                      placement: 'blog_hero',
+                    })
+                  }
+                >
                   <Phone size={15} aria-hidden="true" />
                   <span>
                     {ui.callPrefix} ·{' '}

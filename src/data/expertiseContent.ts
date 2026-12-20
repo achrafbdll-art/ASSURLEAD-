@@ -279,7 +279,7 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       },
       proof: {
         title: 'Rapports Lighthouse & Core Web Vitals en production',
-        placeholderLabel: 'À COMPLÉTER : preuve réelle',
+        placeholderLabel: 'Étude sur demande',
         hint: 'Emplacement réservé aux captures Google PageSpeed Insights / Search Console de sites clients livrés avec accord écrit.',
       },
       faq: {
@@ -410,7 +410,7 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       },
       proof: {
         title: 'Suivi Search Console & progressions locales réelles',
-        placeholderLabel: 'À COMPLÉTER : preuve réelle',
+        placeholderLabel: 'Étude sur demande',
         hint: 'Bloc destiné aux courbes d’impressions locales Google Search Console et appels Google Maps validés par nos clients.',
       },
       faq: {
@@ -541,7 +541,7 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       },
       proof: {
         title: 'Suivi des clics WhatsApp & appels entrants vérifiés',
-        placeholderLabel: 'À COMPLÉTER : preuve réelle',
+        placeholderLabel: 'Étude sur demande',
         hint: 'Bloc prévu pour les journaux d’événements réels de clics WhatsApp et appels téléphoniques mesurés chez nos clients.',
       },
       faq: {
@@ -672,7 +672,7 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       },
       proof: {
         title: 'Benchmarks FPS mobile & captures d’interface livrées',
-        placeholderLabel: 'À COMPLÉTER : preuve réelle',
+        placeholderLabel: 'Étude sur demande',
         hint: 'Emplacement réservé aux captures réelles d’écrans clients et relevés d’exécution navigateur.',
       },
       faq: {
@@ -803,7 +803,7 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       },
       proof: {
         title: 'Tests hreflang, RTL et accessibilité en production',
-        placeholderLabel: 'À COMPLÉTER : preuve réelle',
+        placeholderLabel: 'Étude sur demande',
         hint: 'Espace réservé aux rapports d’audit Search Console International Targeting et contrôles d’accessibilité clients.',
       },
       faq: {
@@ -934,7 +934,7 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       },
       proof: {
         title: 'Tableaux de suivi mensuels & conversions vérifiées',
-        placeholderLabel: 'À COMPLÉTER : preuve réelle',
+        placeholderLabel: 'Étude sur demande',
         hint: 'Bloc dédié aux relevés mensuels anonymisés ou autorisés par nos clients (clics WhatsApp, appels et requêtes locales).',
       },
       faq: {
@@ -1067,7 +1067,7 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       },
       proof: {
         title: 'تقارير السرعة وCore Web Vitals الفعلية',
-        placeholderLabel: 'قيد الاستكمال : إثبات فعلي موثق',
+        placeholderLabel: 'تفاصيل الحالة عند الطلب',
         hint: 'مساحة مخصصة للقطات PageSpeed Insights وSearch Console لمواقع العملاء المنشورة بموافقة خطية.',
       },
       faq: {
@@ -1198,7 +1198,7 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       },
       proof: {
         title: 'بيانات Search Console وتطور الظهور المحلي',
-        placeholderLabel: 'قيد الاستكمال : إثبات فعلي موثق',
+        placeholderLabel: 'تفاصيل الحالة عند الطلب',
         hint: 'مساحة مخصصة لمنحنيات الظهور المحلي والمكالمات الواردة من خرائط جوجل بموافقة العملاء.',
       },
       faq: {
@@ -1329,7 +1329,7 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       },
       proof: {
         title: 'سجلات نقرات واتساب والمكالمات الحقيقية',
-        placeholderLabel: 'قيد الاستكمال : إثبات فعلي موثق',
+        placeholderLabel: 'تفاصيل الحالة عند الطلب',
         hint: 'مساحة مخصصة لأرقام النقرات الفعلية على أزرار واتساب والهاتف بعد تفعيل القياس لدى العملاء.',
       },
       faq: {
@@ -1460,7 +1460,7 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       },
       proof: {
         title: 'قياسات سلاسة الواجهة وتطبيقات القطاعات',
-        placeholderLabel: 'قيد الاستكمال : إثبات فعلي موثق',
+        placeholderLabel: 'تفاصيل الحالة عند الطلب',
         hint: 'مساحة مخصصة لعرض لقطات واجهات العملاء المنشورة ونتائج اختبارات السلاسة على الجوال.',
       },
       faq: {
@@ -1591,7 +1591,7 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       },
       proof: {
         title: 'اختبارات الروابط متعددة اللغات وتوافق RTL',
-        placeholderLabel: 'قيد الاستكمال : إثبات فعلي موثق',
+        placeholderLabel: 'تفاصيل الحالة عند الطلب',
         hint: 'مساحة مخصصة لتقارير الاستهداف الدولي في Search Console وفحوصات سهولة الوصول للمواقع المنشورة.',
       },
       faq: {
@@ -1722,7 +1722,7 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       },
       proof: {
         title: 'تقارير الأداء الشهرية وسجلات التحويل الموثقة',
-        placeholderLabel: 'قيد الاستكمال : إثبات فعلي موثق',
+        placeholderLabel: 'تفاصيل الحالة عند الطلب',
         hint: 'مساحة مخصصة لنماذج التقارير الشهرية الموثقة لنقرات واتساب والمكالمات بموافقة العملاء.',
       },
       faq: {
@@ -1855,7 +1855,7 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       },
       proof: {
         title: 'Live Lighthouse & Core Web Vitals Benchmarks',
-        placeholderLabel: 'TO BE COMPLETED : verified proof',
+        placeholderLabel: 'Case details on request',
         hint: 'Reserved for Google PageSpeed Insights and Search Console captures from published client sites with written consent.',
       },
       faq: {
@@ -1986,7 +1986,7 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       },
       proof: {
         title: 'Search Console & Local Maps Visibility Tracking',
-        placeholderLabel: 'TO BE COMPLETED : verified proof',
+        placeholderLabel: 'Case details on request',
         hint: 'Reserved for real Search Console local impression trends and Google Maps call logs published with client authorization.',
       },
       faq: {
@@ -2117,7 +2117,7 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       },
       proof: {
         title: 'Verified Inbound WhatsApp & Phone Logs',
-        placeholderLabel: 'TO BE COMPLETED : verified proof',
+        placeholderLabel: 'Case details on request',
         hint: 'Reserved for verified WhatsApp tap and phone call event logs measured on client sites with written permission.',
       },
       faq: {
@@ -2248,7 +2248,7 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       },
       proof: {
         title: 'Mobile Frame-Rate & Visual Production Captures',
-        placeholderLabel: 'TO BE COMPLETED : verified proof',
+        placeholderLabel: 'Case details on request',
         hint: 'Reserved for live production screenshots and mobile frame-rate recordings authorized by clients.',
       },
       faq: {
@@ -2379,7 +2379,7 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       },
       proof: {
         title: 'Verified Hreflang, RTL & Accessibility Audits',
-        placeholderLabel: 'TO BE COMPLETED : verified proof',
+        placeholderLabel: 'Case details on request',
         hint: 'Reserved for Google Search Console international targeting checks and accessibility audit captures on live deployments.',
       },
       faq: {
@@ -2510,7 +2510,7 @@ export const EXPERTISE_PAGES: Record<Locale, Record<ExpertiseSlug, ExpertisePage
       },
       proof: {
         title: 'Monthly Reporting & Verified Lead Event Logs',
-        placeholderLabel: 'TO BE COMPLETED : verified proof',
+        placeholderLabel: 'Case details on request',
         hint: 'Reserved for real monthly reporting excerpts and client-approved WhatsApp/call conversion logs.',
       },
       faq: {

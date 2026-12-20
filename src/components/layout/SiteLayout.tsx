@@ -1,6 +1,7 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import type { BreadcrumbItem } from '../../types/seo';
 import type { Locale } from '../../config/site';
+import { trackPageView } from '../../config/analytics';
 import { Header } from './Header';
 import { Breadcrumbs } from './Breadcrumbs';
 import { Footer } from './Footer';
@@ -28,12 +29,20 @@ export function SiteLayout({
   whatsappText,
   breadcrumbs,
 }: SiteLayoutProps) {
+  const lastTrackedPathRef = useRef<string | null>(null);
+
   useEffect(() => {
     const dir = locale === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.setAttribute('lang', locale);
     document.documentElement.setAttribute('dir', dir);
     document.body.setAttribute('dir', dir);
   }, [locale]);
+
+  useEffect(() => {
+    if (lastTrackedPathRef.current === pageSlug) return;
+    lastTrackedPathRef.current = pageSlug;
+    trackPageView(pageSlug);
+  }, [pageSlug]);
 
   return (
     <>

@@ -24,7 +24,7 @@ export const SITE_CONFIG = {
   ga4Id: (import.meta.env.VITE_GA4_ID ?? 'G-YCHLKMG73C').trim(),
   // Informations légales à compléter avec les pièces officielles de l'entreprise
   legal: {
-    companyName: '[À COMPLÉTER : Raison sociale AssurLeadCom]',
+    companyName: 'AssurLead Communication',
     ice: '[ICE]',
     rc: '[RC]',
     address: '[ADRESSE]',

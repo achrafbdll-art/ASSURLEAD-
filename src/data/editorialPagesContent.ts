@@ -1197,9 +1197,10 @@ export const LEGAL_COPY: Record<Locale, Record<LegalSlug, LegalPageCopy>> = {
           ],
         },
         {
-          heading: '2. Consentement & Mesure d’audience',
+          heading: '2. Consentement, cookies & CNDP D-939-2025',
           paragraphs: [
-            'Le formulaire requiert votre consentement explicite avant validation. Les scripts statistiques éventuels (GA4) ne sont activés qu’après acceptation explicite via la bannière dédiée.',
+            'Le formulaire requiert votre consentement explicite avant validation. Conformément à la Loi 09-08 et à la délibération CNDP D-939-2025 du 28 novembre 2025, Google Analytics 4 (mesure anonyme des clics WhatsApp, appels et envois de formulaire, sans profilage publicitaire) reste bloqué par défaut (Google Consent Mode v2) tant que vous n’avez pas donné votre accord explicite via la bannière dédiée.',
+            'Votre choix est conservé pendant 6 mois et peut être modifié ou retiré à tout moment en un clic depuis le bouton « Gérer mes cookies » en bas de chaque page.',
           ],
         },
         {
@@ -1291,9 +1292,10 @@ export const LEGAL_COPY: Record<Locale, Record<LegalSlug, LegalPageCopy>> = {
           ],
         },
         {
-          heading: '2. الموافقة الصريحة والقياس',
+          heading: '2. الموافقة الصريحة والمداولة CNDP D-939-2025',
           paragraphs: [
-            'يتطلب النموذج موافقتك الصريحة قبل الإرسال، ولا يتم تفعيل أدوات الإحصاء إلا بعد القبول الواضح.',
+            'يتطلب النموذج موافقتك الصريحة قبل الإرسال. ووفقاً للقانون 09-08 والمداولة D-939-2025 الصادرة عن CNDP، يبقى قياس الجمهور عبر Google Analytics 4 (نقرات واتساب والمكالمات والنماذج دون تتبع إعلاني) معطلاً افتراضياً حتى توافق صراحة عبر شريط الموافقة.',
+            'يُحفظ اختيارك لمدة 6 أشهر، ويمكنك تعديله أو سحبه في أي وقت عبر زر « إدارة ملفات الارتباط » أسفل الموقع.',
           ],
         },
         {
@@ -1384,9 +1386,10 @@ export const LEGAL_COPY: Record<Locale, Record<LegalSlug, LegalPageCopy>> = {
           ],
         },
         {
-          heading: '2. Explicit Consent',
+          heading: '2. Explicit Consent & CNDP D-939-2025',
           paragraphs: [
-            'Every inquiry form enforces explicit consent prior to submission, and optional analytics scripts stay inactive unless expressly accepted.',
+            'Every inquiry form enforces explicit consent prior to submission. Under Law 09-08 and CNDP Deliberation D-939-2025 (28 November 2025), Google Analytics 4 (anonymous measurement of WhatsApp clicks, calls, and form submissions, with no ad profiling) stays denied by default via Google Consent Mode v2 until you expressly opt in.',
+            'Your preference is stored for 6 months and can be updated or withdrawn at any time from the "Cookie settings" button in the footer.',
           ],
         },
         {
