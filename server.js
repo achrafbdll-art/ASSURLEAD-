@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
 import { fileURLToPath } from 'url';
-import { forwardLeadToWebhook } from './src/server/leadWebhookService.js';
+import { extractClientIp, forwardLeadToWebhook } from './src/server/leadWebhookService.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const PORT = Number(process.env.PORT || 3000);
@@ -199,7 +199,9 @@ const server = http.createServer(async (req, res) => {
     }
     try {
       const payload = await readJsonBody(req);
-      const result = await forwardLeadToWebhook(payload);
+      const result = await forwardLeadToWebhook(payload, {
+        clientIp: extractClientIp(req),
+      });
       return sendJson(res, result.status, result.body);
     } catch (err) {
       const statusCode = err?.message === 'PAYLOAD_TOO_LARGE' ? 413 : 400;

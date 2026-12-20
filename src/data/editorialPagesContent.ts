@@ -2,6 +2,19 @@ import type { Locale } from '../config/site';
 import type { FaqItem } from '../types/seo';
 import type { ShowcaseCategory, ShowcaseWorkItem } from './homeContent';
 
+export type PortfolioImageKey =
+  | ShowcaseWorkItem['imageKey']
+  | 'immobilier-rabat'
+  | 'avocat-casablanca'
+  | 'restaurant-marrakech'
+  | 'ecommerce-casablanca'
+  | 'logistique-tanger'
+  | 'education-fes'
+  | 'tourisme-agadir'
+  | 'expert-comptable-casablanca'
+  | 'auto-location-marrakech'
+  | 'architecture-rabat';
+
 export interface PortfolioPageCopy {
   badge: string;
   crumb: string;
@@ -11,7 +24,8 @@ export interface PortfolioPageCopy {
   filterAll: string;
   filters: ReadonlyArray<{ id: 'all' | ShowcaseCategory; label: string }>;
   works: ReadonlyArray<
-    ShowcaseWorkItem & {
+    Omit<ShowcaseWorkItem, 'imageKey'> & {
+      imageKey: PortfolioImageKey;
       highlightTag?: string;
       summary: string;
       deliverables: string[];
@@ -135,7 +149,7 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
     h1: 'Réalisations web & SEO local',
     h1Highlight: 'au Maroc',
     intro:
-      'Découvrez les architectures web, pages locales Google Maps et tunnels WhatsApp déployés pour des cabinets d’assurance, cliniques dentaires et entreprises marocaines.',
+      'Découvrez les architectures web, pages locales Google Maps et tunnels WhatsApp déployés à travers le Maroc : assurance, santé, immobilier, juridique, tourisme, industrie et services B2B.',
     filterAll: 'Tous les projets',
     filters: [
       { id: 'all', label: 'Tous' },
@@ -220,6 +234,196 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
           'SEO local Casablanca Anfa & balisage médical',
           'Parcours patient bilingue FR / AR fluide',
           'Bouton secrétariat WhatsApp & appel immédiat',
+        ],
+      },
+      {
+        id: 'immobilier-rabat',
+        index: '05',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'seo', 'whatsapp'],
+        meta: 'RABAT · IMMOBILIER & PROMOTION',
+        title: 'Domaine : Immobilier & Promotion Immobilière — Rabat',
+        metric: 'Catalogue résidentiel & demandes de visite WhatsApp',
+        imageKey: 'immobilier-rabat',
+        imageAlt:
+          'Aperçu d’une réalisation web dans le domaine de l’immobilier et de la promotion immobilière à Rabat',
+        summary:
+          'Plateforme de présentation de programmes résidentiels neufs à Rabat avec filtrage par quartier et demande de visite privée sur WhatsApp. Accès au site complet sur demande.',
+        deliverables: [
+          'Fiches programmes avec plans et disponibilité claire',
+          'SEO local Rabat (Hay Riad, Souissi, Agdal)',
+          'Demande de brochure et rendez-vous via WhatsApp',
+        ],
+      },
+      {
+        id: 'avocat-casablanca',
+        index: '06',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'seo'],
+        meta: 'CASABLANCA · JURIDIQUE & DROIT DES AFFAIRES',
+        title: 'Domaine : Cabinet d’Avocats & Droit des Affaires — Casablanca',
+        metric: 'Architecture institutionnelle & SEO juridique Casablanca',
+        imageKey: 'avocat-casablanca',
+        imageAlt:
+          'Aperçu d’une réalisation web pour un cabinet d’avocats d’affaires à Casablanca',
+        summary:
+          'Site institutionnel sobre présentant les pôles d’intervention (droit des sociétés, fiscalité, contentieux commercial) et la prise de contact confidentielle. Accès au site complet sur demande.',
+        deliverables: [
+          'Pages dédiées par domaine de compétence juridique',
+          'Balisage Schema.org LegalService & fiche locale',
+          'Formulaire de consultation conforme loi 09-08',
+        ],
+      },
+      {
+        id: 'restaurant-marrakech',
+        index: '07',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'whatsapp'],
+        meta: 'MARRAKECH · RESTAURATION & HOSPITALITÉ',
+        title: 'Domaine : Restauration Gastronomique & Rooftop — Marrakech',
+        metric: 'Carte digitale mobile & réservations WhatsApp',
+        imageKey: 'restaurant-marrakech',
+        imageAlt:
+          'Aperçu d’une réalisation web dans la restauration gastronomique à Marrakech',
+        summary:
+          'Expérience éditoriale mettant en valeur l’ambiance, la carte saisonnière et la réservation de table directe sur mobile en français et anglais. Accès au site complet sur demande.',
+        deliverables: [
+          'Carte bilingue mobile fluide sans PDF lourd',
+          'Bouton de réservation rapide via WhatsApp',
+          'Itinéraire Google Maps & horaires synchronisés',
+        ],
+      },
+      {
+        id: 'ecommerce-casablanca',
+        index: '08',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'seo', 'whatsapp'],
+        meta: 'CASABLANCA · E-COMMERCE & ARTISANAT',
+        title: 'Domaine : E-Commerce & Cosmétiques Naturels — Casablanca',
+        metric: 'Catalogue rapide & commande assistée WhatsApp',
+        imageKey: 'ecommerce-casablanca',
+        imageAlt:
+          'Aperçu d’une boutique en ligne dans le domaine des cosmétiques naturels à Casablanca',
+        summary:
+          'Boutique en ligne pensée pour le mobile au Maroc avec fiches produits détaillées, livraison partout au Royaume et confirmation assistée sur WhatsApp. Accès au site complet sur demande.',
+        deliverables: [
+          'Fiches produits optimisées SEO & temps de chargement mobile',
+          'Tunnel de commande clair adapté au paiement à la livraison',
+          'Relance et suivi client intégrés via WhatsApp',
+        ],
+      },
+      {
+        id: 'logistique-tanger',
+        index: '09',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'whatsapp'],
+        meta: 'TANGER · LOGISTIQUE & TRANSPORT B2B',
+        title: 'Domaine : Logistique & Transit International — Tanger',
+        metric: 'Demandes de cotation fret & corridors Tanger Med',
+        imageKey: 'logistique-tanger',
+        imageAlt:
+          'Aperçu d’une réalisation web dans le domaine de la logistique et du transport maritime à Tanger',
+        summary:
+          'Présentation structurée des services de fret maritime, routier et dédouanement autour de Tanger Med avec formulaire court de cotation B2B. Accès au site complet sur demande.',
+        deliverables: [
+          'Pages corridors Europe–Maroc en français et anglais',
+          'Formulaire de cotation fret rapide (volume, origine, port)',
+          'Accès direct au service exploitation sur WhatsApp',
+        ],
+      },
+      {
+        id: 'education-fes',
+        index: '10',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'seo'],
+        meta: 'FÈS · ÉDUCATION & FORMATION SUPÉRIEURE',
+        title: 'Domaine : École Supérieure & Formation Continue — Fès',
+        metric: 'Filières structurées & préinscriptions locales',
+        imageKey: 'education-fes',
+        imageAlt:
+          'Aperçu d’une réalisation web pour un établissement d’enseignement supérieur à Fès',
+        summary:
+          'Portail académique clair permettant aux étudiants et parents de consulter les filières, conditions d’admission et dates de rentrée. Accès au site complet sur demande.',
+        deliverables: [
+          'Arborescence par diplôme, filière et niveau d’admission',
+          'SEO local Fès & balisage EducationalOrganization',
+          'Parcours de demande de dossier de candidature',
+        ],
+      },
+      {
+        id: 'tourisme-agadir',
+        index: '11',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'seo', 'whatsapp'],
+        meta: 'AGADIR · TOURISME & HÔTELLERIE',
+        title: 'Domaine : Hôtellerie Boutique & Séjours — Agadir',
+        metric: 'Réservation directe sans commission intermédiaire',
+        imageKey: 'tourisme-agadir',
+        imageAlt:
+          'Aperçu d’une réalisation web dans le domaine de l’hôtellerie boutique à Agadir',
+        summary:
+          'Vitrine immersive pour un hébergement côtier à Agadir mettant en avant suites, expériences et contact direct pour les réservations en direct. Accès au site complet sur demande.',
+        deliverables: [
+          'Présentation multilingue FR / EN des suites et services',
+          'SEO local Agadir & alignement Google Business Profile',
+          'Bouton de réservation directe via WhatsApp',
+        ],
+      },
+      {
+        id: 'expert-comptable-casablanca',
+        index: '12',
+        to: '#demande-acces-realisations',
+        categories: ['seo', 'whatsapp'],
+        meta: 'CASABLANCA · EXPERTISE COMPTABLE & AUDIT',
+        title: 'Domaine : Expertise Comptable & Fiscalité — Casablanca',
+        metric: 'Acquisition B2B locale & prise de rendez-vous',
+        imageKey: 'expert-comptable-casablanca',
+        imageAlt:
+          'Aperçu d’une réalisation web pour un cabinet d’expertise comptable à Casablanca',
+        summary:
+          'Dispositif de visibilité locale ciblant les dirigeants de PME et créateurs d’entreprise à Casablanca avec parcours clair vers un premier entretien. Accès au site complet sur demande.',
+        deliverables: [
+          'Pages services (création de société, comptabilité, fiscalité)',
+          'Optimisation Google Maps Casablanca & Schema.org',
+          'Qualification des demandes via WhatsApp et téléphone',
+        ],
+      },
+      {
+        id: 'auto-location-marrakech',
+        index: '13',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'seo', 'whatsapp'],
+        meta: 'MARRAKECH · AUTOMOBILE & MOBILITÉ',
+        title: 'Domaine : Location de Véhicules Premium — Marrakech',
+        metric: 'Flotte mobile & réservations aéroport WhatsApp',
+        imageKey: 'auto-location-marrakech',
+        imageAlt:
+          'Aperçu d’une réalisation web dans le domaine de la location automobile premium à Marrakech',
+        summary:
+          'Catalogue mobile pensé pour les voyageurs à Marrakech Ménara avec fiches véhicules synthétiques et confirmation rapide de disponibilité sur WhatsApp. Accès au site complet sur demande.',
+        deliverables: [
+          'Galerie flotte lisible et rapide sur réseau mobile',
+          'SEO local Marrakech Aéroport & Guéliz',
+          'Messages WhatsApp pré-remplis par véhicule et dates',
+        ],
+      },
+      {
+        id: 'architecture-rabat',
+        index: '14',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'seo'],
+        meta: 'RABAT · ARCHITECTURE & DESIGN INTÉRIEUR',
+        title: 'Domaine : Cabinet d’Architecture & Maîtrise d’Œuvre — Rabat',
+        metric: 'Portfolio éditorial & SEO projets sur mesure',
+        imageKey: 'architecture-rabat',
+        imageAlt:
+          'Aperçu d’une réalisation web pour un cabinet d’architecture et design intérieur à Rabat',
+        summary:
+          'Portfolio minimaliste mettant en lumière les projets résidentiels, bureaux et aménagements réalisés avec une navigation fluide sur grand écran et mobile. Accès au site complet sur demande.',
+        deliverables: [
+          'Mise en page éditoriale optimisée pour visuels haute qualité',
+          'SEO local Rabat pour villas, bureaux et réhabilitation',
+          'Formulaire de prise de brief pour nouveaux projets',
         ],
       },
     ],
@@ -327,6 +531,186 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
           'سيو محلي للدار البيضاء وأنفا مع بيانات منظمة',
           'تجربة ثنائية اللغة عربية وفرنسية مريحة',
           'تواصل فوري عبر واتساب والاتصال الهاتفي',
+        ],
+      },
+      {
+        id: 'immobilier-rabat',
+        index: '05',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'seo', 'whatsapp'],
+        meta: 'الرباط · العقار والتطوير العقاري',
+        title: 'المجال: العقار والتطوير العقاري — الرباط',
+        metric: 'عرض المشاريع السكنية وطلبات الزيارة عبر واتساب',
+        imageKey: 'immobilier-rabat',
+        imageAlt: 'نموذج موقع إلكتروني في مجال العقار والتطوير العقاري بالرباط',
+        summary:
+          'منصة لعرض المشاريع السكنية الحديثة بالرباط مع تصنيف حسب الأحياء وطلب زيارة خاصة مباشرة عبر واتساب. رابط المشروع متاح عند طلب الوصول.',
+        deliverables: [
+          'بطاقات مشاريع واضحة مع المخططات والمواصفات',
+          'سيو محلي للرباط (حي الرياض، السويسي، أكدال)',
+          'طلب الكتيب وحجز موعد المعاينة عبر واتساب',
+        ],
+      },
+      {
+        id: 'avocat-casablanca',
+        index: '06',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'seo'],
+        meta: 'الدار البيضاء · المحاماة وقانون الأعمال',
+        title: 'المجال: مكتب محاماة وقانون الأعمال — الدار البيضاء',
+        metric: 'واجهة مؤسساتية وسيو قانوني بالدار البيضاء',
+        imageKey: 'avocat-casablanca',
+        imageAlt: 'نموذج موقع إلكتروني لمكتب محاماة وقانون الأعمال بالدار البيضاء',
+        summary:
+          'موقع مؤسساتي رصين يبرز مجالات التخصص (قانون الشركات، الجبايات، النزاعات التجارية) وطلب الاستشارة بسرية تامة. رابط المشروع متاح عند طلب الوصول.',
+        deliverables: [
+          'صفحات مخصصة لكل مجال تخصص قانوني',
+          'بيانات منظمة Schema.org للخدمات القانونية',
+          'نموذج تواصل متوافق مع القانون 09-08',
+        ],
+      },
+      {
+        id: 'restaurant-marrakech',
+        index: '07',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'whatsapp'],
+        meta: 'مراكش · المطاعم والضيافة',
+        title: 'المجال: المطاعم الفاخرة وتراس مراكش — مراكش',
+        metric: 'قائمة طعام رقمية وحجوزات مباشرة عبر واتساب',
+        imageKey: 'restaurant-marrakech',
+        imageAlt: 'نموذج موقع إلكتروني في مجال المطاعم والضيافة بمراكش',
+        summary:
+          'تجربة رقمية راقية تبرز الأجواء وقائمة الطعام الموسمية مع حجز الطاولات بسرعة على الهاتف بالفرنسية والإنجليزية. رابط المشروع متاح عند طلب الوصول.',
+        deliverables: [
+          'قائمة طعام رقمية سريعة بدون ملفات PDF ثقيلة',
+          'زر حجز طاولة مباشر عبر واتساب',
+          'ربط موقع خرائط جوجل ومواعيد العمل',
+        ],
+      },
+      {
+        id: 'ecommerce-casablanca',
+        index: '08',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'seo', 'whatsapp'],
+        meta: 'الدار البيضاء · التجارة الإلكترونية والتجميل',
+        title: 'المجال: التجارة الإلكترونية ومستحضرات التجميل — الدار البيضاء',
+        metric: 'متجر سريع على الهاتف وطلب عبر واتساب',
+        imageKey: 'ecommerce-casablanca',
+        imageAlt: 'نموذج متجر إلكتروني لمستحضرات التجميل الطبيعية بالدار البيضاء',
+        summary:
+          'متجر إلكتروني مصمم للتصفح السريع عبر الهاتف في المغرب مع توصيل لمختلف المدن وتأكيد الطلبات عبر واتساب. رابط المشروع متاح عند طلب الوصول.',
+        deliverables: [
+          'صفحات منتجات محسنة لمحركات البحث وسرعة الجوال',
+          'مسار شراء مبسط ملائم للدفع عند الاستلام',
+          'تتبع وتأكيد الطلبات مباشرة عبر واتساب',
+        ],
+      },
+      {
+        id: 'logistique-tanger',
+        index: '09',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'whatsapp'],
+        meta: 'طنجة · اللوجستيك والنقل الدولي',
+        title: 'المجال: اللوجستيك والعبور الدولي — طنجة',
+        metric: 'طلبات تسعير الشحن الدولي حول طنجة المتوسط',
+        imageKey: 'logistique-tanger',
+        imageAlt: 'نموذج موقع إلكتروني في مجال اللوجستيك والشحن البحري بطنجة',
+        summary:
+          'عرض منظم لخدمات الشحن البحري والبري والتخليص الجمركي بمحيط ميناء طنجة المتوسط مع نموذج مختصر لطلب التسعير. رابط المشروع متاح عند طلب الوصول.',
+        deliverables: [
+          'صفحات خطوط النقل بين المغرب وأوروبا بلغات متعددة',
+          'نموذج تسعير شحن سريع (الحجم، الوجهة، الميناء)',
+          'تواصل فوري مع فريق العمليات عبر واتساب',
+        ],
+      },
+      {
+        id: 'education-fes',
+        index: '10',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'seo'],
+        meta: 'فاس · التعليم العالي والتكوين',
+        title: 'المجال: مدرسة عليا والتكوين المستمر — فاس',
+        metric: 'تنظيم المسالك الدراسية والتسجيل الأولي المحلي',
+        imageKey: 'education-fes',
+        imageAlt: 'نموذج موقع إلكتروني لمؤسسة تعليم عالٍ وتكوين بفاس',
+        summary:
+          'بوابة أكاديمية واضحة تمكن الطلبة وأولياء الأمور من الاطلاع على الشعب وشروط القبول ومواعيد التسجيل. رابط المشروع متاح عند طلب الوصول.',
+        deliverables: [
+          'هيكلة واضحة للشعب والدبلومات وشروط الولوج',
+          'سيو محلي لفاس مع بيانات EducationalOrganization',
+          'مسار إلكتروني لطلب ملف الترشح والتوجيه',
+        ],
+      },
+      {
+        id: 'tourisme-agadir',
+        index: '11',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'seo', 'whatsapp'],
+        meta: 'أكادير · السياحة والفندقة',
+        title: 'المجال: فندقة بوتيك وإقامات سياحية — أكادير',
+        metric: 'حجوزات مباشرة بدون عمولات منصات الوساطة',
+        imageKey: 'tourisme-agadir',
+        imageAlt: 'نموذج موقع إلكتروني في مجال الفندقة والسياحة الشاطئية بأكادير',
+        summary:
+          'واجهة بصرية جذابة لمؤسسة إيواء سياحي ساحلية بأكادير تبرز الأجنحة والخدمات مع إمكانية الحجز المباشر عبر واتساب. رابط المشروع متاح عند طلب الوصول.',
+        deliverables: [
+          'عرض متعدد اللغات للأجنحة والتجارب السياحية',
+          'سيو محلي لأكادير وتهيئة ملف Google Business Profile',
+          'زر حجز مباشر والتواصل الفوري عبر واتساب',
+        ],
+      },
+      {
+        id: 'expert-comptable-casablanca',
+        index: '12',
+        to: '#demande-acces-realisations',
+        categories: ['seo', 'whatsapp'],
+        meta: 'الدار البيضاء · الخبرة المحاسبية والضرائب',
+        title: 'المجال: الخبرة المحاسبية والاستشارة الجبائية — الدار البيضاء',
+        metric: 'استقطاب عملاء الشركات وحجز المواعيد محلياً',
+        imageKey: 'expert-comptable-casablanca',
+        imageAlt: 'نموذج موقع إلكتروني لمكتب خبرة محاسبية واستشارة بالدار البيضاء',
+        summary:
+          'منظومة ظهور محلي موجهة لمسيري المقاولات الصغرى والمتوسطة والمؤسسين بالدار البيضاء مع مسار واضح لطلب اجتماع أولي. رابط المشروع متاح عند طلب الوصول.',
+        deliverables: [
+          'صفحات خدمات (تأسيس الشركات، المحاسبة، المواكبة الضريبية)',
+          'تحسين الظهور في خرائط جوجل الدار البيضاء',
+          'فرز الطلبات مباشرة عبر واتساب والاتصال الهاتفي',
+        ],
+      },
+      {
+        id: 'auto-location-marrakech',
+        index: '13',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'seo', 'whatsapp'],
+        meta: 'مراكش · السيارات والتنقل',
+        title: 'المجال: كراء السيارات الفاخرة — مراكش',
+        metric: 'أسطول متوافق مع الجوال وحجز فوري بالمطار',
+        imageKey: 'auto-location-marrakech',
+        imageAlt: 'نموذج موقع إلكتروني في مجال كراء السيارات الفاخرة بمراكش',
+        summary:
+          'كتالوج سيارات سريع التصفح مخصص لمسافري مطار مراكش المنارة مع بطاقات واضحة وتأكيد التوفر عبر واتساب. رابط المشروع متاح عند طلب الوصول.',
+        deliverables: [
+          'معرض أسطول سريع التحميل على شبكة الهاتف',
+          'سيو محلي لمطار مراكش وحي جيليز',
+          'رسائل واتساب معبأة تلقائياً حسب السيارة والتاريخ',
+        ],
+      },
+      {
+        id: 'architecture-rabat',
+        index: '14',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'seo'],
+        meta: 'الرباط · الهندسة المعمارية والتصميم',
+        title: 'المجال: مكتب هندسة معمارية وتصميم داخلي — الرباط',
+        metric: 'معرض أعمال تحريري وسيو للمشاريع المعمارية',
+        imageKey: 'architecture-rabat',
+        imageAlt: 'نموذج موقع إلكتروني لمكتب هندسة معمارية وتصميم داخلي بالرباط',
+        summary:
+          'معرض أعمال أنيق يسلط الضوء على مشاريع الفيلات والمكاتب والتهيئة الداخلية بتجربة تصفح سلسة على الحاسوب والهاتف. رابط المشروع متاح عند طلب الوصول.',
+        deliverables: [
+          'تصميم تحريري مخصص لإبراز الصور المعمارية بدقة',
+          'سيو محلي بالرباط لمشاريع الفيلات والمكاتب',
+          'نموذج تقديم معطيات المشروع الجديد للتواصل المهني',
         ],
       },
     ],
@@ -437,6 +821,196 @@ export const PORTFOLIO_COPY: Record<Locale, PortfolioPageCopy> = {
           'Anfa & Greater Casablanca local SEO markup',
           'Smooth French / Arabic RTL patient navigation',
           'Direct WhatsApp & clinic reception call triggers',
+        ],
+      },
+      {
+        id: 'immobilier-rabat',
+        index: '05',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'seo', 'whatsapp'],
+        meta: 'RABAT · REAL ESTATE & DEVELOPMENT',
+        title: 'Domain: Real Estate & Property Development — Rabat',
+        metric: 'Residential catalog & WhatsApp viewing requests',
+        imageKey: 'immobilier-rabat',
+        imageAlt:
+          'Preview of a real estate and property development web platform in Rabat',
+        summary:
+          'Digital showcase for new residential developments in Rabat with district filtering and private viewing requests via WhatsApp. Full link provided upon access request.',
+        deliverables: [
+          'Structured program pages with floor plans and specs',
+          'Rabat local SEO (Hay Riad, Souissi, Agdal)',
+          'Brochure & private viewing requests via WhatsApp',
+        ],
+      },
+      {
+        id: 'avocat-casablanca',
+        index: '06',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'seo'],
+        meta: 'CASABLANCA · LEGAL & CORPORATE LAW',
+        title: 'Domain: Law Firm & Corporate Advisory — Casablanca',
+        metric: 'Institutional architecture & legal SEO Casablanca',
+        imageKey: 'avocat-casablanca',
+        imageAlt:
+          'Preview of a corporate law firm website in Casablanca',
+        summary:
+          'Restrained institutional website detailing core practice areas (corporate, tax, commercial litigation) and confidential consultation intake. Full link provided upon access request.',
+        deliverables: [
+          'Dedicated pages per legal practice area',
+          'LegalService Schema.org & local business profile',
+          'Law 09-08 compliant consultation request form',
+        ],
+      },
+      {
+        id: 'restaurant-marrakech',
+        index: '07',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'whatsapp'],
+        meta: 'MARRAKECH · DINING & HOSPITALITY',
+        title: 'Domain: Fine Dining & Rooftop Lounge — Marrakech',
+        metric: 'Mobile digital menu & WhatsApp reservations',
+        imageKey: 'restaurant-marrakech',
+        imageAlt:
+          'Preview of a fine dining restaurant website in Marrakech',
+        summary:
+          'Editorial hospitality site highlighting atmosphere, seasonal menu, and fast mobile table reservations in French and English. Full link provided upon access request.',
+        deliverables: [
+          'Fast bilingual mobile menu with zero heavy PDFs',
+          'One-tap WhatsApp table reservation trigger',
+          'Synced Google Maps directions & opening hours',
+        ],
+      },
+      {
+        id: 'ecommerce-casablanca',
+        index: '08',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'seo', 'whatsapp'],
+        meta: 'CASABLANCA · E-COMMERCE & BEAUTY',
+        title: 'Domain: E-Commerce & Botanical Cosmetics — Casablanca',
+        metric: 'Fast mobile store & WhatsApp-assisted checkout',
+        imageKey: 'ecommerce-casablanca',
+        imageAlt:
+          'Preview of a botanical cosmetics e-commerce storefront in Casablanca',
+        summary:
+          'Mobile-first Moroccan storefront featuring detailed product sheets, nationwide delivery clarity, and WhatsApp order confirmation. Full link provided upon access request.',
+        deliverables: [
+          'SEO-ready product pages tuned for mobile speed',
+          'Streamlined checkout adapted for cash on delivery',
+          'Integrated WhatsApp order follow-up flow',
+        ],
+      },
+      {
+        id: 'logistique-tanger',
+        index: '09',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'whatsapp'],
+        meta: 'TANGIER · LOGISTICS & FREIGHT B2B',
+        title: 'Domain: Logistics & International Freight — Tangier',
+        metric: 'B2B freight quoting across Tanger Med corridors',
+        imageKey: 'logistique-tanger',
+        imageAlt:
+          'Preview of a freight logistics and maritime transport website in Tangier',
+        summary:
+          'Structured overview of sea freight, road transport, and customs brokerage around Tanger Med with a short B2B quote intake. Full link provided upon access request.',
+        deliverables: [
+          'Europe–Morocco corridor pages in French and English',
+          'Short freight RFQ form (volume, origin, port)',
+          'Direct WhatsApp routing to operations desk',
+        ],
+      },
+      {
+        id: 'education-fes',
+        index: '10',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'seo'],
+        meta: 'FES · HIGHER EDUCATION & TRAINING',
+        title: 'Domain: Higher Education & Executive School — Fes',
+        metric: 'Structured programs & local admissions intake',
+        imageKey: 'education-fes',
+        imageAlt:
+          'Preview of a private higher education campus website in Fes',
+        summary:
+          'Clear academic portal guiding prospective students and parents through degree tracks, admission requirements, and enrollment dates. Full link provided upon access request.',
+        deliverables: [
+          'Program architecture organized by degree and level',
+          'Fes local SEO & EducationalOrganization markup',
+          'Guided admissions dossier request workflow',
+        ],
+      },
+      {
+        id: 'tourisme-agadir',
+        index: '11',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'seo', 'whatsapp'],
+        meta: 'AGADIR · TOURISM & HOSPITALITY',
+        title: 'Domain: Boutique Coastal Resort & Stays — Agadir',
+        metric: 'Direct booking inquiries without OTA fees',
+        imageKey: 'tourisme-agadir',
+        imageAlt:
+          'Preview of a boutique coastal resort website in Agadir',
+        summary:
+          'Atmospheric showcase for a coastal hospitality property in Agadir presenting suites, experiences, and direct reservation contact. Full link provided upon access request.',
+        deliverables: [
+          'Bilingual FR / EN presentation of suites and amenities',
+          'Agadir local SEO & Google Business Profile alignment',
+          'Direct booking inquiry button via WhatsApp',
+        ],
+      },
+      {
+        id: 'expert-comptable-casablanca',
+        index: '12',
+        to: '#demande-acces-realisations',
+        categories: ['seo', 'whatsapp'],
+        meta: 'CASABLANCA · ACCOUNTING & TAX ADVISORY',
+        title: 'Domain: Chartered Accounting & Tax Advisory — Casablanca',
+        metric: 'Local B2B acquisition & consultation booking',
+        imageKey: 'expert-comptable-casablanca',
+        imageAlt:
+          'Preview of a chartered accounting and advisory firm website in Casablanca',
+        summary:
+          'Local visibility setup targeting SME founders and executives in Casablanca with a direct path to schedule an initial advisory call. Full link provided upon access request.',
+        deliverables: [
+          'Service pages (incorporation, accounting, tax compliance)',
+          'Casablanca Google Maps optimization & Schema.org',
+          'Lead qualification via WhatsApp and phone calls',
+        ],
+      },
+      {
+        id: 'auto-location-marrakech',
+        index: '13',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'seo', 'whatsapp'],
+        meta: 'MARRAKECH · AUTOMOTIVE & MOBILITY',
+        title: 'Domain: Premium Car Rental & Mobility — Marrakech',
+        metric: 'Mobile fleet catalog & airport WhatsApp booking',
+        imageKey: 'auto-location-marrakech',
+        imageAlt:
+          'Preview of a luxury car rental website in Marrakech',
+        summary:
+          'Mobile fleet catalog tailored for travelers arriving at Marrakech Menara Airport with concise vehicle sheets and instant WhatsApp availability checks. Full link provided upon access request.',
+        deliverables: [
+          'Fast-loading mobile fleet gallery on cellular networks',
+          'Marrakech Airport & Gueliz local SEO coverage',
+          'Pre-filled WhatsApp messages by vehicle and dates',
+        ],
+      },
+      {
+        id: 'architecture-rabat',
+        index: '14',
+        to: '#demande-acces-realisations',
+        categories: ['web', 'seo'],
+        meta: 'RABAT · ARCHITECTURE & INTERIOR DESIGN',
+        title: 'Domain: Architecture Studio & Interior Design — Rabat',
+        metric: 'Editorial portfolio & bespoke project SEO',
+        imageKey: 'architecture-rabat',
+        imageAlt:
+          'Preview of an architecture and interior design studio website in Rabat',
+        summary:
+          'Minimalist portfolio showcasing residential villas, workspaces, and interior transformations with fluid navigation across desktop and mobile. Full link provided upon access request.',
+        deliverables: [
+          'Editorial grid tuned for high-resolution architectural visuals',
+          'Rabat local SEO for villas, offices, and renovations',
+          'Structured brief intake form for new commissions',
         ],
       },
     ],

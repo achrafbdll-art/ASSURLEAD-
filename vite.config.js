@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { forwardLeadToWebhook } from './src/server/leadWebhookService.js';
+import { extractClientIp, forwardLeadToWebhook } from './src/server/leadWebhookService.js';
 
 function leadWebhookDevPlugin() {
   return {
@@ -35,7 +35,9 @@ function leadWebhookDevPlugin() {
           if (res.writableEnded) return;
           try {
             const payload = raw ? JSON.parse(raw) : {};
-            const result = await forwardLeadToWebhook(payload);
+            const result = await forwardLeadToWebhook(payload, {
+              clientIp: extractClientIp(req),
+            });
             res.statusCode = result.status;
             res.setHeader('Content-Type', 'application/json; charset=utf-8');
             res.setHeader('Cache-Control', 'no-store, max-age=0');

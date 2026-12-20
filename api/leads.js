@@ -1,4 +1,4 @@
-import { forwardLeadToWebhook } from '../src/server/leadWebhookService.js';
+import { extractClientIp, forwardLeadToWebhook } from '../src/server/leadWebhookService.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -11,7 +11,9 @@ export default async function handler(req, res) {
       typeof req.body === 'string'
         ? JSON.parse(req.body || '{}')
         : req.body || {};
-    const result = await forwardLeadToWebhook(body);
+    const result = await forwardLeadToWebhook(body, {
+      clientIp: extractClientIp(req),
+    });
     return res.status(result.status).json(result.body);
   } catch {
     return res.status(400).json({ ok: false, error: 'Requête JSON invalide.' });

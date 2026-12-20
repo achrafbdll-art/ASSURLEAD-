@@ -13,10 +13,12 @@ interface LeadFormProps {
   locale?: Locale;
   defaultCityOrCompany?: string;
   defaultGoal?: string;
+  requireEmail?: boolean;
 }
 
-type InvalidField = 'name' | 'phone' | 'company' | 'consent' | null;
+type InvalidField = 'name' | 'phone' | 'email' | 'company' | 'consent' | null;
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DIRECT_EMAIL_RECIPIENT = 'achrafbdll@gmail.com';
 const FORMSUBMIT_AJAX_ENDPOINT = `https://formsubmit.co/ajax/${encodeURIComponent(DIRECT_EMAIL_RECIPIENT)}`;
 
@@ -24,6 +26,8 @@ const FORM_COPY = {
   fr: {
     nameError: 'Merci d’indiquer votre nom complet (au moins 2 caractères).',
     phoneError: 'Merci d’indiquer un numéro de téléphone ou WhatsApp valide (au moins 8 chiffres).',
+    emailRequiredError: 'Merci d’indiquer une adresse e-mail valide pour recevoir votre réponse.',
+    emailInvalidError: 'L’adresse e-mail saisie semble invalide.',
     companyError:
       'Merci d’indiquer votre ville et le nom de votre entreprise.',
     consentError:
@@ -43,6 +47,9 @@ const FORM_COPY = {
     namePlaceholder: 'Ex. Salma El Idrissi',
     phoneLabel: 'Téléphone / WhatsApp *',
     phonePlaceholder: '06 00 00 00 00',
+    emailLabel: 'E-mail (optionnel)',
+    emailRequiredLabel: 'E-mail professionnel *',
+    emailPlaceholder: 'Ex. nom@entreprise.ma',
     companyLabel: 'Ville & Entreprise *',
     companyPlaceholder: 'Ex. Casablanca · Cabinet / Entreprise',
     goalLabel: 'Votre besoin (optionnel)',
@@ -57,6 +64,8 @@ const FORM_COPY = {
   ar: {
     nameError: 'يرجى إدخال الاسم الكامل (حرفين على الأقل).',
     phoneError: 'يرجى إدخال رقم هاتف أو واتساب صحيح (8 أرقام على الأقل).',
+    emailRequiredError: 'يرجى إدخال بريد إلكتروني صحيح للتوصل بالرد والروابط.',
+    emailInvalidError: 'صيغة البريد الإلكتروني المدخل غير صحيحة.',
     companyError: 'يرجى تحديد المدينة واسم النشاط أو الشركة.',
     consentError:
       'يرجى تحديد خانة الموافقة على معالجة بياناتك وفق القانون 09-08 قبل الإرسال.',
@@ -75,6 +84,9 @@ const FORM_COPY = {
     namePlaceholder: 'مثال: سلمى الإدريسي',
     phoneLabel: 'رقم الهاتف أو واتساب *',
     phonePlaceholder: '06 00 00 00 00',
+    emailLabel: 'البريد الإلكتروني (اختياري)',
+    emailRequiredLabel: 'البريد الإلكتروني المهني *',
+    emailPlaceholder: 'مثال: contact@company.ma',
     companyLabel: 'المدينة واسم الشركة *',
     companyPlaceholder: 'مثال: الدار البيضاء · مكتب / شركة',
     goalLabel: 'احتياجك (اختياري)',
@@ -89,6 +101,8 @@ const FORM_COPY = {
   en: {
     nameError: 'Please enter your full name (at least 2 characters).',
     phoneError: 'Please enter a valid phone or WhatsApp number (at least 8 digits).',
+    emailRequiredError: 'Please enter a valid email address to receive our reply.',
+    emailInvalidError: 'The email address provided appears to be invalid.',
     companyError: 'Please enter your city and company name.',
     consentError:
       'Please check the Law 09-08 privacy consent box before sending.',
@@ -107,6 +121,9 @@ const FORM_COPY = {
     namePlaceholder: 'e.g. Salma El Idrissi',
     phoneLabel: 'Phone / WhatsApp *',
     phonePlaceholder: '+212 6 00 00 00 00',
+    emailLabel: 'Email (optional)',
+    emailRequiredLabel: 'Business Email *',
+    emailPlaceholder: 'e.g. name@company.ma',
     companyLabel: 'City & Company *',
     companyPlaceholder: 'e.g. Casablanca · Practice / Company',
     goalLabel: 'Your goal (optional)',
@@ -139,10 +156,12 @@ export function LeadForm({
   locale = 'fr',
   defaultCityOrCompany = '',
   defaultGoal = '',
+  requireEmail = false,
 }: LeadFormProps) {
   const t = FORM_COPY[locale];
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
   const [companyCity, setCompanyCity] = useState(defaultCityOrCompany);
   const [goal, setGoal] = useState(defaultGoal);
   const [consent, setConsent] = useState(false);
@@ -157,6 +176,7 @@ export function LeadForm({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const nameRef = useRef<HTMLInputElement | null>(null);
   const phoneRef = useRef<HTMLInputElement | null>(null);
+  const emailRef = useRef<HTMLInputElement | null>(null);
   const companyRef = useRef<HTMLInputElement | null>(null);
   const consentRef = useRef<HTMLInputElement | null>(null);
 
@@ -204,6 +224,7 @@ export function LeadForm({
 
     const cleanName = name.trim();
     const cleanPhone = phone.trim();
+    const cleanEmail = email.trim();
     const cleanCompany = companyCity.trim();
     const cleanGoal = goal.trim();
 
@@ -214,6 +235,16 @@ export function LeadForm({
 
     if (cleanPhone.replace(/[^\d+]/g, '').length < 8) {
       focusInvalidField('phone', t.phoneError, phoneRef.current);
+      return;
+    }
+
+    if (requireEmail && !EMAIL_REGEX.test(cleanEmail)) {
+      focusInvalidField('email', t.emailRequiredError, emailRef.current);
+      return;
+    }
+
+    if (cleanEmail && !EMAIL_REGEX.test(cleanEmail)) {
+      focusInvalidField('email', t.emailInvalidError, emailRef.current);
       return;
     }
 
@@ -236,6 +267,7 @@ export function LeadForm({
     let sent = false;
     let pendingActivation = false;
     let webhookDelivered = false;
+    let serverTimedOut = false;
 
     try {
       const response = await fetchWithTimeout(
@@ -246,6 +278,7 @@ export function LeadForm({
           body: JSON.stringify({
             name: cleanName,
             phone: cleanPhone,
+            email: cleanEmail || undefined,
             companyCity: cleanCompany,
             goal: cleanGoal,
             page: pageSlug,
@@ -254,79 +287,90 @@ export function LeadForm({
             honeypot,
           }),
         },
-        9000
+        14000
       );
       const data = await response.json().catch(() => null);
       sent = Boolean(response.ok && data?.emailSent);
       webhookDelivered = Boolean(response.ok && data?.webhookSent);
       pendingActivation = Boolean(data?.activationPending);
+      serverTimedOut = Boolean(data?.timedOut);
     } catch {
       sent = false;
     }
 
-    // Relais officiel FormSubmit /ajax/ en JSON dès que le serveur n'a pas confirmé l'e-mail
-    if (!sent && !honeypot.trim()) {
+    // Relais direct FormSubmit uniquement si le serveur n'a pas déjà envoyé la requête ou confirmé l'e-mail
+    if (!sent && !serverTimedOut && !honeypot.trim()) {
       const resolvedGoal =
         cleanGoal || 'Demande d’audit gratuit sous 48 h ouvrées';
-      const sourceLabel = `${pageSlug} (${locale.toUpperCase()})`;
-      const subjectLine = `[Nouveau Lead AssurLeadCom] ${cleanName} - ${cleanPhone} (${cleanCompany})`;
+      const safePage =
+        pageSlug.startsWith('/') && !pageSlug.startsWith('//') ? pageSlug : `/${pageSlug.replace(/^\/+/, '')}`;
+      const fullPageUrl = `https://www.assurleadcom.com${safePage}`;
+      const sourceLabel = `${fullPageUrl} (${locale.toUpperCase()})`;
+      const digitsPhone = cleanPhone.replace(/[^\d]/g, '');
+      const waDigits = digitsPhone.startsWith('0')
+        ? `212${digitsPhone.slice(1)}`
+        : digitsPhone;
+      const waLink = waDigits.length >= 8 ? `https://wa.me/${waDigits}` : '';
+      const dateMaroc = (() => {
+        try {
+          return new Intl.DateTimeFormat('fr-FR', {
+            timeZone: 'Africa/Casablanca',
+            dateStyle: 'full',
+            timeStyle: 'short',
+          }).format(new Date());
+        } catch {
+          return new Date().toISOString();
+        }
+      })();
+      const subjectLine = `[Nouveau Lead AssurLeadCom] ${cleanName} — ${cleanCompany} (${cleanPhone})`;
       const fullMessage = [
         'Nouveau prospect AssurLeadCom',
-        `Nom complet : ${cleanName}`,
-        `Téléphone / WhatsApp : ${cleanPhone}`,
-        `Ville & Entreprise : ${cleanCompany}`,
-        `Besoin / Projet : ${resolvedGoal}`,
-        `Page source : ${sourceLabel}`,
-      ].join('\n');
+        `Nom complet           : ${cleanName}`,
+        `Téléphone / WhatsApp  : ${cleanPhone}`,
+        `E-mail                : ${cleanEmail || 'Non renseigné'}`,
+        `Ville & Entreprise    : ${cleanCompany}`,
+        `Besoin / Projet       : ${resolvedGoal}`,
+        `Page d'origine        : ${sourceLabel}`,
+        `Consentement 09-08    : Oui — accepté`,
+        `Date (Maroc)          : ${dateMaroc}`,
+        waLink ? `Répondre sur WhatsApp : ${waLink}` : null,
+      ]
+        .filter(Boolean)
+        .join('\n');
 
       const formFields: Record<string, string> = {
-        name: cleanName,
-        phone: cleanPhone,
-        company: cleanCompany,
-        goal: resolvedGoal,
-        page: sourceLabel,
+        'Nom complet': cleanName,
+        'Téléphone / WhatsApp': cleanPhone,
+        'E-mail': cleanEmail || 'Non renseigné',
+        'Ville & Entreprise': cleanCompany,
+        'Besoin / Projet': resolvedGoal,
+        'Page d’origine': sourceLabel,
+        'Lien WhatsApp': waLink,
+        'Consentement Loi 09-08': 'Oui — accepté',
+        'Date (Maroc)': dateMaroc,
         message: fullMessage,
+        ...(cleanEmail ? { email: cleanEmail, _replyto: cleanEmail } : {}),
         _subject: subjectLine,
+        _template: 'table',
         _captcha: 'false',
       };
 
-      const tryAjaxJson = async () => {
+      const submitFormSubmit = async (asUrlEncoded: boolean) => {
         const fsRes = await fetchWithTimeout(
           FORMSUBMIT_AJAX_ENDPOINT,
           {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Accept: 'application/json',
-            },
-            body: JSON.stringify(formFields),
+            headers: asUrlEncoded
+              ? { Accept: 'application/json' }
+              : {
+                  'Content-Type': 'application/json',
+                  Accept: 'application/json',
+                },
+            body: asUrlEncoded
+              ? new URLSearchParams(formFields)
+              : JSON.stringify(formFields),
           },
-          10000
-        );
-        const fsData = await fsRes.json().catch(() => null);
-        const fsMsg = String(fsData?.message || '').toLowerCase();
-        const fsPending =
-          fsMsg.includes('activat') || fsMsg.includes('confirm');
-        if (
-          fsRes.ok &&
-          (fsData?.success === true || fsData?.success === 'true' || fsPending)
-        ) {
-          sent = true;
-          pendingActivation = fsPending;
-        }
-      };
-
-      const tryAjaxUrlEncoded = async () => {
-        const fsRes = await fetchWithTimeout(
-          FORMSUBMIT_AJAX_ENDPOINT,
-          {
-            method: 'POST',
-            headers: {
-              Accept: 'application/json',
-            },
-            body: new URLSearchParams(formFields),
-          },
-          9000
+          18000
         );
         const fsData = await fsRes.json().catch(() => null);
         const fsMsg = String(fsData?.message || '').toLowerCase();
@@ -342,21 +386,21 @@ export function LeadForm({
       };
 
       try {
-        await tryAjaxJson();
-      } catch {
-        sent = false;
-      }
-
-      if (!sent) {
-        try {
-          await tryAjaxUrlEncoded();
-        } catch {
-          sent = false;
+        await submitFormSubmit(false);
+      } catch (err) {
+        // Ne pas envoyer un doublon si la requête a simplement expiré après envoi
+        const isAbort = err instanceof Error && err.name === 'AbortError';
+        if (!isAbort) {
+          try {
+            await submitFormSubmit(true);
+          } catch {
+            sent = false;
+          }
         }
       }
     }
 
-    if (!sent && !webhookDelivered && !honeypot.trim()) {
+    if (!sent && !webhookDelivered && !serverTimedOut && !honeypot.trim()) {
       setSubmitting(false);
       setError(t.deliveryError);
       return;
@@ -372,15 +416,16 @@ export function LeadForm({
 
   const cleanName = name.trim();
   const cleanPhone = phone.trim();
+  const cleanEmail = email.trim();
   const cleanCompany = companyCity.trim();
   const cleanGoal = goal.trim();
 
   const whatsappSummary =
     locale === 'ar'
-      ? `مرحباً AssurLeadCom، أرغب في تدقيق مجاني خلال 48 ساعة عمل.\nالاسم: ${cleanName}\nالهاتف: ${cleanPhone}\nالمدينة/الشركة: ${cleanCompany}${cleanGoal ? `\nالهدف: ${cleanGoal}` : ''}`
+      ? `مرحباً AssurLeadCom، أرغب في تدقيق مجاني خلال 48 ساعة عمل.\nالاسم: ${cleanName}\nالهاتف: ${cleanPhone}${cleanEmail ? `\nالبريد الإلكتروني: ${cleanEmail}` : ''}\nالمدينة/الشركة: ${cleanCompany}${cleanGoal ? `\nالهدف: ${cleanGoal}` : ''}`
       : locale === 'en'
-        ? `Hello AssurLeadCom, I am requesting my free audit within 48 business hours.\nName: ${cleanName}\nPhone: ${cleanPhone}\nCity / Company: ${cleanCompany}${cleanGoal ? `\nGoal: ${cleanGoal}` : ''}`
-        : `Bonjour AssurLeadCom, je demande mon audit gratuit sous 48 h ouvrées.\nNom : ${cleanName}\nTéléphone : ${cleanPhone}\nVille / Entreprise : ${cleanCompany}${cleanGoal ? `\nObjectif : ${cleanGoal}` : ''}`;
+        ? `Hello AssurLeadCom, I am requesting my free audit within 48 business hours.\nName: ${cleanName}\nPhone: ${cleanPhone}${cleanEmail ? `\nEmail: ${cleanEmail}` : ''}\nCity / Company: ${cleanCompany}${cleanGoal ? `\nGoal: ${cleanGoal}` : ''}`
+        : `Bonjour AssurLeadCom, je demande mon audit gratuit sous 48 h ouvrées.\nNom : ${cleanName}\nTéléphone : ${cleanPhone}${cleanEmail ? `\nE-mail : ${cleanEmail}` : ''}\nVille / Entreprise : ${cleanCompany}${cleanGoal ? `\nObjectif : ${cleanGoal}` : ''}`;
 
   if (submitted) {
     return (
@@ -487,6 +532,29 @@ export function LeadForm({
             aria-invalid={invalidField === 'phone' ? 'true' : undefined}
             aria-describedby={invalidField === 'phone' ? errorId : undefined}
             required
+          />
+        </div>
+
+        <div className="form-step">
+          <label htmlFor="alc-email">
+            {requireEmail ? t.emailRequiredLabel : t.emailLabel}
+          </label>
+          <input
+            ref={emailRef}
+            id="alc-email"
+            type="email"
+            name="email"
+            autoComplete="email"
+            inputMode="email"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              clearFieldError('email');
+            }}
+            placeholder={t.emailPlaceholder}
+            aria-invalid={invalidField === 'email' ? 'true' : undefined}
+            aria-describedby={invalidField === 'email' ? errorId : undefined}
+            required={requireEmail}
           />
         </div>
 

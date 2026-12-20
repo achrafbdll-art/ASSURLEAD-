@@ -23,18 +23,46 @@ export function resolveNotificationRecipient() {
   return EMAIL_REGEX.test(configured) ? configured : DEFAULT_NOTIFICATION_EMAIL;
 }
 
-function formatLeadEmailContent(lead) {
+function sanitizeRelativePagePath(value) {
+  const raw = stripHeaderBreaks(value || '/');
+  if (!raw || raw.startsWith('//') || /^[a-z][a-z0-9+.-]*:/i.test(raw)) {
+    return '/';
+  }
+  return raw.startsWith('/') ? raw : `/${raw}`;
+}
+
+function formatCasablancaDate(isoString) {
+  try {
+    return new Intl.DateTimeFormat('fr-FR', {
+      timeZone: 'Africa/Casablanca',
+      dateStyle: 'full',
+      timeStyle: 'short',
+    }).format(new Date(isoString));
+  } catch {
+    return isoString;
+  }
+}
+
+function buildLeadDetails(lead) {
   const safeName = stripHeaderBreaks(lead.name);
+  const safeFirstName = stripHeaderBreaks(lead.firstName);
+  const safeLastName = stripHeaderBreaks(lead.lastName);
   const safePhone = stripHeaderBreaks(lead.phone);
   const safeCompanyCity = stripHeaderBreaks(lead.companyCity);
   const safeCity = stripHeaderBreaks(lead.city);
   const safeCompany = stripHeaderBreaks(lead.company);
-  const safePage = stripHeaderBreaks(lead.page || '/');
+  const safePage = sanitizeRelativePagePath(lead.page);
+  const fullPageUrl = `https://www.assurleadcom.com${safePage}`;
   const safeLocale = stripHeaderBreaks(lead.locale || 'fr').toUpperCase();
-  const cleanGoal = String(lead.need || lead.goal || 'Demande d’audit gratuit sous 48 h ouvrées').trim();
-  const safeEmail =
-    lead.email && EMAIL_REGEX.test(stripHeaderBreaks(lead.email))
-      ? stripHeaderBreaks(lead.email)
+  const safeSource = stripHeaderBreaks(lead.source || `Site Web AssurLeadCom (${safePage})`);
+  const cleanGoal = String(
+    lead.need || lead.goal || 'Demande d’audit gratuit sous 48 h ouvrées'
+  ).trim();
+  const rawEmail = stripHeaderBreaks(lead.email);
+  const safeEmail = rawEmail && EMAIL_REGEX.test(rawEmail) ? rawEmail : '';
+  const safeBudget =
+    typeof lead.budget === 'number' && Number.isFinite(lead.budget) && lead.budget > 0
+      ? `${Math.round(lead.budget).toLocaleString('fr-FR')} MAD`
       : '';
 
   const digitsPhone = safePhone.replace(/[^\d]/g, '');
@@ -42,24 +70,59 @@ function formatLeadEmailContent(lead) {
     ? `212${digitsPhone.slice(1)}`
     : digitsPhone;
   const waHref = waDigits.length >= 8 ? `https://wa.me/${waDigits}` : '';
-  const timestamp = new Date().toISOString();
+  const telHref = digitsPhone.length >= 8 ? `tel:+${waDigits}` : '';
 
-  const subject = `[Nouveau Lead AssurLeadCom] ${safeName} (${safeCity || safeCompanyCity})`;
+  const timestampIso = stripHeaderBreaks(lead.submittedAt) || new Date().toISOString();
+  const dateMaroc = formatCasablancaDate(timestampIso);
+  const consentLabel = lead.consent === false ? 'Non précisé' : 'Oui — accepté (Loi 09-08)';
+
+  return {
+    safeName,
+    safeFirstName,
+    safeLastName,
+    safePhone,
+    safeCompanyCity,
+    safeCity,
+    safeCompany,
+    safePage,
+    fullPageUrl,
+    safeLocale,
+    safeSource,
+    cleanGoal,
+    safeEmail,
+    safeBudget,
+    waHref,
+    telHref,
+    timestampIso,
+    dateMaroc,
+    consentLabel,
+  };
+}
+
+function formatLeadEmailContent(lead) {
+  const d = buildLeadDetails(lead);
+  const subject = `[Nouveau Lead AssurLeadCom] ${d.safeName} — ${d.safeCity || d.safeCompanyCity} (${d.safePhone})`;
 
   const text = [
     'Nouveau prospect depuis le formulaire de contact AssurLeadCom',
     '============================================================',
-    `Nom complet      : ${safeName}`,
-    `Téléphone / WA   : ${safePhone}`,
-    `Ville / Entrep.  : ${safeCompanyCity}`,
-    `Ville détectée   : ${safeCity}`,
-    `Entreprise       : ${safeCompany}`,
-    safeEmail ? `E-mail           : ${safeEmail}` : null,
-    `Besoin / Projet  : ${cleanGoal}`,
-    `Page source      : https://www.assurleadcom.com${safePage}`,
-    `Langue           : ${safeLocale}`,
-    `Date (UTC)       : ${timestamp}`,
-    waHref ? `Répondre sur WA  : ${waHref}` : null,
+    `Nom complet           : ${d.safeName}`,
+    d.safeFirstName ? `Prénom                : ${d.safeFirstName}` : null,
+    d.safeLastName && d.safeLastName !== '-' ? `Nom                   : ${d.safeLastName}` : null,
+    `Téléphone / WhatsApp  : ${d.safePhone}`,
+    d.safeEmail ? `E-mail                : ${d.safeEmail}` : 'E-mail                : Non renseigné',
+    `Ville & Entreprise    : ${d.safeCompanyCity}`,
+    `Ville détectée        : ${d.safeCity || 'Maroc'}`,
+    `Entreprise            : ${d.safeCompany || d.safeCompanyCity}`,
+    d.safeBudget ? `Budget estimé         : ${d.safeBudget}` : null,
+    `Besoin / Projet       : ${d.cleanGoal}`,
+    `Source                : ${d.safeSource}`,
+    `Page d'origine        : ${d.fullPageUrl}`,
+    `Langue                : ${d.safeLocale}`,
+    `Consentement 09-08    : ${d.consentLabel}`,
+    `Date (Maroc)          : ${d.dateMaroc}`,
+    `Date (UTC)            : ${d.timestampIso}`,
+    d.waHref ? `Répondre sur WhatsApp : ${d.waHref}` : null,
   ]
     .filter(Boolean)
     .join('\n');
@@ -68,32 +131,49 @@ function formatLeadEmailContent(lead) {
 <!doctype html>
 <html lang="fr">
 <body style="margin:0;padding:24px;background:#030714;color:#f8fafc;font-family:Arial,Helvetica,sans-serif;">
-  <div style="max-width:600px;margin:0 auto;background:#07122c;border:1px solid #1e3a5f;border-radius:12px;overflow:hidden;">
+  <div style="max-width:620px;margin:0 auto;background:#07122c;border:1px solid #1e3a5f;border-radius:12px;overflow:hidden;">
     <div style="padding:20px 24px;background:#050d24;border-bottom:1px solid #1e3a5f;">
       <p style="margin:0 0 6px;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#00ff41;font-weight:700;">AssurLeadCom · Nouveau Prospect</p>
-      <h1 style="margin:0;font-size:20px;color:#ffffff;">${escapeHtml(safeName)} — ${escapeHtml(safeCity || safeCompanyCity)}</h1>
+      <h1 style="margin:0;font-size:20px;color:#ffffff;">${escapeHtml(d.safeName)} — ${escapeHtml(d.safeCity || d.safeCompanyCity)}</h1>
     </div>
     <div style="padding:22px 24px;">
       <table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
-        <tr><td style="padding:8px 0;color:#94a3b8;width:150px;">Nom complet</td><td style="padding:8px 0;color:#ffffff;font-weight:700;">${escapeHtml(safeName)}</td></tr>
-        <tr><td style="padding:8px 0;color:#94a3b8;">Téléphone / WhatsApp</td><td style="padding:8px 0;color:#00ff41;font-weight:700;">${escapeHtml(safePhone)}</td></tr>
-        <tr><td style="padding:8px 0;color:#94a3b8;">Ville &amp; Entreprise</td><td style="padding:8px 0;color:#ffffff;">${escapeHtml(safeCompanyCity)}</td></tr>
-        ${safeEmail ? `<tr><td style="padding:8px 0;color:#94a3b8;">E-mail</td><td style="padding:8px 0;color:#ffffff;">${escapeHtml(safeEmail)}</td></tr>` : ''}
-        <tr><td style="padding:8px 0;color:#94a3b8;vertical-align:top;">Besoin</td><td style="padding:8px 0;color:#e2e8f0;">${escapeHtml(cleanGoal).replace(/\n/g, '<br />')}</td></tr>
-        <tr><td style="padding:8px 0;color:#94a3b8;">Page source</td><td style="padding:8px 0;color:#cbd5e1;">https://www.assurleadcom.com${escapeHtml(safePage)} (${escapeHtml(safeLocale)})</td></tr>
-        <tr><td style="padding:8px 0;color:#94a3b8;">Date (UTC)</td><td style="padding:8px 0;color:#94a3b8;">${escapeHtml(timestamp)}</td></tr>
+        <tr><td style="padding:8px 0;color:#94a3b8;width:165px;border-bottom:1px solid #0f2544;">Nom complet</td><td style="padding:8px 0;color:#ffffff;font-weight:700;border-bottom:1px solid #0f2544;">${escapeHtml(d.safeName)}</td></tr>
+        <tr><td style="padding:8px 0;color:#94a3b8;border-bottom:1px solid #0f2544;">Téléphone / WhatsApp</td><td style="padding:8px 0;border-bottom:1px solid #0f2544;">${d.telHref ? `<a href="${escapeHtml(d.telHref)}" style="color:#00ff41;font-weight:700;text-decoration:none;">${escapeHtml(d.safePhone)}</a>` : `<span style="color:#00ff41;font-weight:700;">${escapeHtml(d.safePhone)}</span>`}</td></tr>
+        <tr><td style="padding:8px 0;color:#94a3b8;border-bottom:1px solid #0f2544;">E-mail</td><td style="padding:8px 0;border-bottom:1px solid #0f2544;">${d.safeEmail ? `<a href="mailto:${escapeHtml(d.safeEmail)}" style="color:#38bdf8;text-decoration:none;">${escapeHtml(d.safeEmail)}</a>` : '<span style="color:#64748b;">Non renseigné</span>'}</td></tr>
+        <tr><td style="padding:8px 0;color:#94a3b8;border-bottom:1px solid #0f2544;">Ville &amp; Entreprise</td><td style="padding:8px 0;color:#ffffff;border-bottom:1px solid #0f2544;">${escapeHtml(d.safeCompanyCity)}</td></tr>
+        <tr><td style="padding:8px 0;color:#94a3b8;border-bottom:1px solid #0f2544;">Ville / Entreprise</td><td style="padding:8px 0;color:#cbd5e1;border-bottom:1px solid #0f2544;">${escapeHtml(d.safeCity || 'Maroc')} · ${escapeHtml(d.safeCompany || d.safeCompanyCity)}</td></tr>
+        ${d.safeBudget ? `<tr><td style="padding:8px 0;color:#94a3b8;border-bottom:1px solid #0f2544;">Budget estimé</td><td style="padding:8px 0;color:#ffffff;border-bottom:1px solid #0f2544;">${escapeHtml(d.safeBudget)}</td></tr>` : ''}
+        <tr><td style="padding:8px 0;color:#94a3b8;vertical-align:top;border-bottom:1px solid #0f2544;">Besoin / Projet</td><td style="padding:8px 0;color:#e2e8f0;border-bottom:1px solid #0f2544;">${escapeHtml(d.cleanGoal).replace(/\n/g, '<br />')}</td></tr>
+        <tr><td style="padding:8px 0;color:#94a3b8;border-bottom:1px solid #0f2544;">Source</td><td style="padding:8px 0;color:#cbd5e1;border-bottom:1px solid #0f2544;">${escapeHtml(d.safeSource)}</td></tr>
+        <tr><td style="padding:8px 0;color:#94a3b8;border-bottom:1px solid #0f2544;">Page d’origine</td><td style="padding:8px 0;border-bottom:1px solid #0f2544;"><a href="${escapeHtml(d.fullPageUrl)}" style="color:#38bdf8;text-decoration:none;">${escapeHtml(d.fullPageUrl)}</a> (${escapeHtml(d.safeLocale)})</td></tr>
+        <tr><td style="padding:8px 0;color:#94a3b8;border-bottom:1px solid #0f2544;">Consentement Loi 09-08</td><td style="padding:8px 0;color:#cbd5e1;border-bottom:1px solid #0f2544;">${escapeHtml(d.consentLabel)}</td></tr>
+        <tr><td style="padding:8px 0;color:#94a3b8;">Date (Maroc)</td><td style="padding:8px 0;color:#94a3b8;">${escapeHtml(d.dateMaroc)} (${escapeHtml(d.timestampIso)})</td></tr>
       </table>
-      ${
-        waHref
-          ? `<div style="margin-top:20px;"><a href="${escapeHtml(waHref)}" style="display:inline-block;padding:12px 18px;border-radius:8px;background:#00ff41;color:#030714;font-weight:700;text-decoration:none;font-size:14px;">Contacter sur WhatsApp</a></div>`
-          : ''
-      }
+      <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+        ${
+          d.waHref
+            ? `<a href="${escapeHtml(d.waHref)}" style="display:inline-block;padding:12px 18px;border-radius:8px;background:#00ff41;color:#030714;font-weight:700;text-decoration:none;font-size:14px;">Répondre sur WhatsApp</a>`
+            : ''
+        }
+        ${
+          d.safeEmail
+            ? `<a href="mailto:${escapeHtml(d.safeEmail)}" style="display:inline-block;padding:12px 18px;border-radius:8px;border:1px solid #38bdf8;color:#38bdf8;font-weight:700;text-decoration:none;font-size:14px;">Répondre par e-mail</a>`
+            : ''
+        }
+      </div>
     </div>
   </div>
 </body>
 </html>`.trim();
 
-  return { subject, text, html, replyTo: safeEmail || undefined };
+  return {
+    subject,
+    text,
+    html,
+    replyTo: d.safeEmail || undefined,
+    details: d,
+  };
 }
 
 function cleanEnvSecret(rawValue) {
@@ -223,12 +303,13 @@ async function sendViaResend(recipient, emailContent) {
   };
 }
 
-async function sendViaWeb3Forms(emailContent, lead) {
+async function sendViaWeb3Forms(emailContent) {
   const accessKey = cleanEnvSecret(process.env.WEB3FORMS_ACCESS_KEY);
   if (!accessKey) return { attempted: false, sent: false };
 
+  const d = emailContent.details;
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 5000);
+  const timeoutId = setTimeout(() => controller.abort(), 7000);
 
   try {
     const response = await fetch('https://api.web3forms.com/submit', {
@@ -241,10 +322,23 @@ async function sendViaWeb3Forms(emailContent, lead) {
         access_key: accessKey,
         subject: emailContent.subject,
         from_name: 'AssurLeadCom Formulaire',
-        name: stripHeaderBreaks(lead.name),
-        phone: stripHeaderBreaks(lead.phone),
-        company: stripHeaderBreaks(lead.companyCity),
-        page: stripHeaderBreaks(lead.page || '/'),
+        ...(d.safeEmail ? { email: d.safeEmail, replyto: d.safeEmail } : {}),
+        'Nom complet': d.safeName,
+        ...(d.safeFirstName ? { 'Prénom': d.safeFirstName } : {}),
+        ...(d.safeLastName && d.safeLastName !== '-' ? { Nom: d.safeLastName } : {}),
+        'Téléphone / WhatsApp': d.safePhone,
+        'E-mail': d.safeEmail || 'Non renseigné',
+        'Ville & Entreprise': d.safeCompanyCity,
+        Ville: d.safeCity || 'Maroc',
+        Entreprise: d.safeCompany || d.safeCompanyCity,
+        ...(d.safeBudget ? { 'Budget estimé': d.safeBudget } : {}),
+        'Besoin / Projet': d.cleanGoal,
+        Source: d.safeSource,
+        'Page d’origine': d.fullPageUrl,
+        Langue: d.safeLocale,
+        'Lien WhatsApp': d.waHref || '',
+        'Consentement Loi 09-08': d.consentLabel,
+        'Date (Maroc)': d.dateMaroc,
         message: emailContent.text,
       }),
       signal: controller.signal,
@@ -261,18 +355,10 @@ async function sendViaWeb3Forms(emailContent, lead) {
   }
 }
 
-async function sendViaFormSubmit(recipient, emailContent, lead) {
+async function sendViaFormSubmit(recipient, emailContent) {
+  const d = emailContent.details;
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 900);
-
-  const safeName = stripHeaderBreaks(lead.name);
-  const safePhone = stripHeaderBreaks(lead.phone);
-  const safeCompanyCity = stripHeaderBreaks(lead.companyCity);
-  const safePage = stripHeaderBreaks(lead.page || '/');
-  const safeLocale = stripHeaderBreaks(lead.locale || 'fr').toUpperCase();
-  const cleanGoal = String(
-    lead.need || lead.goal || 'Demande d’audit gratuit sous 48 h ouvrées'
-  ).trim();
+  const timeoutId = setTimeout(() => controller.abort(), 9000);
 
   try {
     const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`;
@@ -285,20 +371,23 @@ async function sendViaFormSubmit(recipient, emailContent, lead) {
         Referer: 'https://www.assurleadcom.com/',
       },
       body: JSON.stringify({
-        name: safeName,
-        phone: safePhone,
-        company: safeCompanyCity,
-        goal: cleanGoal,
-        page: `${safePage} (${safeLocale})`,
-        message: [
-          `Nom complet : ${safeName}`,
-          `Téléphone / WhatsApp : ${safePhone}`,
-          `Ville & Entreprise : ${safeCompanyCity}`,
-          `Besoin / Projet : ${cleanGoal}`,
-          `Page source : ${safePage} (${safeLocale})`,
-        ].join('\n'),
-        ...(emailContent.replyTo ? { email: emailContent.replyTo } : {}),
+        'Nom complet': d.safeName,
+        'Téléphone / WhatsApp': d.safePhone,
+        'E-mail': d.safeEmail || 'Non renseigné',
+        'Ville & Entreprise': d.safeCompanyCity,
+        Ville: d.safeCity || 'Maroc',
+        Entreprise: d.safeCompany || d.safeCompanyCity,
+        ...(d.safeBudget ? { 'Budget estimé': d.safeBudget } : {}),
+        'Besoin / Projet': d.cleanGoal,
+        Source: d.safeSource,
+        'Page d’origine': `${d.fullPageUrl} (${d.safeLocale})`,
+        'Lien WhatsApp': d.waHref || '',
+        'Consentement Loi 09-08': d.consentLabel,
+        'Date (Maroc)': d.dateMaroc,
+        message: emailContent.text,
+        ...(d.safeEmail ? { email: d.safeEmail, _replyto: d.safeEmail } : {}),
         _subject: emailContent.subject,
+        _template: 'table',
         _captcha: 'false',
       }),
       signal: controller.signal,
@@ -315,6 +404,15 @@ async function sendViaFormSubmit(recipient, emailContent, lead) {
       attempted: true,
       sent: isSuccess,
       activationPending,
+      timedOut: false,
+      provider: 'formsubmit',
+    };
+  } catch (err) {
+    return {
+      attempted: true,
+      sent: false,
+      activationPending: false,
+      timedOut: err?.name === 'AbortError',
       provider: 'formsubmit',
     };
   } finally {
@@ -330,7 +428,13 @@ export async function sendLeadEmail(lead) {
     try {
       const smtpResult = await sendViaSmtp(recipient, emailContent);
       if (smtpResult.sent) {
-        return { sent: true, provider: 'smtp', recipient, activationPending: false };
+        return {
+          sent: true,
+          provider: 'smtp',
+          recipient,
+          activationPending: false,
+          timedOut: false,
+        };
       }
     } catch (err) {
       console.warn('[leadEmailService] SMTP delivery error:', err?.responseCode || err?.code || 'unknown');
@@ -341,7 +445,13 @@ export async function sendLeadEmail(lead) {
     try {
       const resendResult = await sendViaResend(recipient, emailContent);
       if (resendResult.sent) {
-        return { sent: true, provider: 'resend', recipient, activationPending: false };
+        return {
+          sent: true,
+          provider: 'resend',
+          recipient,
+          activationPending: false,
+          timedOut: false,
+        };
       }
       if (resendResult.statusCode) {
         console.warn('[leadEmailService] Resend HTTP status:', resendResult.statusCode);
@@ -353,9 +463,15 @@ export async function sendLeadEmail(lead) {
 
   if (cleanEnvSecret(process.env.WEB3FORMS_ACCESS_KEY)) {
     try {
-      const w3fResult = await sendViaWeb3Forms(emailContent, lead);
+      const w3fResult = await sendViaWeb3Forms(emailContent);
       if (w3fResult.sent) {
-        return { sent: true, provider: 'web3forms', recipient, activationPending: false };
+        return {
+          sent: true,
+          provider: 'web3forms',
+          recipient,
+          activationPending: false,
+          timedOut: false,
+        };
       }
     } catch {
       console.warn('[leadEmailService] Web3Forms delivery failed');
@@ -363,20 +479,30 @@ export async function sendLeadEmail(lead) {
   }
 
   if (cleanEnvSecret(process.env.DISABLE_FORMSUBMIT_RELAY) !== '1') {
-    try {
-      const fsResult = await sendViaFormSubmit(recipient, emailContent, lead);
-      if (fsResult.sent) {
-        return {
-          sent: true,
-          provider: 'formsubmit',
-          recipient,
-          activationPending: Boolean(fsResult.activationPending),
-        };
-      }
-    } catch {
-      // Relais indisponible
+    const fsResult = await sendViaFormSubmit(recipient, emailContent);
+    if (fsResult.sent) {
+      return {
+        sent: true,
+        provider: 'formsubmit',
+        recipient,
+        activationPending: Boolean(fsResult.activationPending),
+        timedOut: false,
+      };
     }
+    return {
+      sent: false,
+      provider: 'formsubmit',
+      recipient,
+      activationPending: false,
+      timedOut: Boolean(fsResult.timedOut),
+    };
   }
 
-  return { sent: false, provider: 'none', recipient, activationPending: false };
+  return {
+    sent: false,
+    provider: 'none',
+    recipient,
+    activationPending: false,
+    timedOut: false,
+  };
 }

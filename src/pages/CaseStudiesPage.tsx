@@ -32,20 +32,41 @@ import { getRouteMetaLocalized } from '../data/routesMeta';
 import {
   EL_OMRANI_COPY,
   PORTFOLIO_COPY,
+  type PortfolioImageKey,
 } from '../data/editorialPagesContent';
-import type { ShowcaseCategory, ShowcaseWorkItem } from '../data/homeContent';
+import type { ShowcaseCategory } from '../data/homeContent';
 import type { RouteMetaEntry } from '../types/seo';
 
 import showcaseSechkiliImg from '../assets/images/showcase_sechkili_marrakech_1795736968376.jpg';
 import showcaseElOmraniImg from '../assets/images/showcase_elomrani_casa_1795736969024.jpg';
 import showcaseNordAirImg from '../assets/images/showcase_nordair_tanger_1795736970111.jpg';
 import showcaseAnfaImg from '../assets/images/showcase_anfa_dental_1795736970533.jpg';
+import showcaseImmobilierRabatImg from '../assets/images/showcase_immobilier_rabat_1797786662691.jpg';
+import showcaseAvocatCasaImg from '../assets/images/showcase_avocat_casa_1797786662124.jpg';
+import showcaseRestaurantMarrakechImg from '../assets/images/showcase_restaurant_marrakech_1797786663169.jpg';
+import showcaseEcommerceCasaImg from '../assets/images/showcase_ecommerce_casa_1797786664602.jpg';
+import showcaseLogistiqueTangerImg from '../assets/images/showcase_logistique_tanger_1797786662746.jpg';
+import showcaseEducationFesImg from '../assets/images/showcase_education_fes_1797786692478.jpg';
+import showcaseTourismeAgadirImg from '../assets/images/showcase_tourisme_agadir_1797786692686.jpg';
+import showcaseComptableCasaImg from '../assets/images/showcase_comptable_casa_1797786693179.jpg';
+import showcaseAutoMarrakechImg from '../assets/images/showcase_auto_marrakech_1797786692413.jpg';
+import showcaseArchitectureRabatImg from '../assets/images/showcase_architecture_rabat_1797786692386.jpg';
 
-const SHOWCASE_IMAGES: Record<ShowcaseWorkItem['imageKey'], string> = {
+const SHOWCASE_IMAGES: Record<PortfolioImageKey, string> = {
   sechkili: showcaseSechkiliImg,
   elomrani: showcaseElOmraniImg,
   nordair: showcaseNordAirImg,
   anfa: showcaseAnfaImg,
+  'immobilier-rabat': showcaseImmobilierRabatImg,
+  'avocat-casablanca': showcaseAvocatCasaImg,
+  'restaurant-marrakech': showcaseRestaurantMarrakechImg,
+  'ecommerce-casablanca': showcaseEcommerceCasaImg,
+  'logistique-tanger': showcaseLogistiqueTangerImg,
+  'education-fes': showcaseEducationFesImg,
+  'tourisme-agadir': showcaseTourismeAgadirImg,
+  'expert-comptable-casablanca': showcaseComptableCasaImg,
+  'auto-location-marrakech': showcaseAutoMarrakechImg,
+  'architecture-rabat': showcaseArchitectureRabatImg,
 };
 
 interface CaseStudiesPageProps {
@@ -485,6 +506,7 @@ export function CaseStudiesPage({
               pageSlug={canonicalPath}
               locale={locale}
               defaultGoal={requestedAccessGoal}
+              requireEmail
             />
           </div>
         </div>

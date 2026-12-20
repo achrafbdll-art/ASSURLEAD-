@@ -80,7 +80,7 @@ function splitFullName(fullName) {
 function splitCityAndCompany(rawCompanyCity) {
   const clean = rawCompanyCity.trim();
   const parts = clean
-    .split(/[·,|/\-]+/)
+    .split(/[·,|/]+|\s+[–—-]\s+/)
     .map((part) => part.trim())
     .filter(Boolean);
 
@@ -120,6 +120,15 @@ function sanitizeString(value, maxLength) {
   return value.trim().slice(0, maxLength);
 }
 
+function sanitizeRelativePagePath(value) {
+  const raw = sanitizeString(value, 160);
+  if (!raw || raw.startsWith('//') || /^[a-z][a-z0-9+.-]*:/i.test(raw)) {
+    return '/';
+  }
+  const normalized = raw.startsWith('/') ? raw : `/${raw}`;
+  return normalized.replace(/[\r\n\t\s]+/g, '');
+}
+
 async function sendToLeadPilot(token, leadPayload) {
   const webhookUrl = resolveValidatedWebhookUrl();
   const controller = new AbortController();
@@ -141,7 +150,50 @@ async function sendToLeadPilot(token, leadPayload) {
   }
 }
 
-export async function forwardLeadToWebhook(rawPayload) {
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX_REQUESTS = 20;
+const rateLimitStore = new Map();
+
+export function extractClientIp(req) {
+  const forwarded = req?.headers?.['x-forwarded-for'];
+  if (typeof forwarded === 'string' && forwarded.trim()) {
+    return forwarded.split(',')[0].trim().slice(0, 64);
+  }
+  const realIp = req?.headers?.['x-real-ip'];
+  if (typeof realIp === 'string' && realIp.trim()) {
+    return realIp.trim().slice(0, 64);
+  }
+  return String(req?.socket?.remoteAddress || 'unknown').slice(0, 64);
+}
+
+function checkLeadRateLimit(clientIp) {
+  const key = clientIp || 'unknown';
+  const now = Date.now();
+  const entry = rateLimitStore.get(key);
+  if (!entry || now >= entry.resetAt) {
+    if (rateLimitStore.size > 500) {
+      for (const [k, v] of rateLimitStore.entries()) {
+        if (now >= v.resetAt) rateLimitStore.delete(k);
+      }
+    }
+    rateLimitStore.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return true;
+  }
+  if (entry.count >= RATE_LIMIT_MAX_REQUESTS) {
+    return false;
+  }
+  entry.count += 1;
+  return true;
+}
+
+export async function forwardLeadToWebhook(rawPayload, options = {}) {
+  if (options?.clientIp && !checkLeadRateLimit(options.clientIp)) {
+    return {
+      status: 429,
+      body: { ok: false, error: 'Trop de demandes récentes. Merci de réessayer dans quelques minutes.' },
+    };
+  }
+
   if (!rawPayload || typeof rawPayload !== 'object' || Array.isArray(rawPayload)) {
     return { status: 400, body: { ok: false, error: 'Payload invalide.' } };
   }
@@ -159,8 +211,8 @@ export async function forwardLeadToWebhook(rawPayload) {
   const phone = sanitizeString(rawPayload.phone, 40);
   const companyCity = sanitizeString(rawPayload.companyCity, 160);
   const goal = sanitizeString(rawPayload.goal, 1000);
-  const page = sanitizeString(rawPayload.page, 160) || '/';
-  const locale = sanitizeString(rawPayload.locale, 10) || 'fr';
+  const page = sanitizeRelativePagePath(rawPayload.page);
+  const locale = sanitizeString(rawPayload.locale, 10).toLowerCase() || 'fr';
   const email = sanitizeString(rawPayload.email, 160);
 
   if (name.length < 2) {
@@ -171,6 +223,9 @@ export async function forwardLeadToWebhook(rawPayload) {
   }
   if (!companyCity) {
     return { status: 400, body: { ok: false, error: 'Ville et entreprise requises.' } };
+  }
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { status: 400, body: { ok: false, error: 'Adresse e-mail invalide.' } };
   }
 
   const workspaceId =
@@ -197,8 +252,13 @@ export async function forwardLeadToWebhook(rawPayload) {
       ? 'Site Web Assurance'
       : `Site Web AssurLeadCom (${page})`);
 
-  const validEmail =
-    email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : '';
+  const validEmail = email || '';
+  const validBudget =
+    typeof rawPayload.budget === 'number' &&
+    Number.isFinite(rawPayload.budget) &&
+    rawPayload.budget > 0
+      ? Math.round(rawPayload.budget)
+      : undefined;
 
   const leadPayload = {
     workspaceId,
@@ -215,12 +275,8 @@ export async function forwardLeadToWebhook(rawPayload) {
     leadPayload.email = validEmail;
   }
 
-  if (
-    typeof rawPayload.budget === 'number' &&
-    Number.isFinite(rawPayload.budget) &&
-    rawPayload.budget > 0
-  ) {
-    leadPayload.budget = Math.round(rawPayload.budget);
+  if (validBudget) {
+    leadPayload.budget = validBudget;
   }
 
   const emailLead = {
@@ -237,6 +293,9 @@ export async function forwardLeadToWebhook(rawPayload) {
     page,
     locale,
     email: validEmail,
+    budget: validBudget,
+    consent: true,
+    submittedAt: new Date().toISOString(),
   };
 
   const token = (process.env.LEADPILOT_TOKEN || '').trim();
@@ -254,6 +313,7 @@ export async function forwardLeadToWebhook(rawPayload) {
           provider: 'none',
           recipient: 'achrafbdll@gmail.com',
           activationPending: false,
+          timedOut: false,
         };
 
   const webhookSent =
@@ -266,6 +326,7 @@ export async function forwardLeadToWebhook(rawPayload) {
       delivered: emailResult.sent || webhookSent,
       emailSent: emailResult.sent,
       activationPending: Boolean(emailResult.activationPending),
+      timedOut: Boolean(emailResult.timedOut),
       webhookSent,
       provider: emailResult.provider,
       recipient: emailResult.recipient,
