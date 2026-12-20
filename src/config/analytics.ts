@@ -25,7 +25,11 @@ export type AnalyticsEventName =
   | 'click_tel'
   | 'submit_form'
   | 'click_email_fallback'
-  | 'select_expertise_specialty';
+  | 'select_expertise_specialty'
+  | 'share_business_card_email'
+  | 'share_business_card_whatsapp'
+  | 'share_business_card_files'
+  | 'download_business_card';
 
 let ga4Initialized = false;
 

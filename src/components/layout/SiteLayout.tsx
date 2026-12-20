@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import type { BreadcrumbItem } from '../../types/seo';
 import type { Locale } from '../../config/site';
 import { trackPageView } from '../../config/analytics';
@@ -7,6 +7,7 @@ import { Breadcrumbs } from './Breadcrumbs';
 import { Footer } from './Footer';
 import { FloatingContactActions } from './FloatingContactActions';
 import { CookieBanner } from './CookieBanner';
+import { BusinessCardModal } from './BusinessCardModal';
 
 interface SiteLayoutProps {
   children: ReactNode;
@@ -30,6 +31,9 @@ export function SiteLayout({
   breadcrumbs,
 }: SiteLayoutProps) {
   const lastTrackedPathRef = useRef<string | null>(null);
+  const [cardModalOpen, setCardModalOpen] = useState(false);
+  const openCardModal = useCallback(() => setCardModalOpen(true), []);
+  const closeCardModal = useCallback(() => setCardModalOpen(false), []);
 
   useEffect(() => {
     const dir = locale === 'ar' ? 'rtl' : 'ltr';
@@ -50,14 +54,18 @@ export function SiteLayout({
         {SKIP_LABELS[locale]}
       </a>
 
-      <Header locale={locale} />
+      <Header locale={locale} onOpenBusinessCard={openCardModal} />
 
       <main id="main-content" tabIndex={-1}>
         <Breadcrumbs items={breadcrumbs} locale={locale} />
         {children}
       </main>
 
-      <Footer locale={locale} pageSlug={pageSlug} />
+      <Footer
+        locale={locale}
+        pageSlug={pageSlug}
+        onOpenBusinessCard={openCardModal}
+      />
 
       <FloatingContactActions
         whatsappText={whatsappText}
@@ -66,6 +74,13 @@ export function SiteLayout({
       />
 
       <CookieBanner locale={locale} />
+
+      <BusinessCardModal
+        open={cardModalOpen}
+        onClose={closeCardModal}
+        locale={locale}
+        pageSlug={pageSlug}
+      />
     </>
   );
 }

@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { extractClientIp, forwardLeadToWebhook } from './src/server/leadWebhookService.js';
+import { handleBusinessCardRequest } from './src/server/businessCardService.js';
 
 function leadWebhookDevPlugin() {
   return {
@@ -36,6 +37,49 @@ function leadWebhookDevPlugin() {
           try {
             const payload = raw ? JSON.parse(raw) : {};
             const result = await forwardLeadToWebhook(payload, {
+              clientIp: extractClientIp(req),
+            });
+            res.statusCode = result.status;
+            res.setHeader('Content-Type', 'application/json; charset=utf-8');
+            res.setHeader('Cache-Control', 'no-store, max-age=0');
+            res.end(JSON.stringify(result.body));
+          } catch {
+            res.statusCode = 400;
+            res.setHeader('Content-Type', 'application/json; charset=utf-8');
+            res.end(JSON.stringify({ ok: false, error: 'Requête JSON invalide.' }));
+          }
+        });
+      });
+
+      server.middlewares.use('/api/business-card', (req, res, next) => {
+        if (req.url && req.url !== '/' && !req.url.startsWith('/?')) {
+          return next();
+        }
+        if (req.method !== 'POST') {
+          res.statusCode = 405;
+          res.setHeader('Allow', 'POST');
+          res.setHeader('Content-Type', 'application/json; charset=utf-8');
+          res.end(JSON.stringify({ ok: false, error: 'Method not allowed' }));
+          return;
+        }
+        let raw = '';
+        let bytes = 0;
+        req.on('data', (chunk) => {
+          bytes += chunk.length;
+          if (bytes > 16384) {
+            res.statusCode = 413;
+            res.setHeader('Content-Type', 'application/json; charset=utf-8');
+            res.end(JSON.stringify({ ok: false, error: 'Payload too large' }));
+            req.destroy();
+            return;
+          }
+          raw += chunk.toString('utf8');
+        });
+        req.on('end', async () => {
+          if (res.writableEnded) return;
+          try {
+            const payload = raw ? JSON.parse(raw) : {};
+            const result = await handleBusinessCardRequest(payload, {
               clientIp: extractClientIp(req),
             });
             res.statusCode = result.status;

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { CreditCard } from 'lucide-react';
 import { HEADER_NAV_LINKS } from '../../data/routesMeta';
 import {
   getFrBasePath,
@@ -11,6 +12,7 @@ import { GoogleCircleIcon } from '../common/GoogleCircleIcon';
 
 interface HeaderProps {
   locale: Locale;
+  onOpenBusinessCard?: () => void;
 }
 
 const HOME_LABELS: Record<Locale, string> = {
@@ -43,6 +45,12 @@ const ADDRESS_ARIA: Record<Locale, string> = {
   en: 'AssurLeadCom address on Google Maps',
 };
 
+const CARD_BTN_LABELS: Record<Locale, string> = {
+  fr: 'Ma carte de visite',
+  ar: 'بطاقة العمل',
+  en: 'Business card',
+};
+
 const LANG_SWITCHER_ITEMS: ReadonlyArray<{
   code: Locale;
   shortLabel: string;
@@ -54,7 +62,7 @@ const LANG_SWITCHER_ITEMS: ReadonlyArray<{
   { code: 'en', shortLabel: 'EN', hrefLang: 'en', ariaLabel: 'English version' },
 ];
 
-export function Header({ locale }: HeaderProps) {
+export function Header({ locale, onOpenBusinessCard }: HeaderProps) {
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -235,6 +243,18 @@ export function Header({ locale }: HeaderProps) {
               <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
             </svg>
           </a>
+
+          {onOpenBusinessCard && (
+            <button
+              type="button"
+              className="alc-header-card"
+              onClick={onOpenBusinessCard}
+              aria-label={CARD_BTN_LABELS[locale]}
+              title={CARD_BTN_LABELS[locale]}
+            >
+              <CreditCard size={15} aria-hidden="true" />
+            </button>
+          )}
 
           <div
             className="alc-lang-switcher"
