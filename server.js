@@ -4,7 +4,6 @@ import path from 'path';
 import zlib from 'zlib';
 import { fileURLToPath } from 'url';
 import { extractClientIp, forwardLeadToWebhook } from './src/server/leadWebhookService.js';
-import { handleBusinessCardRequest } from './src/server/businessCardService.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const PORT = Number(process.env.PORT || 3000);
@@ -201,23 +200,6 @@ const server = http.createServer(async (req, res) => {
     try {
       const payload = await readJsonBody(req);
       const result = await forwardLeadToWebhook(payload, {
-        clientIp: extractClientIp(req),
-      });
-      return sendJson(res, result.status, result.body);
-    } catch (err) {
-      const statusCode = err?.message === 'PAYLOAD_TOO_LARGE' ? 413 : 400;
-      return sendJson(res, statusCode, { ok: false, error: 'Requête JSON invalide.' });
-    }
-  }
-
-  if (decodedPath === '/api/business-card' || decodedPath === '/api/business-card/') {
-    if (req.method !== 'POST') {
-      res.setHeader('Allow', 'POST');
-      return sendJson(res, 405, { ok: false, error: 'Method not allowed' });
-    }
-    try {
-      const payload = await readJsonBody(req);
-      const result = await handleBusinessCardRequest(payload, {
         clientIp: extractClientIp(req),
       });
       return sendJson(res, result.status, result.body);

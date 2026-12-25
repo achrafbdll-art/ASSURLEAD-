@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { CreditCard, MapPin, ShieldCheck, SlidersHorizontal } from 'lucide-react';
+import { MapPin, ShieldCheck, SlidersHorizontal } from 'lucide-react';
 import { CITY_FOOTER_LINKS } from '../../data/routesMeta';
 import { getLocalizedPath, SITE_CONFIG, type Locale } from '../../config/site';
 import { openCookieSettings } from '../../config/analytics';
@@ -8,7 +8,6 @@ import { ZelligeTechCanvas } from '../visuals/ZelligeTechCanvas';
 interface FooterProps {
   locale: Locale;
   pageSlug: string;
-  onOpenBusinessCard?: () => void;
 }
 
 const FOOTER_COPY = {
@@ -20,7 +19,6 @@ const FOOTER_COPY = {
     blogLabel: 'Blog & Guides SEO',
     copyright: 'Création de sites web professionnels & SEO local au Maroc.',
     manageCookies: 'Gérer mes cookies',
-    businessCard: 'Carte de visite',
   },
   ar: {
     seoTitle: 'تصميم المواقع والسيو المحلي حسب المدينة في المغرب',
@@ -30,7 +28,6 @@ const FOOTER_COPY = {
     blogLabel: 'المدونة وأدلة السيو',
     copyright: 'تصميم مواقع ويب احترافية وتحسين محركات البحث المحلي في المغرب.',
     manageCookies: 'إدارة ملفات الارتباط',
-    businessCard: 'بطاقة العمل',
   },
   en: {
     seoTitle: 'Website Design & Local SEO by City in Morocco',
@@ -40,11 +37,10 @@ const FOOTER_COPY = {
     blogLabel: 'SEO Blog & Guides',
     copyright: 'Professional website design & local SEO across Morocco.',
     manageCookies: 'Cookie settings',
-    businessCard: 'Business card',
   },
 } as const;
 
-export function Footer({ locale, onOpenBusinessCard }: FooterProps) {
+export function Footer({ locale }: FooterProps) {
   const t = FOOTER_COPY[locale];
 
   return (
@@ -93,28 +89,16 @@ export function Footer({ locale, onOpenBusinessCard }: FooterProps) {
           <p className="footer-copy">
             © {new Date().getFullYear()} {SITE_CONFIG.brandName} — {t.copyright}
           </p>
-          <div className="footer-bottom-actions">
-            {onOpenBusinessCard && (
-              <button
-                type="button"
-                className="alc-footer-cookie-btn"
-                onClick={onOpenBusinessCard}
-              >
-                <CreditCard size={13} aria-hidden="true" />
-                <span>{t.businessCard}</span>
-              </button>
-            )}
-            {SITE_CONFIG.ga4Id && (
-              <button
-                type="button"
-                className="alc-footer-cookie-btn"
-                onClick={openCookieSettings}
-              >
-                <SlidersHorizontal size={13} aria-hidden="true" />
-                <span>{t.manageCookies}</span>
-              </button>
-            )}
-          </div>
+          {SITE_CONFIG.ga4Id && (
+            <button
+              type="button"
+              className="alc-footer-cookie-btn"
+              onClick={openCookieSettings}
+            >
+              <SlidersHorizontal size={13} aria-hidden="true" />
+              <span>{t.manageCookies}</span>
+            </button>
+          )}
         </div>
       </div>
     </footer>
