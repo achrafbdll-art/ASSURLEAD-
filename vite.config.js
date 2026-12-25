@@ -60,7 +60,8 @@ function leadWebhookDevPlugin() {
             pathname.startsWith('/node_modules/') ||
             pathname.startsWith('/assets/');
           const hasExtension = /\.[a-z0-9]+$/i.test(pathname);
-          if (!isInternal && !hasExtension && pathname !== '/') {
+          const isLegacyHtml = pathname.endsWith('.html') && pathname !== '/index.html';
+          if (!isInternal && (isLegacyHtml || (!hasExtension && pathname !== '/'))) {
             req.url = '/index.html';
           }
         }

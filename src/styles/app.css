@@ -4657,12 +4657,15 @@ body.theme-light #socle-technique .me-tech-card:focus-visible {
 }
 
 /* ==========================================================================
-   GLASSMORPHISM — Bandeau KPI (#stats-stripe-section), Offres (#offres),
-   Secteurs (#secteurs)
+   GLASSMORPHISM GLOBAL — KPI (#stats-stripe-section), Offres (.offers),
+   Secteurs (#secteurs), Méthode / Livrables (.methode-step-card),
+   Comparatif (.alc-comparison-card) & Maillage (.alc-siblings-panel)
    ========================================================================== */
 #stats-stripe-section,
-#offres,
-#secteurs {
+.offers,
+#secteurs,
+.methode-section,
+.difference-section {
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -4676,7 +4679,7 @@ body.theme-light #socle-technique .me-tech-card:focus-visible {
     linear-gradient(180deg, rgba(4, 10, 26, 0.94) 0%, rgba(3, 8, 22, 0.97) 100%);
 }
 
-#offres {
+.offers {
   background:
     radial-gradient(ellipse 42% 48% at 12% 32%, rgba(0, 255, 65, 0.14) 0%, transparent 66%),
     radial-gradient(ellipse 40% 52% at 38% 48%, rgba(45, 212, 191, 0.17) 0%, transparent 66%),
@@ -4692,11 +4695,31 @@ body.theme-light #socle-technique .me-tech-card:focus-visible {
     linear-gradient(180deg, rgba(4, 11, 29, 0.96) 0%, rgba(2, 7, 20, 0.98) 100%);
 }
 
+.methode-section {
+  background:
+    radial-gradient(ellipse 44% 52% at 16% 36%, rgba(0, 255, 65, 0.14) 0%, transparent 66%),
+    radial-gradient(ellipse 46% 52% at 52% 58%, rgba(45, 212, 191, 0.16) 0%, transparent 68%),
+    radial-gradient(ellipse 42% 48% at 86% 42%, rgba(163, 230, 53, 0.13) 0%, transparent 66%),
+    linear-gradient(180deg, rgba(4, 10, 26, 0.95) 0%, rgba(2, 8, 21, 0.98) 100%);
+}
+
+.difference-section {
+  background:
+    radial-gradient(ellipse 46% 56% at 18% 62%, rgba(0, 255, 65, 0.13) 0%, transparent 66%),
+    radial-gradient(ellipse 44% 54% at 52% 56%, rgba(45, 212, 191, 0.15) 0%, transparent 68%),
+    radial-gradient(ellipse 44% 52% at 86% 64%, rgba(163, 230, 53, 0.12) 0%, transparent 66%),
+    linear-gradient(180deg, rgba(3, 9, 23, 0.95) 0%, rgba(2, 7, 18, 0.98) 100%);
+}
+
 #stats-stripe-section::before,
-#offres::before,
-#offres::after,
+.offers::before,
+.offers::after,
 #secteurs::before,
-#secteurs::after {
+#secteurs::after,
+.methode-section::before,
+.methode-section::after,
+.difference-section::before,
+.difference-section::after {
   content: '';
   position: absolute;
   border-radius: 50%;
@@ -4715,7 +4738,7 @@ body.theme-light #socle-technique .me-tech-card:focus-visible {
   opacity: 0.72;
 }
 
-#offres::before {
+.offers::before {
   width: 460px;
   height: 460px;
   top: 22%;
@@ -4724,7 +4747,7 @@ body.theme-light #socle-technique .me-tech-card:focus-visible {
   opacity: 0.7;
 }
 
-#offres::after {
+.offers::after {
   width: 440px;
   height: 440px;
   bottom: 10%;
@@ -4751,17 +4774,58 @@ body.theme-light #socle-technique .me-tech-card:focus-visible {
   opacity: 0.66;
 }
 
+.methode-section::before {
+  width: 460px;
+  height: 460px;
+  top: 18%;
+  left: -70px;
+  background: radial-gradient(circle, rgba(0, 255, 65, 0.24) 0%, rgba(45, 212, 191, 0.11) 48%, transparent 74%);
+  opacity: 0.7;
+}
+
+.methode-section::after {
+  width: 480px;
+  height: 420px;
+  bottom: 4%;
+  right: -40px;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.26) 0%, rgba(163, 230, 53, 0.1) 52%, transparent 76%);
+  opacity: 0.66;
+}
+
+.difference-section::before {
+  width: 440px;
+  height: 440px;
+  bottom: -60px;
+  left: 10%;
+  background: radial-gradient(circle, rgba(0, 255, 65, 0.22) 0%, rgba(45, 212, 191, 0.12) 50%, transparent 74%);
+  opacity: 0.62;
+}
+
+.difference-section::after {
+  width: 440px;
+  height: 440px;
+  bottom: -40px;
+  right: 8%;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.24) 0%, rgba(56, 189, 248, 0.11) 52%, transparent 76%);
+  opacity: 0.62;
+}
+
 #stats-stripe-section .container,
-#offres .container,
-#secteurs .container {
+.offers .container,
+#secteurs .container,
+.methode-section .container,
+.difference-section .difference-container {
   position: relative;
   z-index: 2;
 }
 
-/* Cartes vitrées communes (KPI, Tarifs, Secteurs) */
+/* Cartes vitrées unifiées (KPI, Tarifs, Secteurs, Livrables, Comparatif, Maillage) */
 #stats-stripe-section .stripe-stat,
-#offres .price-card,
-#secteurs .sector-card {
+.offers .price-card,
+#secteurs .sector-card,
+.methode-step-card,
+.alc-comparison-card,
+.alc-siblings-panel {
   position: relative;
   overflow: hidden;
   background:
@@ -4792,16 +4856,22 @@ body.theme-light #socle-technique .me-tech-card:focus-visible {
 }
 
 #stats-stripe-section .stripe-stat > *,
-#offres .price-card > *,
-#secteurs .sector-card > * {
+.offers .price-card > *,
+#secteurs .sector-card > *,
+.methode-step-card > *,
+.alc-comparison-card > *,
+.alc-siblings-panel > * {
   position: relative;
   z-index: 2;
 }
 
 /* Reflet spéculaire diagonal */
 #stats-stripe-section .stripe-stat::before,
-#offres .price-card::before,
-#secteurs .sector-card::before {
+.offers .price-card::before,
+#secteurs .sector-card::before,
+.methode-step-card::before,
+.alc-comparison-card::before,
+.alc-siblings-panel::before {
   content: '';
   position: absolute;
   inset: -40% -20%;
@@ -4822,8 +4892,11 @@ body.theme-light #socle-technique .me-tech-card:focus-visible {
 
 /* Liseré lumineux supérieur */
 #stats-stripe-section .stripe-stat::after,
-#offres .price-card::after,
-#secteurs .sector-card::after {
+.offers .price-card::after,
+#secteurs .sector-card::after,
+.methode-step-card::after,
+.alc-comparison-card::after,
+.alc-siblings-panel::after {
   content: '';
   position: absolute;
   top: 0;
@@ -4843,8 +4916,13 @@ body.theme-light #socle-technique .me-tech-card:focus-visible {
   z-index: 2;
 }
 
+/* Le panneau de maillage reste stable au survol (pas de translation verticale) */
+.alc-siblings-panel:hover {
+  transform: none;
+}
+
 /* Carte tarifaire recommandée GROWTH : verre émeraude lumineux renforcé */
-#offres .price-card.highlighted {
+.offers .price-card.highlighted {
   background:
     radial-gradient(ellipse 85% 48% at 50% 0%, rgba(0, 255, 65, 0.18), transparent 72%),
     linear-gradient(
@@ -4865,10 +4943,25 @@ body.theme-light #socle-technique .me-tech-card:focus-visible {
 }
 
 /* Sous-bloc maintenance vitré dans les cartes tarifs */
-#offres .price-maintenance {
+.offers .price-maintenance {
   background: rgba(0, 255, 65, 0.06);
   border: 1px solid rgba(110, 231, 183, 0.24);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Lignes comparatives imbriquées (Standard vs AssurLeadCom) vitrées */
+.alc-comparison-card .alc-comp-row {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(5, 14, 32, 0.36) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.alc-comparison-card .alc-comp-row--assurlead {
+  background: linear-gradient(145deg, rgba(0, 255, 65, 0.1) 0%, rgba(4, 24, 34, 0.4) 100%);
+  border-color: rgba(0, 255, 65, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(217, 249, 157, 0.28),
+    0 0 18px -8px rgba(0, 255, 65, 0.22);
 }
 
 /* Pastille d'icône vitrée dans les cartes secteurs */
@@ -4880,12 +4973,30 @@ body.theme-light #socle-technique .me-tech-card:focus-visible {
     0 8px 20px -8px rgba(0, 255, 65, 0.22);
 }
 
+/* Liens pilules vitrés dans le panneau de maillage */
+.alc-siblings-panel .alc-sibling-pill,
+.alc-siblings-panel .alc-sibling-links .btn-outline {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(110, 231, 183, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.alc-siblings-panel .alc-sibling-pill:hover,
+.alc-siblings-panel .alc-sibling-links .btn-outline:hover {
+  background: rgba(0, 255, 65, 0.1);
+  border-color: rgba(0, 255, 65, 0.56);
+}
+
 /* États hover & focus */
 #stats-stripe-section .stripe-stat:hover,
-#offres .price-card:hover,
-#offres .price-card:focus-within,
+.offers .price-card:hover,
+.offers .price-card:focus-within,
 #secteurs .sector-card:hover,
-#secteurs .sector-card:focus-visible {
+#secteurs .sector-card:focus-visible,
+.methode-step-card:hover,
+.methode-step-card:focus-within,
+.alc-comparison-card:hover,
+.alc-comparison-card:focus-within {
   transform: translateY(-5px);
   background:
     linear-gradient(
@@ -4906,8 +5017,8 @@ body.theme-light #socle-technique .me-tech-card:focus-visible {
     0 0 22px -6px rgba(45, 212, 191, 0.3);
 }
 
-#offres .price-card.highlighted:hover,
-#offres .price-card.highlighted:focus-within {
+.offers .price-card.highlighted:hover,
+.offers .price-card.highlighted:focus-within {
   background:
     radial-gradient(ellipse 85% 48% at 50% 0%, rgba(0, 255, 65, 0.24), transparent 72%),
     linear-gradient(
@@ -4921,19 +5032,27 @@ body.theme-light #socle-technique .me-tech-card:focus-visible {
 }
 
 #stats-stripe-section .stripe-stat:hover::before,
-#offres .price-card:hover::before,
-#offres .price-card:focus-within::before,
+.offers .price-card:hover::before,
+.offers .price-card:focus-within::before,
 #secteurs .sector-card:hover::before,
-#secteurs .sector-card:focus-visible::before {
+#secteurs .sector-card:focus-visible::before,
+.methode-step-card:hover::before,
+.methode-step-card:focus-within::before,
+.alc-comparison-card:hover::before,
+.alc-comparison-card:focus-within::before {
   transform: translateX(34%) translateY(6%);
   opacity: 1;
 }
 
 #stats-stripe-section .stripe-stat:hover::after,
-#offres .price-card:hover::after,
-#offres .price-card:focus-within::after,
+.offers .price-card:hover::after,
+.offers .price-card:focus-within::after,
 #secteurs .sector-card:hover::after,
-#secteurs .sector-card:focus-visible::after {
+#secteurs .sector-card:focus-visible::after,
+.methode-step-card:hover::after,
+.methode-step-card:focus-within::after,
+.alc-comparison-card:hover::after,
+.alc-comparison-card:focus-within::after {
   left: 4%;
   right: 4%;
   opacity: 1;
@@ -4946,8 +5065,10 @@ body.theme-light #socle-technique .me-tech-card:focus-visible {
 
 /* Adaptation thème clair */
 body.theme-light #stats-stripe-section,
-body.theme-light #offres,
-body.theme-light #secteurs {
+body.theme-light .offers,
+body.theme-light #secteurs,
+body.theme-light .methode-section,
+body.theme-light .difference-section {
   background:
     radial-gradient(ellipse 46% 52% at 14% 32%, rgba(16, 185, 129, 0.16) 0%, transparent 66%),
     radial-gradient(ellipse 44% 50% at 50% 60%, rgba(45, 212, 191, 0.18) 0%, transparent 68%),
@@ -4956,8 +5077,11 @@ body.theme-light #secteurs {
 }
 
 body.theme-light #stats-stripe-section .stripe-stat,
-body.theme-light #offres .price-card,
-body.theme-light #secteurs .sector-card {
+body.theme-light .offers .price-card,
+body.theme-light #secteurs .sector-card,
+body.theme-light .methode-step-card,
+body.theme-light .alc-comparison-card,
+body.theme-light .alc-siblings-panel {
   background:
     linear-gradient(
       145deg,
@@ -4976,16 +5100,26 @@ body.theme-light #secteurs .sector-card {
     0 0 22px -10px rgba(16, 185, 129, 0.18);
 }
 
-body.theme-light #offres .price-card.highlighted {
+body.theme-light .offers .price-card.highlighted {
   background:
     radial-gradient(ellipse 85% 48% at 50% 0%, rgba(16, 185, 129, 0.14), transparent 72%),
     linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(236, 253, 245, 0.64) 100%);
   border-color: rgba(16, 185, 129, 0.58);
 }
 
-body.theme-light #offres .price-maintenance {
+body.theme-light .offers .price-maintenance {
   background: rgba(16, 185, 129, 0.08);
   border-color: rgba(16, 185, 129, 0.28);
+}
+
+body.theme-light .alc-comparison-card .alc-comp-row {
+  background: rgba(255, 255, 255, 0.56);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+body.theme-light .alc-comparison-card .alc-comp-row--assurlead {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.34);
 }
 
 body.theme-light #secteurs .sector-card .sector-icon {
@@ -4993,9 +5127,17 @@ body.theme-light #secteurs .sector-card .sector-icon {
   border-color: rgba(16, 185, 129, 0.35);
 }
 
+body.theme-light .alc-siblings-panel .alc-sibling-pill,
+body.theme-light .alc-siblings-panel .alc-sibling-links .btn-outline {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
 body.theme-light #stats-stripe-section .stripe-stat:hover,
-body.theme-light #offres .price-card:hover,
-body.theme-light #secteurs .sector-card:hover {
+body.theme-light .offers .price-card:hover,
+body.theme-light #secteurs .sector-card:hover,
+body.theme-light .methode-step-card:hover,
+body.theme-light .alc-comparison-card:hover {
   background:
     linear-gradient(
       145deg,
@@ -5013,15 +5155,297 @@ body.theme-light #secteurs .sector-card:hover {
   #stats-stripe-section .stripe-stat,
   #stats-stripe-section .stripe-stat::before,
   #stats-stripe-section .stripe-stat::after,
-  #offres .price-card,
-  #offres .price-card::before,
-  #offres .price-card::after,
+  .offers .price-card,
+  .offers .price-card::before,
+  .offers .price-card::after,
   #secteurs .sector-card,
   #secteurs .sector-card::before,
-  #secteurs .sector-card::after {
+  #secteurs .sector-card::after,
+  .methode-step-card,
+  .methode-step-card::before,
+  .methode-step-card::after,
+  .alc-comparison-card,
+  .alc-comparison-card::before,
+  .alc-comparison-card::after,
+  .alc-siblings-panel,
+  .alc-siblings-panel::before,
+  .alc-siblings-panel::after {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   GLASSMORPHISM — Page Expertise (/expertise & /expertise/:slug)
+   Barre de filtres, 6 blocs pôles, 26 cartes spécialités & tableau comparatif
+   ========================================================================== */
+.alc-exp-filter-bar {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.085) 0%,
+      rgba(12, 26, 52, 0.36) 55%,
+      rgba(4, 13, 30, 0.44) 100%
+    );
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(110, 231, 183, 0.24);
+  border-top-color: rgba(255, 255, 255, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(45, 212, 191, 0.14),
+    0 16px 36px -14px rgba(1, 5, 16, 0.68),
+    0 0 24px -10px rgba(45, 212, 191, 0.18);
+}
+
+.alc-exp-domain-block {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 68% 48% at 12% 0%, rgba(0, 255, 65, 0.11), transparent 64%),
+    radial-gradient(ellipse 58% 46% at 88% 100%, rgba(45, 212, 191, 0.11), transparent 66%),
+    linear-gradient(
+      152deg,
+      rgba(255, 255, 255, 0.075) 0%,
+      rgba(10, 24, 50, 0.34) 48%,
+      rgba(3, 10, 24, 0.42) 100%
+    );
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(110, 231, 183, 0.22);
+  border-top-color: rgba(255, 255, 255, 0.3);
+  border-left-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 1px 0 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(45, 212, 191, 0.12),
+    0 24px 52px -18px rgba(1, 5, 16, 0.78),
+    0 0 32px -12px rgba(45, 212, 191, 0.18);
+}
+
+.alc-exp-domain-block > * {
+  position: relative;
+  z-index: 2;
+}
+
+.alc-exp-domain-block::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.52) 32%,
+    rgba(0, 255, 65, 0.62) 60%,
+    transparent 100%
+  );
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.alc-3d-specialty-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      148deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(14, 30, 58, 0.34) 44%,
+      rgba(4, 13, 30, 0.42) 78%,
+      rgba(0, 255, 65, 0.06) 100%
+    );
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgba(110, 231, 183, 0.22);
+  border-top-color: rgba(255, 255, 255, 0.32);
+  border-left-color: rgba(255, 255, 255, 0.19);
+  border-radius: 15px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 1px 0 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(45, 212, 191, 0.14),
+    0 18px 36px -14px rgba(1, 5, 16, 0.7),
+    0 0 22px -10px rgba(45, 212, 191, 0.16);
+  transition:
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.32s ease,
+    background 0.32s ease;
+}
+
+.alc-3d-specialty-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+.alc-3d-specialty-card::before {
+  content: '';
+  position: absolute;
+  inset: -40% -20%;
+  background: linear-gradient(
+    118deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.085) 46%,
+    rgba(167, 243, 208, 0.13) 50%,
+    rgba(255, 255, 255, 0.04) 55%,
+    transparent 68%
+  );
+  transform: translateX(-38%) translateY(-6%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.alc-3d-specialty-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.56) 32%,
+    rgba(0, 255, 65, 0.66) 60%,
+    transparent 100%
+  );
+  opacity: 0.68;
+  transition: opacity 0.3s ease, left 0.35s ease, right 0.35s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.alc-3d-specialty-card:hover,
+.alc-3d-specialty-card:focus-within {
+  transform: translateY(-5px);
+  background:
+    linear-gradient(
+      148deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(14, 34, 62, 0.38) 44%,
+      rgba(4, 15, 32, 0.46) 76%,
+      rgba(0, 255, 65, 0.11) 100%
+    );
+  border-color: rgba(0, 255, 65, 0.6);
+  border-top-color: rgba(217, 249, 157, 0.78);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.46),
+    inset 1px 0 0 rgba(167, 243, 208, 0.24),
+    inset 0 -1px 0 rgba(0, 255, 65, 0.24),
+    0 24px 46px -14px rgba(1, 5, 16, 0.84),
+    0 0 32px -6px rgba(0, 255, 65, 0.24),
+    0 0 20px -6px rgba(45, 212, 191, 0.28);
+}
+
+.alc-3d-specialty-card:hover::before,
+.alc-3d-specialty-card:focus-within::before {
+  transform: translateX(34%) translateY(6%);
+  opacity: 1;
+}
+
+.alc-3d-specialty-card:hover::after,
+.alc-3d-specialty-card:focus-within::after {
+  left: 4%;
+  right: 4%;
+  opacity: 1;
+}
+
+/* Tableau comparatif vitré (/expertise/:slug & Accueil) */
+.diff-table-wrapper {
+  position: relative;
+  overflow-x: auto;
+  background:
+    linear-gradient(
+      148deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(10, 24, 50, 0.34) 48%,
+      rgba(3, 10, 24, 0.44) 100%
+    );
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(110, 231, 183, 0.24);
+  border-top-color: rgba(255, 255, 255, 0.34);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 22px 48px -16px rgba(1, 5, 16, 0.78),
+    0 0 32px -12px rgba(45, 212, 191, 0.2);
+}
+
+.diff-table th.col-feature,
+.diff-table td.cell-feature {
+  background: rgba(6, 16, 38, 0.44);
+}
+
+.diff-table th.col-classic,
+.diff-table td.cell-classic {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.diff-table th.col-assurlead,
+.diff-table td.cell-assurlead {
+  background: linear-gradient(180deg, rgba(0, 255, 65, 0.085) 0%, rgba(45, 212, 191, 0.06) 100%);
+  border-left-color: rgba(0, 255, 65, 0.32);
+}
+
+/* Adaptation thème clair */
+body.theme-light .alc-exp-filter-bar,
+body.theme-light .alc-exp-domain-block,
+body.theme-light .alc-3d-specialty-card,
+body.theme-light .diff-table-wrapper {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.74) 0%,
+      rgba(255, 255, 255, 0.48) 62%,
+      rgba(236, 253, 245, 0.58) 100%
+    );
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 18px 36px -14px rgba(15, 23, 42, 0.14),
+    0 0 22px -10px rgba(16, 185, 129, 0.16);
+}
+
+body.theme-light .alc-3d-specialty-card:hover,
+body.theme-light .alc-3d-specialty-card:focus-within {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(240, 253, 244, 0.68) 100%);
+  border-color: rgba(16, 185, 129, 0.55);
+}
+
+body.theme-light .diff-table th.col-feature,
+body.theme-light .diff-table td.cell-feature {
+  background: rgba(248, 250, 252, 0.62);
+}
+
+body.theme-light .diff-table th.col-classic,
+body.theme-light .diff-table td.cell-classic {
+  background: rgba(255, 255, 255, 0.42);
+}
+
+body.theme-light .diff-table th.col-assurlead,
+body.theme-light .diff-table td.cell-assurlead {
+  background: rgba(16, 185, 129, 0.09);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alc-3d-specialty-card,
+  .alc-3d-specialty-card::before,
+  .alc-3d-specialty-card::after {
+    transition: none;
+  }
+}
+
 
 
 
