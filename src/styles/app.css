@@ -4656,6 +4656,373 @@ body.theme-light #socle-technique .me-tech-card:focus-visible {
   }
 }
 
+/* ==========================================================================
+   GLASSMORPHISM — Bandeau KPI (#stats-stripe-section), Offres (#offres),
+   Secteurs (#secteurs)
+   ========================================================================== */
+#stats-stripe-section,
+#offres,
+#secteurs {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#stats-stripe-section {
+  background:
+    radial-gradient(ellipse 46% 90% at 16% 50%, rgba(0, 255, 65, 0.14) 0%, transparent 66%),
+    radial-gradient(ellipse 44% 90% at 50% 50%, rgba(45, 212, 191, 0.15) 0%, transparent 68%),
+    radial-gradient(ellipse 44% 90% at 84% 50%, rgba(163, 230, 53, 0.13) 0%, transparent 66%),
+    linear-gradient(180deg, rgba(4, 10, 26, 0.94) 0%, rgba(3, 8, 22, 0.97) 100%);
+}
+
+#offres {
+  background:
+    radial-gradient(ellipse 42% 48% at 12% 32%, rgba(0, 255, 65, 0.14) 0%, transparent 66%),
+    radial-gradient(ellipse 40% 52% at 38% 48%, rgba(45, 212, 191, 0.17) 0%, transparent 66%),
+    radial-gradient(ellipse 44% 48% at 78% 62%, rgba(163, 230, 53, 0.13) 0%, transparent 66%),
+    linear-gradient(180deg, rgba(3, 9, 24, 0.96) 0%, rgba(2, 7, 19, 0.98) 100%);
+}
+
+#secteurs {
+  background:
+    radial-gradient(ellipse 42% 48% at 14% 66%, rgba(0, 255, 65, 0.16) 0%, transparent 64%),
+    radial-gradient(ellipse 46% 50% at 52% 58%, rgba(45, 212, 191, 0.16) 0%, transparent 68%),
+    radial-gradient(ellipse 40% 48% at 88% 70%, rgba(163, 230, 53, 0.13) 0%, transparent 64%),
+    linear-gradient(180deg, rgba(4, 11, 29, 0.96) 0%, rgba(2, 7, 20, 0.98) 100%);
+}
+
+#stats-stripe-section::before,
+#offres::before,
+#offres::after,
+#secteurs::before,
+#secteurs::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(74px);
+}
+
+#stats-stripe-section::before {
+  width: 520px;
+  height: 240px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(0, 255, 65, 0.22) 0%, rgba(45, 212, 191, 0.16) 52%, transparent 76%);
+  opacity: 0.72;
+}
+
+#offres::before {
+  width: 460px;
+  height: 460px;
+  top: 22%;
+  left: 22%;
+  background: radial-gradient(circle, rgba(0, 255, 65, 0.24) 0%, rgba(45, 212, 191, 0.12) 48%, transparent 74%);
+  opacity: 0.7;
+}
+
+#offres::after {
+  width: 440px;
+  height: 440px;
+  bottom: 10%;
+  right: 8%;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.24) 0%, rgba(163, 230, 53, 0.11) 50%, transparent 76%);
+  opacity: 0.65;
+}
+
+#secteurs::before {
+  width: 420px;
+  height: 420px;
+  bottom: 6%;
+  left: -60px;
+  background: radial-gradient(circle, rgba(0, 255, 65, 0.26) 0%, rgba(45, 212, 191, 0.11) 50%, transparent 74%);
+  opacity: 0.68;
+}
+
+#secteurs::after {
+  width: 460px;
+  height: 460px;
+  bottom: 2%;
+  right: -60px;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.28) 0%, rgba(56, 189, 248, 0.12) 52%, transparent 76%);
+  opacity: 0.66;
+}
+
+#stats-stripe-section .container,
+#offres .container,
+#secteurs .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Cartes vitrées communes (KPI, Tarifs, Secteurs) */
+#stats-stripe-section .stripe-stat,
+#offres .price-card,
+#secteurs .sector-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.095) 0%,
+      rgba(14, 30, 58, 0.32) 44%,
+      rgba(4, 13, 30, 0.4) 78%,
+      rgba(0, 255, 65, 0.06) 100%
+    );
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(110, 231, 183, 0.22);
+  border-top-color: rgba(255, 255, 255, 0.32);
+  border-left-color: rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 1px 0 0 rgba(255, 255, 255, 0.13),
+    inset 0 -1px 0 rgba(45, 212, 191, 0.14),
+    0 20px 42px -16px rgba(1, 5, 16, 0.72),
+    0 0 26px -10px rgba(45, 212, 191, 0.18);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+#stats-stripe-section .stripe-stat > *,
+#offres .price-card > *,
+#secteurs .sector-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Reflet spéculaire diagonal */
+#stats-stripe-section .stripe-stat::before,
+#offres .price-card::before,
+#secteurs .sector-card::before {
+  content: '';
+  position: absolute;
+  inset: -40% -20%;
+  background: linear-gradient(
+    118deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.085) 46%,
+    rgba(167, 243, 208, 0.135) 50%,
+    rgba(255, 255, 255, 0.04) 55%,
+    transparent 68%
+  );
+  transform: translateX(-38%) translateY(-6%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Liseré lumineux supérieur */
+#stats-stripe-section .stripe-stat::after,
+#offres .price-card::after,
+#secteurs .sector-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.56) 32%,
+    rgba(0, 255, 65, 0.66) 60%,
+    transparent 100%
+  );
+  opacity: 0.7;
+  transition: opacity 0.3s ease, left 0.35s ease, right 0.35s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Carte tarifaire recommandée GROWTH : verre émeraude lumineux renforcé */
+#offres .price-card.highlighted {
+  background:
+    radial-gradient(ellipse 85% 48% at 50% 0%, rgba(0, 255, 65, 0.18), transparent 72%),
+    linear-gradient(
+      145deg,
+      rgba(217, 249, 157, 0.1) 0%,
+      rgba(8, 32, 46, 0.36) 46%,
+      rgba(3, 16, 28, 0.44) 82%,
+      rgba(0, 255, 65, 0.12) 100%
+    );
+  border-color: rgba(0, 255, 65, 0.58);
+  border-top-color: rgba(217, 249, 157, 0.8);
+  box-shadow:
+    inset 0 1px 0 rgba(217, 249, 157, 0.48),
+    inset 1px 0 0 rgba(167, 243, 208, 0.22),
+    inset 0 -1px 0 rgba(0, 255, 65, 0.24),
+    0 24px 48px -14px rgba(1, 5, 16, 0.82),
+    0 0 38px -4px rgba(0, 255, 65, 0.24);
+}
+
+/* Sous-bloc maintenance vitré dans les cartes tarifs */
+#offres .price-maintenance {
+  background: rgba(0, 255, 65, 0.06);
+  border: 1px solid rgba(110, 231, 183, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Pastille d'icône vitrée dans les cartes secteurs */
+#secteurs .sector-card .sector-icon {
+  background: linear-gradient(145deg, rgba(0, 255, 65, 0.14) 0%, rgba(15, 36, 56, 0.45) 100%);
+  border: 1px solid rgba(110, 231, 183, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 20px -8px rgba(0, 255, 65, 0.22);
+}
+
+/* États hover & focus */
+#stats-stripe-section .stripe-stat:hover,
+#offres .price-card:hover,
+#offres .price-card:focus-within,
+#secteurs .sector-card:hover,
+#secteurs .sector-card:focus-visible {
+  transform: translateY(-5px);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.135) 0%,
+      rgba(14, 34, 62, 0.36) 44%,
+      rgba(4, 15, 32, 0.44) 76%,
+      rgba(0, 255, 65, 0.11) 100%
+    );
+  border-color: rgba(0, 255, 65, 0.6);
+  border-top-color: rgba(217, 249, 157, 0.78);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.46),
+    inset 1px 0 0 rgba(167, 243, 208, 0.24),
+    inset 0 -1px 0 rgba(0, 255, 65, 0.24),
+    0 26px 52px -14px rgba(1, 5, 16, 0.84),
+    0 0 36px -4px rgba(0, 255, 65, 0.24),
+    0 0 22px -6px rgba(45, 212, 191, 0.3);
+}
+
+#offres .price-card.highlighted:hover,
+#offres .price-card.highlighted:focus-within {
+  background:
+    radial-gradient(ellipse 85% 48% at 50% 0%, rgba(0, 255, 65, 0.24), transparent 72%),
+    linear-gradient(
+      145deg,
+      rgba(217, 249, 157, 0.14) 0%,
+      rgba(10, 38, 52, 0.4) 46%,
+      rgba(4, 18, 30, 0.48) 82%,
+      rgba(0, 255, 65, 0.16) 100%
+    );
+  border-color: rgba(0, 255, 65, 0.78);
+}
+
+#stats-stripe-section .stripe-stat:hover::before,
+#offres .price-card:hover::before,
+#offres .price-card:focus-within::before,
+#secteurs .sector-card:hover::before,
+#secteurs .sector-card:focus-visible::before {
+  transform: translateX(34%) translateY(6%);
+  opacity: 1;
+}
+
+#stats-stripe-section .stripe-stat:hover::after,
+#offres .price-card:hover::after,
+#offres .price-card:focus-within::after,
+#secteurs .sector-card:hover::after,
+#secteurs .sector-card:focus-visible::after {
+  left: 4%;
+  right: 4%;
+  opacity: 1;
+}
+
+#secteurs .sector-card:hover .sector-icon svg,
+#secteurs .sector-card:focus-visible .sector-icon svg {
+  filter: drop-shadow(0 0 8px rgba(0, 255, 65, 0.6));
+}
+
+/* Adaptation thème clair */
+body.theme-light #stats-stripe-section,
+body.theme-light #offres,
+body.theme-light #secteurs {
+  background:
+    radial-gradient(ellipse 46% 52% at 14% 32%, rgba(16, 185, 129, 0.16) 0%, transparent 66%),
+    radial-gradient(ellipse 44% 50% at 50% 60%, rgba(45, 212, 191, 0.18) 0%, transparent 68%),
+    radial-gradient(ellipse 42% 48% at 86% 36%, rgba(132, 204, 22, 0.14) 0%, transparent 64%),
+    linear-gradient(180deg, #eef2f6 0%, #e4ebf2 100%);
+}
+
+body.theme-light #stats-stripe-section .stripe-stat,
+body.theme-light #offres .price-card,
+body.theme-light #secteurs .sector-card {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.46) 62%,
+      rgba(236, 253, 245, 0.56) 100%
+    );
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 1px 0 0 rgba(255, 255, 255, 0.65),
+    0 18px 36px -14px rgba(15, 23, 42, 0.14),
+    0 0 22px -10px rgba(16, 185, 129, 0.18);
+}
+
+body.theme-light #offres .price-card.highlighted {
+  background:
+    radial-gradient(ellipse 85% 48% at 50% 0%, rgba(16, 185, 129, 0.14), transparent 72%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(236, 253, 245, 0.64) 100%);
+  border-color: rgba(16, 185, 129, 0.58);
+}
+
+body.theme-light #offres .price-maintenance {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.28);
+}
+
+body.theme-light #secteurs .sector-card .sector-icon {
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.16) 0%, rgba(255, 255, 255, 0.75) 100%);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+body.theme-light #stats-stripe-section .stripe-stat:hover,
+body.theme-light #offres .price-card:hover,
+body.theme-light #secteurs .sector-card:hover {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.84) 0%,
+      rgba(240, 253, 244, 0.64) 100%
+    );
+  border-color: rgba(16, 185, 129, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 22px 42px -14px rgba(15, 23, 42, 0.18),
+    0 0 26px -6px rgba(16, 185, 129, 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #stats-stripe-section .stripe-stat,
+  #stats-stripe-section .stripe-stat::before,
+  #stats-stripe-section .stripe-stat::after,
+  #offres .price-card,
+  #offres .price-card::before,
+  #offres .price-card::after,
+  #secteurs .sector-card,
+  #secteurs .sector-card::before,
+  #secteurs .sector-card::after {
+    transition: none;
+  }
+}
+
 
 
 
