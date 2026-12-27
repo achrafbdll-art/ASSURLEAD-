@@ -452,7 +452,7 @@ export function MethodologyFlowDiagram({
                       dur={strand.duration}
                       begin={strand.beginOffset}
                       repeatCount="indefinite"
-                      rotate="none"
+                      rotate="0"
                     >
                       <mpath href={`#${pathId}`} />
                     </animateMotion>
@@ -481,7 +481,7 @@ export function MethodologyFlowDiagram({
                       dur={strand.duration}
                       begin={strand.beginOffset}
                       repeatCount="indefinite"
-                      rotate="none"
+                      rotate="0"
                     >
                       <mpath href={`#${pathId}`} />
                     </animateMotion>

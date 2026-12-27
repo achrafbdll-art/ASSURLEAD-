@@ -50,9 +50,21 @@ function leadWebhookDevPlugin() {
         });
       });
 
-      server.middlewares.use((req, _res, next) => {
-        if (req.method === 'GET' && req.url) {
-          const [pathname] = req.url.split('?');
+      server.middlewares.use((req, res, next) => {
+        if ((req.method === 'GET' || req.method === 'HEAD') && req.url) {
+          const [pathname, query] = req.url.split('?');
+          const suffix = query ? `?${query}` : '';
+          const localeIndexMap = {
+            '/index.html': '/',
+            '/ar/index.html': '/ar',
+            '/en/index.html': '/en',
+          };
+          if (localeIndexMap[pathname]) {
+            res.statusCode = 302;
+            res.setHeader('Location', `${localeIndexMap[pathname]}${suffix}`);
+            res.end();
+            return;
+          }
           const isInternal =
             pathname.startsWith('/api/') ||
             pathname.startsWith('/@') ||
@@ -60,7 +72,7 @@ function leadWebhookDevPlugin() {
             pathname.startsWith('/node_modules/') ||
             pathname.startsWith('/assets/');
           const hasExtension = /\.[a-z0-9]+$/i.test(pathname);
-          const isLegacyHtml = pathname.endsWith('.html') && pathname !== '/index.html';
+          const isLegacyHtml = pathname.endsWith('.html');
           if (!isInternal && (isLegacyHtml || (!hasExtension && pathname !== '/'))) {
             req.url = '/index.html';
           }
@@ -79,6 +91,7 @@ export default defineConfig({
     host: '0.0.0.0',
     strictPort: true,
     allowedHosts: true,
+    cors: true,
     hmr: false,
   },
   preview: {

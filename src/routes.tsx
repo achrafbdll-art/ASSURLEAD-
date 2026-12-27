@@ -5,6 +5,7 @@ import type { ServiceLandingSlug } from './data/serviceLandingContent';
 import type { LegalSlug } from './data/editorialPagesContent';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { RouteErrorFallback } from './components/layout/RouteErrorFallback';
 
 function metaByPath(path: string) {
   const entry = ROUTES_META.find((item) => item.path === path);
@@ -39,7 +40,7 @@ const LEGAL_SLUGS: LegalSlug[] = [
   'cgv',
 ];
 
-export const routes: RouteRecord[] = [
+const RAW_ROUTES: RouteRecord[] = [
   {
     path: '/',
     element: <HomePage locale="fr" />,
@@ -224,3 +225,8 @@ export const routes: RouteRecord[] = [
     element: <NotFoundPage />,
   },
 ];
+
+export const routes: RouteRecord[] = RAW_ROUTES.map((route) => ({
+  ...route,
+  errorElement: <RouteErrorFallback />,
+}));

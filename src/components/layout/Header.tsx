@@ -155,14 +155,26 @@ export function Header({ locale }: HeaderProps) {
           aria-label={`${SITE_CONFIG.brandName} — ${HOME_LABELS[locale]}`}
         >
           <div className="logo-icon">
-            <img
-              src="/logo-premium.svg"
-              alt=""
-              className="logo-emblem"
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="94 80 324 352"
               width={22}
               height={24}
-              decoding="async"
-            />
+              className="logo-emblem"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <g
+                fill="#48FF1E"
+                stroke="#48FF1E"
+                strokeWidth="8"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+              >
+                <path d="M 104 424 L 180 424 L 246 280 L 194 186 L 102 418 Z" />
+                <path d="M 234 88 L 278 88 L 410 418 L 332 424 L 260 264 L 208 168 L 230 94 Z" />
+              </g>
+            </svg>
           </div>
           <span className="logo-text alc-brand-wordmark">
             Assur<span className="neon">Lead</span>Com

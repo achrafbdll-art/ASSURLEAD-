@@ -180,7 +180,6 @@ function streamFileResponse(req, res, filePath, ext, statusCode = 200) {
 
 const server = http.createServer(async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
 
   const rawPath = (req.url || '/').split('?')[0];
   let decodedPath = '/';
