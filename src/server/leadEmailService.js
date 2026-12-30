@@ -190,6 +190,7 @@ async function sendViaSmtp(recipient, emailContent) {
   const secretCandidates = [
     cleanEnvSecret(process.env.SMTP_PASS),
     cleanEnvSecret(process.env.GMAIL_APP_PASSWORD),
+    cleanEnvSecret(process.env.SMTP_PASSWORD),
   ].filter((val, idx, arr) => Boolean(val) && arr.indexOf(val) === idx);
 
   if (secretCandidates.length === 0) return { attempted: false, sent: false };
@@ -312,7 +313,9 @@ async function sendViaResend(recipient, emailContent) {
 }
 
 async function sendViaWeb3Forms(emailContent) {
-  const accessKey = cleanEnvSecret(process.env.WEB3FORMS_ACCESS_KEY);
+  const accessKey = cleanEnvSecret(
+    process.env.WEB3FORMS_ACCESS_KEY || process.env.WEB3FORMS_KEY
+  );
   if (!accessKey) return { attempted: false, sent: false };
 
   const d = emailContent.details;
@@ -464,7 +467,13 @@ export async function sendLeadEmail(lead) {
   const recipient = resolveNotificationRecipient();
   const emailContent = formatLeadEmailContent(lead);
 
-  if (cleanEnvSecret(process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD)) {
+  if (
+    cleanEnvSecret(
+      process.env.SMTP_PASS ||
+        process.env.GMAIL_APP_PASSWORD ||
+        process.env.SMTP_PASSWORD
+    )
+  ) {
     try {
       const smtpResult = await sendViaSmtp(recipient, emailContent);
       if (smtpResult.sent) {
@@ -501,7 +510,7 @@ export async function sendLeadEmail(lead) {
     }
   }
 
-  if (cleanEnvSecret(process.env.WEB3FORMS_ACCESS_KEY)) {
+  if (cleanEnvSecret(process.env.WEB3FORMS_ACCESS_KEY || process.env.WEB3FORMS_KEY)) {
     try {
       const w3fResult = await sendViaWeb3Forms(emailContent);
       if (w3fResult.sent) {

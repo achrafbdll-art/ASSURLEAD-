@@ -270,7 +270,6 @@ export function LeadForm({
     let sent = false;
     let pendingActivation = false;
     let webhookDelivered = false;
-    let serverTimedOut = false;
 
     try {
       const response = await fetchWithTimeout(
@@ -296,13 +295,12 @@ export function LeadForm({
       sent = Boolean(response.ok && data?.emailSent);
       webhookDelivered = Boolean(response.ok && data?.webhookSent);
       pendingActivation = Boolean(data?.activationPending);
-      serverTimedOut = Boolean(data?.timedOut);
     } catch {
       sent = false;
     }
 
-    // Relais direct FormSubmit uniquement si le serveur n'a pas déjà envoyé la requête ou confirmé l'e-mail
-    if (!sent && !serverTimedOut && !honeypot.trim()) {
+    // Relais direct FormSubmit si le serveur n'a pas confirmé l'envoi de l'e-mail
+    if (!sent && !honeypot.trim()) {
       const resolvedGoal =
         cleanGoal || 'Demande d’audit gratuit sous 48 h ouvrées';
       const safePage =
@@ -391,16 +389,16 @@ export function LeadForm({
         return false;
       };
 
+      let timedOutJson = false;
       try {
         await submitFormSubmit(false);
       } catch (err) {
-        // Si la requête a expiré après envoi, ne pas réessayer pour éviter un doublon
         if (err instanceof Error && err.name === 'AbortError') {
-          sent = true;
+          timedOutJson = true;
         }
       }
 
-      if (!sent) {
+      if (!sent && !timedOutJson) {
         try {
           await submitFormSubmit(true);
         } catch {
@@ -409,7 +407,7 @@ export function LeadForm({
       }
     }
 
-    if (!sent && !webhookDelivered && !serverTimedOut && !honeypot.trim()) {
+    if (!sent && !webhookDelivered && !honeypot.trim()) {
       setSubmitting(false);
       setError(t.deliveryError);
       return;

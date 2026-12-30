@@ -50,14 +50,6 @@ export function NewYear2027Banner({
       </div>
 
       <div className="alc-ny2027-body">
-        <div className="alc-ny2027-kicker-row">
-          <span className="alc-ny2027-kicker">{copy.kicker}</span>
-          <span className="alc-ny2027-sep" aria-hidden="true">
-            ·
-          </span>
-          <span className="alc-ny2027-gift">{copy.offer}</span>
-        </div>
-
         <p className="alc-ny2027-headline">
           <strong>{copy.headline}</strong>
           <span className="alc-ny2027-sub"> — {copy.message}</span>
