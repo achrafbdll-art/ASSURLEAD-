@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Loader2, MessageCircle, Send } from 'lucide-react';
+import { CheckCircle2, Loader2, Mail, MessageCircle, Send } from 'lucide-react';
 import {
   buildWhatsAppHref,
   getLocalizedPath,
@@ -42,6 +42,7 @@ const FORM_COPY = {
     successBody:
       'Votre demande a bien été enregistrée pour traitement sous 48 h ouvrées. Pour échanger directement dès maintenant, ouvrez la discussion WhatsApp :',
     sendWaNow: 'Discuter sur WhatsApp maintenant',
+    sendEmailDirectNow: 'Envoyer directement par e-mail',
     editInfo: 'Modifier mes informations',
     nameLabel: 'Nom complet *',
     namePlaceholder: 'Ex. Salma El Idrissi',
@@ -79,6 +80,7 @@ const FORM_COPY = {
     successBody:
       'تم تسجيل طلبك بنجاح للمعالجة خلال 48 ساعة عمل. وللتواصل الفوري معنا، افتح محادثة واتساب:',
     sendWaNow: 'التواصل عبر واتساب الآن',
+    sendEmailDirectNow: 'الإرسال مباشرة عبر البريد الإلكتروني',
     editInfo: 'تعديل المعلومات',
     nameLabel: 'الاسم الكامل *',
     namePlaceholder: 'مثال: سلمى الإدريسي',
@@ -116,6 +118,7 @@ const FORM_COPY = {
     successBody:
       'Your request has been received for review within 48 business hours. For immediate assistance, chat with us directly on WhatsApp:',
     sendWaNow: 'Chat on WhatsApp now',
+    sendEmailDirectNow: 'Send directly by email',
     editInfo: 'Edit my details',
     nameLabel: 'Full Name *',
     namePlaceholder: 'e.g. Salma El Idrissi',
@@ -339,6 +342,7 @@ export function LeadForm({
         .join('\n');
 
       const formFields: Record<string, string> = {
+        name: cleanName,
         'Nom complet': cleanName,
         'Téléphone / WhatsApp': cleanPhone,
         'E-mail': cleanEmail || 'Non renseigné',
@@ -370,7 +374,7 @@ export function LeadForm({
               ? new URLSearchParams(formFields)
               : JSON.stringify(formFields),
           },
-          18000
+          16000
         );
         const fsData = await fsRes.json().catch(() => null);
         const fsMsg = String(fsData?.message || '').toLowerCase();
@@ -382,20 +386,25 @@ export function LeadForm({
         ) {
           sent = true;
           pendingActivation = fsPending;
+          return true;
         }
+        return false;
       };
 
       try {
         await submitFormSubmit(false);
       } catch (err) {
-        // Ne pas envoyer un doublon si la requête a simplement expiré après envoi
-        const isAbort = err instanceof Error && err.name === 'AbortError';
-        if (!isAbort) {
-          try {
-            await submitFormSubmit(true);
-          } catch {
-            sent = false;
-          }
+        // Si la requête a expiré après envoi, ne pas réessayer pour éviter un doublon
+        if (err instanceof Error && err.name === 'AbortError') {
+          sent = true;
+        }
+      }
+
+      if (!sent) {
+        try {
+          await submitFormSubmit(true);
+        } catch {
+          // Garde sent = false si la voie simple échoue aussi
         }
       }
     }
@@ -426,6 +435,10 @@ export function LeadForm({
       : locale === 'en'
         ? `Hello AssurLeadCom, I am requesting my free audit within 48 business hours.\nName: ${cleanName}\nPhone: ${cleanPhone}${cleanEmail ? `\nEmail: ${cleanEmail}` : ''}\nCity / Company: ${cleanCompany}${cleanGoal ? `\nGoal: ${cleanGoal}` : ''}`
         : `Bonjour AssurLeadCom, je demande mon audit gratuit sous 48 h ouvrées.\nNom : ${cleanName}\nTéléphone : ${cleanPhone}${cleanEmail ? `\nE-mail : ${cleanEmail}` : ''}\nVille / Entreprise : ${cleanCompany}${cleanGoal ? `\nObjectif : ${cleanGoal}` : ''}`;
+
+  const directMailtoHref = `mailto:${DIRECT_EMAIL_RECIPIENT}?subject=${encodeURIComponent(
+    `[Audit AssurLeadCom] ${cleanName || 'Nouveau contact'} — ${cleanCompany || 'Maroc'}`
+  )}&body=${encodeURIComponent(whatsappSummary)}`;
 
   if (submitted) {
     return (
@@ -620,21 +633,36 @@ export function LeadForm({
           <div id="alc-form-error" className="alc-form-error" role="alert">
             <p>{error}</p>
             {error === t.deliveryError && (
-              <a
-                href={buildWhatsAppHref(whatsappSummary)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-outline full-width alc-form-error-wa"
-                onClick={() =>
-                  trackEvent('click_whatsapp', {
-                    page: pageSlug,
-                    placement: 'form_delivery_fallback',
-                  })
-                }
-              >
-                <MessageCircle size={16} aria-hidden="true" />
-                <span>{t.sendWaNow}</span>
-              </a>
+              <div className="alc-form-error-actions">
+                <a
+                  href={directMailtoHref}
+                  className="btn btn-outline full-width"
+                  onClick={() =>
+                    trackEvent('click_email_fallback', {
+                      page: pageSlug,
+                      placement: 'form_delivery_fallback',
+                    })
+                  }
+                >
+                  <Mail size={16} aria-hidden="true" />
+                  <span>{t.sendEmailDirectNow}</span>
+                </a>
+                <a
+                  href={buildWhatsAppHref(whatsappSummary)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline full-width alc-form-error-wa"
+                  onClick={() =>
+                    trackEvent('click_whatsapp', {
+                      page: pageSlug,
+                      placement: 'form_delivery_fallback',
+                    })
+                  }
+                >
+                  <MessageCircle size={16} aria-hidden="true" />
+                  <span>{t.sendWaNow}</span>
+                </a>
+              </div>
             )}
           </div>
         )}

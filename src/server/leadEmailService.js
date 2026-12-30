@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer';
+import { loadServerEnv } from './loadServerEnv.js';
 
 const DEFAULT_NOTIFICATION_EMAIL = 'achrafbdll@gmail.com';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -101,7 +102,9 @@ function buildLeadDetails(lead) {
 
 function formatLeadEmailContent(lead) {
   const d = buildLeadDetails(lead);
-  const subject = `[Nouveau Lead AssurLeadCom] ${d.safeName} — ${d.safeCity || d.safeCompanyCity} (${d.safePhone})`;
+  const subject = stripHeaderBreaks(
+    `[Nouveau Lead AssurLeadCom] ${d.safeName} — ${d.safeCity || d.safeCompanyCity} (${d.safePhone})`
+  );
 
   const text = [
     'Nouveau prospect depuis le formulaire de contact AssurLeadCom',
@@ -214,20 +217,23 @@ async function sendViaSmtp(recipient, emailContent) {
         : rawPass;
 
     for (const port of portsToTry) {
-      try {
-        const transporter = nodemailer.createTransport({
-          host: smtpHost,
-          port,
-          secure: port === 465,
-          auth: {
-            user: smtpUser,
-            pass: smtpPass,
-          },
-          connectionTimeout: 5000,
-          greetingTimeout: 5000,
-          socketTimeout: 7000,
-        });
+      const transporter = nodemailer.createTransport({
+        host: smtpHost,
+        port,
+        secure: port === 465,
+        auth: {
+          user: smtpUser,
+          pass: smtpPass,
+        },
+        tls: {
+          minVersion: 'TLSv1.2',
+        },
+        connectionTimeout: 6000,
+        greetingTimeout: 6000,
+        socketTimeout: 8000,
+      });
 
+      try {
         await transporter.sendMail({
           from: `"AssurLeadCom Formulaire" <${smtpUser}>`,
           to: recipient,
@@ -240,6 +246,8 @@ async function sendViaSmtp(recipient, emailContent) {
         return { attempted: true, sent: true, provider: 'smtp' };
       } catch (err) {
         lastError = err;
+      } finally {
+        transporter.close();
       }
     }
   }
@@ -357,53 +365,86 @@ async function sendViaWeb3Forms(emailContent) {
 
 async function sendViaFormSubmit(recipient, emailContent) {
   const d = emailContent.details;
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 9000);
+  const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`;
+  const formFields = {
+    name: d.safeName,
+    'Nom complet': d.safeName,
+    'Téléphone / WhatsApp': d.safePhone,
+    'E-mail': d.safeEmail || 'Non renseigné',
+    'Ville & Entreprise': d.safeCompanyCity,
+    Ville: d.safeCity || 'Maroc',
+    Entreprise: d.safeCompany || d.safeCompanyCity,
+    ...(d.safeBudget ? { 'Budget estimé': d.safeBudget } : {}),
+    'Besoin / Projet': d.cleanGoal,
+    Source: d.safeSource,
+    'Page d’origine': `${d.fullPageUrl} (${d.safeLocale})`,
+    'Lien WhatsApp': d.waHref || '',
+    'Consentement Loi 09-08': d.consentLabel,
+    'Date (Maroc)': d.dateMaroc,
+    message: emailContent.text,
+    ...(d.safeEmail ? { email: d.safeEmail, _replyto: d.safeEmail } : {}),
+    _subject: emailContent.subject,
+    _template: 'table',
+    _captcha: 'false',
+  };
+
+  const postToFormSubmit = async (asUrlEncoded) => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: asUrlEncoded
+          ? {
+              Accept: 'application/json',
+              Origin: 'https://www.assurleadcom.com',
+              Referer: 'https://www.assurleadcom.com/',
+            }
+          : {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+              Origin: 'https://www.assurleadcom.com',
+              Referer: 'https://www.assurleadcom.com/',
+            },
+        body: asUrlEncoded
+          ? new URLSearchParams(formFields)
+          : JSON.stringify(formFields),
+        signal: controller.signal,
+      });
+
+      const data = await response.json().catch(() => null);
+      const msg = String(data?.message || '').toLowerCase();
+      const activationPending = msg.includes('activat') || msg.includes('confirm');
+      const isSuccess =
+        response.ok &&
+        (data?.success === true || data?.success === 'true' || activationPending);
+
+      return {
+        sent: isSuccess,
+        activationPending,
+        timedOut: false,
+      };
+    } finally {
+      clearTimeout(timeoutId);
+    }
+  };
 
   try {
-    const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`;
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        Origin: 'https://www.assurleadcom.com',
-        Referer: 'https://www.assurleadcom.com/',
-      },
-      body: JSON.stringify({
-        'Nom complet': d.safeName,
-        'Téléphone / WhatsApp': d.safePhone,
-        'E-mail': d.safeEmail || 'Non renseigné',
-        'Ville & Entreprise': d.safeCompanyCity,
-        Ville: d.safeCity || 'Maroc',
-        Entreprise: d.safeCompany || d.safeCompanyCity,
-        ...(d.safeBudget ? { 'Budget estimé': d.safeBudget } : {}),
-        'Besoin / Projet': d.cleanGoal,
-        Source: d.safeSource,
-        'Page d’origine': `${d.fullPageUrl} (${d.safeLocale})`,
-        'Lien WhatsApp': d.waHref || '',
-        'Consentement Loi 09-08': d.consentLabel,
-        'Date (Maroc)': d.dateMaroc,
-        message: emailContent.text,
-        ...(d.safeEmail ? { email: d.safeEmail, _replyto: d.safeEmail } : {}),
-        _subject: emailContent.subject,
-        _template: 'table',
-        _captcha: 'false',
-      }),
-      signal: controller.signal,
-    });
-
-    const data = await response.json().catch(() => null);
-    const msg = String(data?.message || '').toLowerCase();
-    const activationPending = msg.includes('activat') || msg.includes('confirm');
-    const isSuccess =
-      response.ok &&
-      (data?.success === true || data?.success === 'true' || activationPending);
-
+    const first = await postToFormSubmit(false);
+    if (first.sent) {
+      return {
+        attempted: true,
+        sent: true,
+        activationPending: first.activationPending,
+        timedOut: false,
+        provider: 'formsubmit',
+      };
+    }
+    const second = await postToFormSubmit(true);
     return {
       attempted: true,
-      sent: isSuccess,
-      activationPending,
+      sent: second.sent,
+      activationPending: second.activationPending,
       timedOut: false,
       provider: 'formsubmit',
     };
@@ -415,12 +456,11 @@ async function sendViaFormSubmit(recipient, emailContent) {
       timedOut: err?.name === 'AbortError',
       provider: 'formsubmit',
     };
-  } finally {
-    clearTimeout(timeoutId);
   }
 }
 
 export async function sendLeadEmail(lead) {
+  loadServerEnv();
   const recipient = resolveNotificationRecipient();
   const emailContent = formatLeadEmailContent(lead);
 
