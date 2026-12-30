@@ -37,10 +37,15 @@ export interface HomePageContent {
     keywords: string;
     canonicalPath: string;
   };
-  blackFriday: {
+  newYear2027: {
     kicker: string;
+    headline: string;
     offer: string;
-    cta: string;
+    message: string;
+    celebrateLabel: string;
+    celebrateAria: string;
+    ctaHero: string;
+    ctaOffers: string;
     aria: string;
     whatsappMessage: string;
   };
@@ -188,13 +193,19 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
         'assurance Maroc, création site internet Casablanca, génération de leads, création site internet Maroc, référencement, AssurLeadCom',
       canonicalPath: '/',
     },
-    blackFriday: {
-      kicker: 'Black December',
+    newYear2027: {
+      kicker: 'Édition Spéciale Fin d’Année',
+      headline: 'Meilleurs vœux pour l’an 2027',
       offer: 'Frais de maintenance offerts pour 12 mois',
-      cta: 'En profiter',
-      aria: 'Offre Black December : Frais de maintenance offerts pour 12 mois',
+      message:
+        'Toute l’équipe AssurLeadCom vous souhaite une année 2027 prospère, sereine et riche en nouveaux clients.',
+      celebrateLabel: 'Célébrer 2027',
+      celebrateAria: 'Animer le bonhomme 3D et lancer les confettis 2027',
+      ctaHero: 'Découvrir nos offres 2027',
+      ctaOffers: 'Profiter des 12 mois offerts',
+      aria: 'Vœux de fin d’année 2027 : Meilleurs vœux pour l’an 2027 et frais de maintenance offerts pour 12 mois',
       whatsappMessage:
-        'Bonjour AssurLeadCom, je souhaite profiter de l’offre Black December : frais de maintenance offerts pour 12 mois.',
+        'Bonjour AssurLeadCom, meilleurs vœux pour 2027 ! Je souhaite profiter de l’offre Nouvel An 2027 : frais de maintenance offerts pour 12 mois.',
     },
     hero: {
       h1Line1: 'Création de site web au Maroc',
@@ -621,13 +632,19 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
         'تأمين المغرب, تصميم مواقع الدار البيضاء, استقطاب العملاء, تصميم مواقع المغرب, السيو المحلي, AssurLeadCom',
       canonicalPath: '/ar',
     },
-    blackFriday: {
-      kicker: 'Black December',
+    newYear2027: {
+      kicker: 'تهاني نهاية السنة',
+      headline: 'أطيب التمنيات بمناسبة العام الجديد 2027',
       offer: 'مصاريف الصيانة والاستضافة مجانية لمدة 12 شهراً',
-      cta: 'استفد من العرض',
-      aria: 'عرض Black December: مصاريف الصيانة مجانية لمدة 12 شهراً',
+      message:
+        'فريق AssurLeadCom يتمنى لكم سنة 2027 مليئة بالنجاح والنمو الرقمي واستقطاب عملاء جدد.',
+      celebrateLabel: 'احتفل بـ 2027',
+      celebrateAria: 'تحريك الشخصية ثلاثية الأبعاد وإطلاق الألعاب الاحتفالية لعام 2027',
+      ctaHero: 'اكتشف عروض 2027',
+      ctaOffers: 'استفد من 12 شهراً مجاناً',
+      aria: 'تهاني نهاية السنة 2027: أطيب التمنيات للعام الجديد 2027 ومصاريف الصيانة مجانية لمدة 12 شهراً',
       whatsappMessage:
-        'مرحباً AssurLeadCom، أرغب في الاستفادة من عرض Black December: مصاريف الصيانة مجانية لمدة 12 شهراً.',
+        'مرحباً AssurLeadCom، كل عام وأنتم بخير بمناسبة 2027! أرغب في الاستفادة من عرض العام الجديد: مصاريف الصيانة مجانية لمدة 12 شهراً.',
     },
     hero: {
       h1Line1: 'تصميم مواقع الويب في المغرب',
@@ -1055,13 +1072,19 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
         'insurance Morocco, website design Casablanca, lead generation, website design Morocco, local SEO, AssurLeadCom',
       canonicalPath: '/en',
     },
-    blackFriday: {
-      kicker: 'Black December',
+    newYear2027: {
+      kicker: 'Year-End Celebration',
+      headline: 'Best wishes for the year 2027',
       offer: '12 months of maintenance fees waived',
-      cta: 'Claim offer',
-      aria: 'Black December Offer: 12 months of maintenance fees waived',
+      message:
+        'The AssurLeadCom team wishes your business a prosperous 2027 filled with growth and qualified leads.',
+      celebrateLabel: 'Celebrate 2027',
+      celebrateAria: 'Animate the 3D character and launch 2027 celebration confetti',
+      ctaHero: 'Explore 2027 offers',
+      ctaOffers: 'Claim 12 free months',
+      aria: 'New Year 2027 greetings: Best wishes for 2027 and 12 months of maintenance fees waived',
       whatsappMessage:
-        'Hello AssurLeadCom, I would like to claim the Black December offer: 12 months of maintenance fees waived.',
+        'Hello AssurLeadCom, happy New Year 2027! I would like to claim the 2027 celebration offer: 12 months of maintenance fees waived.',
     },
     hero: {
       h1Line1: 'Website Creation in Morocco',

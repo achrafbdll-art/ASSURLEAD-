@@ -22,6 +22,7 @@ import {
 } from '../components/seo/jsonLd';
 import { FaqAccordion } from '../components/blocks/FaqAccordion';
 import { LeadForm } from '../components/blocks/LeadForm';
+import { NewYear2027Banner } from '../components/blocks/NewYear2027Banner';
 import { FibonacciWave3DCanvas } from '../components/visuals/FibonacciWave3DCanvas';
 import { ZelligeTechCanvas } from '../components/visuals/ZelligeTechCanvas';
 import {
@@ -296,35 +297,12 @@ export function ServiceLandingPage({
             </div>
 
             {copy.showWhiteFriday && (
-              <div className="bf-tape-offers-wrap">
-                <a
-                  href={buildWhatsAppHref(homeCopy.blackFriday.whatsappMessage)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bf-tape-banner bf-tape-banner--offers"
-                  aria-label={homeCopy.blackFriday.aria}
-                  onClick={() =>
-                    trackEvent('click_whatsapp', {
-                      page: canonicalPath,
-                      placement: 'promo_banner',
-                    })
-                  }
-                >
-                  <span className="bf-tape-surface" aria-hidden="true" />
-                  <span className="bf-tape-kicker">
-                    {homeCopy.blackFriday.kicker}
-                  </span>
-                  <span className="bf-tape-sep" aria-hidden="true">
-                    ·
-                  </span>
-                  <span className="bf-tape-offer">
-                    {homeCopy.blackFriday.offer}
-                  </span>
-                  <span className="bf-tape-cta">
-                    {homeCopy.blackFriday.cta}{' '}
-                    <ArrowRight size={13} aria-hidden="true" />
-                  </span>
-                </a>
+              <div className="alc-ny2027-offers-wrap">
+                <NewYear2027Banner
+                  variant="offers"
+                  locale={locale}
+                  pageSlug={canonicalPath}
+                />
               </div>
             )}
 

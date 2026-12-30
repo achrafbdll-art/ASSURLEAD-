@@ -35,6 +35,7 @@ import {
 } from '../components/seo/jsonLd';
 import { FaqAccordion } from '../components/blocks/FaqAccordion';
 import { LeadForm } from '../components/blocks/LeadForm';
+import { NewYear2027Banner } from '../components/blocks/NewYear2027Banner';
 import { FibonacciWave3DCanvas } from '../components/visuals/FibonacciWave3DCanvas';
 import { ZelligeTechCanvas } from '../components/visuals/ZelligeTechCanvas';
 import { GoogleCircleIcon } from '../components/common/GoogleCircleIcon';
@@ -149,22 +150,12 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
           </div>
         </div>
 
-        <div className="container bf-tape-hero-container">
-          <a
-            href="#offres"
-            className="bf-tape-banner bf-tape-banner--hero"
-            aria-label={c.blackFriday.aria}
-          >
-            <span className="bf-tape-surface" aria-hidden="true" />
-            <span className="bf-tape-kicker">{c.blackFriday.kicker}</span>
-            <span className="bf-tape-sep" aria-hidden="true">
-              ·
-            </span>
-            <span className="bf-tape-offer">{c.blackFriday.offer}</span>
-            <span className="bf-tape-cta">
-              {c.blackFriday.cta} <ArrowRight size={13} aria-hidden="true" />
-            </span>
-          </a>
+        <div className="container alc-ny2027-hero-container">
+          <NewYear2027Banner
+            variant="hero"
+            locale={locale}
+            pageSlug={c.pageSlug}
+          />
         </div>
 
         <div className="container hero-grid">
@@ -460,30 +451,12 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
             </h2>
           </div>
 
-          <div className="bf-tape-offers-wrap">
-            <a
-              href={buildWhatsAppHref(c.blackFriday.whatsappMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bf-tape-banner bf-tape-banner--offers"
-              aria-label={c.blackFriday.aria}
-              onClick={() =>
-                trackEvent('click_whatsapp', {
-                  page: c.pageSlug,
-                  placement: 'blackfriday',
-                })
-              }
-            >
-              <span className="bf-tape-surface" aria-hidden="true" />
-              <span className="bf-tape-kicker">{c.blackFriday.kicker}</span>
-              <span className="bf-tape-sep" aria-hidden="true">
-                ·
-              </span>
-              <span className="bf-tape-offer">{c.blackFriday.offer}</span>
-              <span className="bf-tape-cta">
-                {c.blackFriday.cta} <ArrowRight size={13} aria-hidden="true" />
-              </span>
-            </a>
+          <div className="alc-ny2027-offers-wrap">
+            <NewYear2027Banner
+              variant="offers"
+              locale={locale}
+              pageSlug={c.pageSlug}
+            />
           </div>
 
           <div className="offers-grid">
