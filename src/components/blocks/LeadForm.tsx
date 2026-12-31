@@ -20,7 +20,8 @@ type InvalidField = 'name' | 'phone' | 'email' | 'company' | 'consent' | null;
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DIRECT_EMAIL_RECIPIENT = 'achrafbdll@gmail.com';
-const FORMSUBMIT_AJAX_ENDPOINT = `https://formsubmit.co/ajax/${encodeURIComponent(DIRECT_EMAIL_RECIPIENT)}`;
+const FORMSUBMIT_STANDARD_ENDPOINT = `https://formsubmit.co/${DIRECT_EMAIL_RECIPIENT}`;
+const FORMSUBMIT_AJAX_ENDPOINT = `https://formsubmit.co/ajax/${DIRECT_EMAIL_RECIPIENT}`;
 
 const FORM_COPY = {
   fr: {
@@ -43,6 +44,7 @@ const FORM_COPY = {
       'Votre demande a bien été enregistrée pour traitement sous 48 h ouvrées. Pour échanger directement dès maintenant, ouvrez la discussion WhatsApp :',
     sendWaNow: 'Discuter sur WhatsApp maintenant',
     sendEmailDirectNow: 'Envoyer directement par e-mail',
+    sendFormSubmitDirect: 'Activer / Envoyer via FormSubmit',
     editInfo: 'Modifier mes informations',
     nameLabel: 'Nom complet *',
     namePlaceholder: 'Ex. Salma El Idrissi',
@@ -81,6 +83,7 @@ const FORM_COPY = {
       'تم تسجيل طلبك بنجاح للمعالجة خلال 48 ساعة عمل. وللتواصل الفوري معنا، افتح محادثة واتساب:',
     sendWaNow: 'التواصل عبر واتساب الآن',
     sendEmailDirectNow: 'الإرسال مباشرة عبر البريد الإلكتروني',
+    sendFormSubmitDirect: 'تفعيل / إرسال مباشرة عبر البريد',
     editInfo: 'تعديل المعلومات',
     nameLabel: 'الاسم الكامل *',
     namePlaceholder: 'مثال: سلمى الإدريسي',
@@ -119,6 +122,7 @@ const FORM_COPY = {
       'Your request has been received for review within 48 business hours. For immediate assistance, chat with us directly on WhatsApp:',
     sendWaNow: 'Chat on WhatsApp now',
     sendEmailDirectNow: 'Send directly by email',
+    sendFormSubmitDirect: 'Activate / Send via FormSubmit',
     editInfo: 'Edit my details',
     nameLabel: 'Full Name *',
     namePlaceholder: 'e.g. Salma El Idrissi',
@@ -339,6 +343,11 @@ export function LeadForm({
         .filter(Boolean)
         .join('\n');
 
+      const currentOriginUrl =
+        typeof window !== 'undefined' && window.location?.href
+          ? window.location.href
+          : fullPageUrl;
+
       const formFields: Record<string, string> = {
         name: cleanName,
         'Nom complet': cleanName,
@@ -354,23 +363,46 @@ export function LeadForm({
         ...(cleanEmail ? { email: cleanEmail, _replyto: cleanEmail } : {}),
         _subject: subjectLine,
         _template: 'table',
+        _url: currentOriginUrl,
         _captcha: 'false',
       };
 
-      const submitFormSubmit = async (asUrlEncoded: boolean) => {
+      const minimalFields: Record<string, string> = {
+        name: cleanName,
+        phone: cleanPhone,
+        ...(cleanEmail ? { email: cleanEmail, _replyto: cleanEmail } : {}),
+        company: cleanCompany,
+        message: fullMessage,
+        _subject: subjectLine,
+        _template: 'table',
+        _url: currentOriginUrl,
+      };
+
+      const submitFormSubmit = async (
+        mode: 'json' | 'urlencoded' | 'formdata',
+        fields: Record<string, string> = formFields
+      ) => {
+        let body: BodyInit;
+        const headers: Record<string, string> = { Accept: 'application/json' };
+        if (mode === 'json') {
+          headers['Content-Type'] = 'application/json';
+          body = JSON.stringify(fields);
+        } else if (mode === 'urlencoded') {
+          body = new URLSearchParams(fields);
+        } else {
+          const fd = new FormData();
+          for (const [k, v] of Object.entries(fields)) {
+            fd.append(k, v);
+          }
+          body = fd;
+        }
+
         const fsRes = await fetchWithTimeout(
           FORMSUBMIT_AJAX_ENDPOINT,
           {
             method: 'POST',
-            headers: asUrlEncoded
-              ? { Accept: 'application/json' }
-              : {
-                  'Content-Type': 'application/json',
-                  Accept: 'application/json',
-                },
-            body: asUrlEncoded
-              ? new URLSearchParams(formFields)
-              : JSON.stringify(formFields),
+            headers,
+            body,
           },
           16000
         );
@@ -391,7 +423,7 @@ export function LeadForm({
 
       let timedOutJson = false;
       try {
-        await submitFormSubmit(false);
+        await submitFormSubmit('json', formFields);
       } catch (err) {
         if (err instanceof Error && err.name === 'AbortError') {
           timedOutJson = true;
@@ -400,9 +432,17 @@ export function LeadForm({
 
       if (!sent && !timedOutJson) {
         try {
-          await submitFormSubmit(true);
+          await submitFormSubmit('urlencoded', formFields);
         } catch {
-          // Garde sent = false si la voie simple échoue aussi
+          // Poursuit vers la tentative FormData minimale
+        }
+      }
+
+      if (!sent && !timedOutJson) {
+        try {
+          await submitFormSubmit('formdata', minimalFields);
+        } catch {
+          // Garde sent = false si toutes les voies automatiques échouent
         }
       }
     }
@@ -678,6 +718,48 @@ export function LeadForm({
           <span>{submitting ? t.submittingBtn : t.submitBtn}</span>
         </button>
       </form>
+      {error === t.deliveryError && (
+        <form
+          action={FORMSUBMIT_STANDARD_ENDPOINT}
+          method="POST"
+          target="_blank"
+          className="alc-form-error-actions mt-2.5"
+        >
+          <input type="hidden" name="name" value={cleanName} />
+          <input type="hidden" name="phone" value={cleanPhone} />
+          {cleanEmail && <input type="hidden" name="email" value={cleanEmail} />}
+          <input type="hidden" name="company" value={cleanCompany} />
+          <input type="hidden" name="message" value={whatsappSummary} />
+          <input
+            type="hidden"
+            name="_subject"
+            value={`[Nouveau Lead AssurLeadCom] ${cleanName || 'Contact'} — ${cleanCompany || 'Maroc'}`}
+          />
+          <input type="hidden" name="_template" value="table" />
+          <input
+            type="hidden"
+            name="_url"
+            value={
+              typeof window !== 'undefined' && window.location?.href
+                ? window.location.href
+                : `https://www.assurleadcom.com${pageSlug}`
+            }
+          />
+          <button
+            type="submit"
+            className="btn btn-outline full-width"
+            onClick={() =>
+              trackEvent('click_email_fallback', {
+                page: pageSlug,
+                placement: 'formsubmit_direct_fallback',
+              })
+            }
+          >
+            <Mail size={16} aria-hidden="true" />
+            <span>{t.sendFormSubmitDirect}</span>
+          </button>
+        </form>
+      )}
     </div>
   );
 }

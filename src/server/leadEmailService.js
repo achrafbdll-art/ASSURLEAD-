@@ -375,7 +375,7 @@ async function sendViaWeb3Forms(emailContent) {
 
 async function sendViaFormSubmit(recipient, emailContent) {
   const d = emailContent.details;
-  const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`;
+  const endpoint = `https://formsubmit.co/ajax/${recipient}`;
   const formFields = {
     name: d.safeName,
     'Nom complet': d.safeName,
@@ -395,6 +395,7 @@ async function sendViaFormSubmit(recipient, emailContent) {
     ...(d.safeEmail ? { email: d.safeEmail, _replyto: d.safeEmail } : {}),
     _subject: emailContent.subject,
     _template: 'table',
+    _url: d.fullPageUrl,
     _captcha: 'false',
   };
 
