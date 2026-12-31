@@ -1,16 +1,11 @@
 import fs from 'fs';
 import path from 'path';
 
-let loaded = false;
-
 /**
  * Loads server-side environment variables from `.env` and `.env.local` if present,
  * without overriding variables already injected by the hosting platform or Secrets manager.
  */
 export function loadServerEnv() {
-  if (loaded) return;
-  loaded = true;
-
   const cwd = process.cwd();
   const envFiles = [
     path.join(cwd, '.env'),

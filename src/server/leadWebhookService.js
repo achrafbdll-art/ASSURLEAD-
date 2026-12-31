@@ -1,4 +1,5 @@
 import { sendLeadEmail } from './leadEmailService.js';
+import { loadServerEnv } from './loadServerEnv.js';
 
 const DEFAULT_WEBHOOK_URL =
   'https://ais-dev-el7ybaj7f4bteyideebkul-164943913487.europe-west2.run.app/api/webhooks/leads';
@@ -187,6 +188,7 @@ function checkLeadRateLimit(clientIp) {
 }
 
 export async function forwardLeadToWebhook(rawPayload, options = {}) {
+  loadServerEnv();
   if (options?.clientIp && !checkLeadRateLimit(options.clientIp)) {
     return {
       status: 429,

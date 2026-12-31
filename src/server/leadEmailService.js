@@ -190,7 +190,10 @@ async function sendViaSmtp(recipient, emailContent) {
   const secretCandidates = [
     cleanEnvSecret(process.env.SMTP_PASS),
     cleanEnvSecret(process.env.GMAIL_APP_PASSWORD),
+    cleanEnvSecret(process.env.GOOGLE_APP_PASSWORD),
     cleanEnvSecret(process.env.SMTP_PASSWORD),
+    cleanEnvSecret(process.env.EMAIL_PASS),
+    cleanEnvSecret(process.env.GMAIL_PASS),
   ].filter((val, idx, arr) => Boolean(val) && arr.indexOf(val) === idx);
 
   if (secretCandidates.length === 0) return { attempted: false, sent: false };
@@ -202,7 +205,11 @@ async function sendViaSmtp(recipient, emailContent) {
     ? 'smtp.gmail.com'
     : rawHost;
   const configuredPort = Number(cleanEnvSecret(process.env.SMTP_PORT) || 465);
-  const rawUser = stripHeaderBreaks(cleanEnvSecret(process.env.SMTP_USER));
+  const rawUser = stripHeaderBreaks(
+    cleanEnvSecret(
+      process.env.SMTP_USER || process.env.GMAIL_USER || process.env.EMAIL_USER
+    )
+  );
   const smtpUser = EMAIL_REGEX.test(rawUser) ? rawUser : recipient;
 
   const portsToTry = Number.isFinite(configuredPort)
@@ -471,7 +478,10 @@ export async function sendLeadEmail(lead) {
     cleanEnvSecret(
       process.env.SMTP_PASS ||
         process.env.GMAIL_APP_PASSWORD ||
-        process.env.SMTP_PASSWORD
+        process.env.GOOGLE_APP_PASSWORD ||
+        process.env.SMTP_PASSWORD ||
+        process.env.EMAIL_PASS ||
+        process.env.GMAIL_PASS
     )
   ) {
     try {
