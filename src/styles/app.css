@@ -149,18 +149,32 @@ body[dir="rtl"] .sage-arcs-tech {
 }
 
 .hero-brand-showcase {
-  display: flex;
+  display: inline-flex;
   justify-content: center;
   align-items: center;
+  gap: 10px;
   margin: 0 auto 14px auto;
+  flex-wrap: wrap;
 }
 
-.hero-brand-logo-img {
-  display: block;
-  width: min(277px, 72vw);
+.hero-brand-emblem {
+  width: clamp(22px, 2.2vw, 28px);
   height: auto;
-  border-radius: 8px;
-  mix-blend-mode: lighten;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 12px rgba(72, 255, 30, 0.42));
+}
+
+.hero-brand-wordmark {
+  font-size: clamp(20px, 2.2vw, 30px);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.hero-brand-wordmark .neon {
+  color: var(--brand-neon);
+  text-shadow: 0 0 20px rgba(0, 255, 65, 0.48);
 }
 
 html:not([dir="rtl"]) .hero-content h1 {

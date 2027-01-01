@@ -182,7 +182,7 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
       canonicalPath: '/',
     },
     hero: {
-      h1Line1: 'Création de site web au Maroc',
+      h1Line1: 'Votre partenaire de croissance digitale',
       h1Line2: 'Agence de développement commercial digital au Maroc',
       flagLabel: 'Maroc',
       paragraphBeforeMaroc:
@@ -607,7 +607,7 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
       canonicalPath: '/ar',
     },
     hero: {
-      h1Line1: 'تصميم مواقع الويب في المغرب',
+      h1Line1: 'شريكك للنمو الرقمي',
       h1Line2: 'وكالة التطوير التجاري الرقمي في المغرب',
       flagLabel: 'المغرب',
       paragraphBeforeMaroc:
@@ -1033,7 +1033,7 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
       canonicalPath: '/en',
     },
     hero: {
-      h1Line1: 'Website Creation in Morocco',
+      h1Line1: 'Your Digital Growth Partner',
       h1Line2: 'Digital Commercial Development Agency in Morocco',
       flagLabel: 'Morocco',
       paragraphBeforeMaroc:
