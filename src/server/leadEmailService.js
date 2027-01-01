@@ -254,13 +254,21 @@ async function sendViaSmtp(recipient, emailContent) {
         return { attempted: true, sent: true, provider: 'smtp' };
       } catch (err) {
         lastError = err;
+        if (err?.responseCode === 534 || err?.responseCode === 535) {
+          break;
+        }
       } finally {
         transporter.close();
       }
     }
   }
 
-  throw lastError || new Error('SMTP delivery failed');
+  return {
+    attempted: true,
+    sent: false,
+    provider: 'smtp',
+    responseCode: lastError?.responseCode || lastError?.code || undefined,
+  };
 }
 
 async function sendViaResend(recipient, emailContent) {
@@ -496,8 +504,8 @@ export async function sendLeadEmail(lead) {
           timedOut: false,
         };
       }
-    } catch (err) {
-      console.warn('[leadEmailService] SMTP delivery error:', err?.responseCode || err?.code || 'unknown');
+    } catch {
+      // Poursuit vers les autres canaux d'envoi serveur configurés
     }
   }
 
@@ -513,11 +521,8 @@ export async function sendLeadEmail(lead) {
           timedOut: false,
         };
       }
-      if (resendResult.statusCode) {
-        console.warn('[leadEmailService] Resend HTTP status:', resendResult.statusCode);
-      }
     } catch {
-      console.warn('[leadEmailService] Resend delivery failed');
+      // Poursuit vers Web3Forms / relais
     }
   }
 
@@ -534,7 +539,7 @@ export async function sendLeadEmail(lead) {
         };
       }
     } catch {
-      console.warn('[leadEmailService] Web3Forms delivery failed');
+      // Poursuit vers le relais FormSubmit si activé
     }
   }
 

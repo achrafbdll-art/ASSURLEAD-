@@ -145,7 +145,7 @@ export function buildOrganizationSchema(): JsonLdNode {
     name: SITE_CONFIG.brandName,
     legalName: SITE_CONFIG.brandName,
     alternateName: ['AssurLeadCom Maroc', 'AssurLeadCom Casablanca'],
-    slogan: 'Création de site web au Maroc : architecture commerciale digitale & SEO national',
+    slogan: 'Agence de développement commercial digital au Maroc',
     url: `${SITE_CONFIG.domain}/`,
     logo: {
       '@type': 'ImageObject',

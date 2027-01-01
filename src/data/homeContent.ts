@@ -183,7 +183,7 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
     },
     hero: {
       h1Line1: 'Création de site web au Maroc',
-      h1Line2: 'architecture commercial digital & SEO national',
+      h1Line2: 'Agence de développement commercial digital au Maroc',
       flagLabel: 'Maroc',
       paragraphBeforeMaroc:
         'AssurLead Communication accompagne les agences d’assurance et les entreprises marocaines pour faire de leur site Internet un véritable outil commercial — ',
@@ -608,7 +608,7 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
     },
     hero: {
       h1Line1: 'تصميم مواقع الويب في المغرب',
-      h1Line2: 'هندسة تجارية رقمية وتحسين محركات البحث على الصعيد الوطني',
+      h1Line2: 'وكالة التطوير التجاري الرقمي في المغرب',
       flagLabel: 'المغرب',
       paragraphBeforeMaroc:
         'ترافق وكالة AssurLead Communication وكالات التأمين والشركات المغربية لتحويل موقعها الإلكتروني إلى أداة تجارية فعلية — ',
@@ -1034,7 +1034,7 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
     },
     hero: {
       h1Line1: 'Website Creation in Morocco',
-      h1Line2: 'digital commercial architecture & national SEO',
+      h1Line2: 'Digital Commercial Development Agency in Morocco',
       flagLabel: 'Morocco',
       paragraphBeforeMaroc:
         'AssurLead Communication helps insurance agencies and Moroccan businesses turn their website into a practical commercial engine — ',
