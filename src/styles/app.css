@@ -148,6 +148,21 @@ body[dir="rtl"] .sage-arcs-tech {
   max-width: 1240px;
 }
 
+.hero-brand-showcase {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 14px auto;
+}
+
+.hero-brand-logo-img {
+  display: block;
+  width: min(277px, 72vw);
+  height: auto;
+  border-radius: 8px;
+  mix-blend-mode: lighten;
+}
+
 html:not([dir="rtl"]) .hero-content h1 {
   text-transform: uppercase;
   letter-spacing: -0.025em;

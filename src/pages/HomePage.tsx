@@ -152,6 +152,16 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
         <div className="container hero-grid">
           <div className="hero-content">
             <div className="hero-rubrique-card">
+              <div className="hero-brand-showcase">
+                <img
+                  src="/assets/aistudio/image_080f67e6.png"
+                  alt="AssurLeadCom"
+                  width={277}
+                  height={42}
+                  className="hero-brand-logo-img"
+                  decoding="async"
+                />
+              </div>
               <h1>
                 <span className="hero-headline-single">{c.hero.h1Line1}</span>
                 <span className="hero-headline-divider" aria-hidden="true" />
