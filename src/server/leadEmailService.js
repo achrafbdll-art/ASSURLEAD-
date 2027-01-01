@@ -100,7 +100,7 @@ function buildLeadDetails(lead) {
   };
 }
 
-function formatLeadEmailContent(lead) {
+export function formatLeadEmailContent(lead) {
   const d = buildLeadDetails(lead);
   const subject = stripHeaderBreaks(
     `[Nouveau Lead AssurLeadCom] ${d.safeName} — ${d.safeCity || d.safeCompanyCity} (${d.safePhone})`

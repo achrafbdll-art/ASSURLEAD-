@@ -164,6 +164,26 @@ async function fetchWithTimeout(
   }
 }
 
+function formatMoroccoTimestamp(): string {
+  try {
+    return new Intl.DateTimeFormat('fr-FR', {
+      timeZone: 'Africa/Casablanca',
+      dateStyle: 'full',
+      timeStyle: 'short',
+    }).format(new Date());
+  } catch {
+    return new Date().toISOString();
+  }
+}
+
+function buildWhatsAppLinkFromPhone(rawPhone: string): string {
+  const digitsPhone = rawPhone.replace(/[^\d]/g, '');
+  const waDigits = digitsPhone.startsWith('0')
+    ? `212${digitsPhone.slice(1)}`
+    : digitsPhone;
+  return waDigits.length >= 8 ? `https://wa.me/${waDigits}` : '';
+}
+
 export function LeadForm({
   pageSlug,
   locale = 'fr',
@@ -314,25 +334,13 @@ export function LeadForm({
       const resolvedGoal =
         cleanGoal || 'Demande d’audit gratuit sous 48 h ouvrées';
       const safePage =
-        pageSlug.startsWith('/') && !pageSlug.startsWith('//') ? pageSlug : `/${pageSlug.replace(/^\/+/, '')}`;
+        pageSlug.startsWith('/') && !pageSlug.startsWith('//')
+          ? pageSlug
+          : `/${pageSlug.replace(/^\/+/, '')}`;
       const fullPageUrl = `https://www.assurleadcom.com${safePage}`;
       const sourceLabel = `${fullPageUrl} (${locale.toUpperCase()})`;
-      const digitsPhone = cleanPhone.replace(/[^\d]/g, '');
-      const waDigits = digitsPhone.startsWith('0')
-        ? `212${digitsPhone.slice(1)}`
-        : digitsPhone;
-      const waLink = waDigits.length >= 8 ? `https://wa.me/${waDigits}` : '';
-      const dateMaroc = (() => {
-        try {
-          return new Intl.DateTimeFormat('fr-FR', {
-            timeZone: 'Africa/Casablanca',
-            dateStyle: 'full',
-            timeStyle: 'short',
-          }).format(new Date());
-        } catch {
-          return new Date().toISOString();
-        }
-      })();
+      const waLink = buildWhatsAppLinkFromPhone(cleanPhone);
+      const dateMaroc = formatMoroccoTimestamp();
       const subjectLine = `[Nouveau Lead AssurLeadCom] ${cleanName} — ${cleanCompany} (${cleanPhone})`;
 
       const formFields: Record<string, string> = {
@@ -341,11 +349,11 @@ export function LeadForm({
         'E-mail': cleanEmail || 'Non renseigné',
         'Ville & Entreprise': cleanCompany,
         'Besoin / Projet': resolvedGoal,
-        'Page d\'origine': sourceLabel,
+        "Page d'origine": sourceLabel,
         ...(waLink ? { 'Lien WhatsApp': waLink } : {}),
         'Consentement Loi 09-08': 'Oui — accepté',
         'Date (Maroc)': dateMaroc,
-        ...(cleanEmail ? { _replyto: cleanEmail } : {}),
+        ...(cleanEmail ? { email: cleanEmail, _replyto: cleanEmail } : {}),
         _subject: subjectLine,
         _template: 'table',
         _captcha: 'false',
@@ -354,7 +362,7 @@ export function LeadForm({
       const minimalFields: Record<string, string> = {
         'Nom complet': cleanName,
         'Téléphone / WhatsApp': cleanPhone,
-        ...(cleanEmail ? { _replyto: cleanEmail } : {}),
+        ...(cleanEmail ? { email: cleanEmail, _replyto: cleanEmail } : {}),
         'Ville & Entreprise': cleanCompany,
         'Besoin / Projet': resolvedGoal,
         _subject: subjectLine,
@@ -363,7 +371,7 @@ export function LeadForm({
       };
 
       const submitFormSubmit = async (
-        mode: 'json' | 'urlencoded' | 'formdata',
+        mode: 'urlencoded' | 'formdata' | 'json',
         fields: Record<string, string> = formFields
       ) => {
         let body: BodyInit;
@@ -388,7 +396,7 @@ export function LeadForm({
             headers,
             body,
           },
-          14000
+          9000
         );
         const fsData = await fsRes.json().catch(() => null);
         const fsMsg = String(fsData?.message || '').toLowerCase();
@@ -411,26 +419,28 @@ export function LeadForm({
         return false;
       };
 
-      let timedOutJson = false;
+      let timedOut = false;
       try {
-        await submitFormSubmit('json', formFields);
+        await submitFormSubmit('urlencoded', formFields);
       } catch (err) {
         if (err instanceof Error && err.name === 'AbortError') {
-          timedOutJson = true;
+          timedOut = true;
         }
       }
 
-      if (!sent && !pendingActivation && !timedOutJson) {
+      if (!sent && !pendingActivation && !timedOut) {
         try {
-          await submitFormSubmit('urlencoded', formFields);
-        } catch {
-          // Poursuit vers la tentative FormData minimale
+          await submitFormSubmit('formdata', formFields);
+        } catch (err) {
+          if (err instanceof Error && err.name === 'AbortError') {
+            timedOut = true;
+          }
         }
       }
 
-      if (!sent && !pendingActivation && !timedOutJson) {
+      if (!sent && !pendingActivation && !timedOut) {
         try {
-          await submitFormSubmit('formdata', minimalFields);
+          await submitFormSubmit('json', minimalFields);
         } catch {
           // Garde sent = false si toutes les voies automatiques échouent
         }
@@ -738,10 +748,22 @@ export function LeadForm({
             name="Page d'origine"
             value={`https://www.assurleadcom.com${pageSlug.startsWith('/') ? pageSlug : `/${pageSlug}`} (${locale.toUpperCase()})`}
           />
+          {buildWhatsAppLinkFromPhone(cleanPhone) && (
+            <input
+              type="hidden"
+              name="Lien WhatsApp"
+              value={buildWhatsAppLinkFromPhone(cleanPhone)}
+            />
+          )}
           <input
             type="hidden"
             name="Consentement Loi 09-08"
             value="Oui — accepté"
+          />
+          <input
+            type="hidden"
+            name="Date (Maroc)"
+            value={formatMoroccoTimestamp()}
           />
           <input
             type="hidden"
