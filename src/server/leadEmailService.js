@@ -381,11 +381,14 @@ async function sendViaWeb3Forms(emailContent) {
   }
 }
 
-async function sendViaFormSubmit(recipient, emailContent) {
+async function sendViaFormSubmit(recipient, emailContent, originUrl = 'https://www.assurleadcom.com') {
   const d = emailContent.details;
   const endpoint = `https://formsubmit.co/ajax/${recipient}`;
+  const safeOrigin = /^https:\/\/[a-z0-9.-]+$/i.test(originUrl)
+    ? originUrl
+    : 'https://www.assurleadcom.com';
+
   const formFields = {
-    name: d.safeName,
     'Nom complet': d.safeName,
     'Téléphone / WhatsApp': d.safePhone,
     'E-mail': d.safeEmail || 'Non renseigné',
@@ -395,35 +398,33 @@ async function sendViaFormSubmit(recipient, emailContent) {
     ...(d.safeBudget ? { 'Budget estimé': d.safeBudget } : {}),
     'Besoin / Projet': d.cleanGoal,
     Source: d.safeSource,
-    'Page d’origine': `${d.fullPageUrl} (${d.safeLocale})`,
-    'Lien WhatsApp': d.waHref || '',
+    'Page d\'origine': `${d.fullPageUrl} (${d.safeLocale})`,
+    ...(d.waHref ? { 'Lien WhatsApp': d.waHref } : {}),
     'Consentement Loi 09-08': d.consentLabel,
     'Date (Maroc)': d.dateMaroc,
-    message: emailContent.text,
     ...(d.safeEmail ? { email: d.safeEmail, _replyto: d.safeEmail } : {}),
     _subject: emailContent.subject,
     _template: 'table',
-    _url: d.fullPageUrl,
     _captcha: 'false',
   };
 
   const postToFormSubmit = async (asUrlEncoded) => {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 8000);
+    const timeoutId = setTimeout(() => controller.abort(), 3500);
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: asUrlEncoded
           ? {
               Accept: 'application/json',
-              Origin: 'https://www.assurleadcom.com',
-              Referer: 'https://www.assurleadcom.com/',
+              Origin: safeOrigin,
+              Referer: `${safeOrigin}/`,
             }
           : {
               'Content-Type': 'application/json',
               Accept: 'application/json',
-              Origin: 'https://www.assurleadcom.com',
-              Referer: 'https://www.assurleadcom.com/',
+              Origin: safeOrigin,
+              Referer: `${safeOrigin}/`,
             },
         body: asUrlEncoded
           ? new URLSearchParams(formFields)
@@ -433,13 +434,13 @@ async function sendViaFormSubmit(recipient, emailContent) {
 
       const data = await response.json().catch(() => null);
       const msg = String(data?.message || '').toLowerCase();
-      const activationPending = msg.includes('activat') || msg.includes('confirm');
-      const isSuccess =
-        response.ok &&
-        (data?.success === true || data?.success === 'true' || activationPending);
+      const confirmedSuccess =
+        response.ok && (data?.success === true || data?.success === 'true');
+      const activationPending =
+        !confirmedSuccess && (msg.includes('activat') || msg.includes('confirm'));
 
       return {
-        sent: isSuccess,
+        sent: confirmedSuccess,
         activationPending,
         timedOut: false,
       };
@@ -450,10 +451,10 @@ async function sendViaFormSubmit(recipient, emailContent) {
 
   try {
     const first = await postToFormSubmit(false);
-    if (first.sent) {
+    if (first.sent || first.activationPending) {
       return {
         attempted: true,
-        sent: true,
+        sent: first.sent,
         activationPending: first.activationPending,
         timedOut: false,
         provider: 'formsubmit',
@@ -544,7 +545,7 @@ export async function sendLeadEmail(lead) {
   }
 
   if (cleanEnvSecret(process.env.DISABLE_FORMSUBMIT_RELAY) !== '1') {
-    const fsResult = await sendViaFormSubmit(recipient, emailContent);
+    const fsResult = await sendViaFormSubmit(recipient, emailContent, lead.origin);
     if (fsResult.sent) {
       return {
         sent: true,
@@ -558,7 +559,7 @@ export async function sendLeadEmail(lead) {
       sent: false,
       provider: 'formsubmit',
       recipient,
-      activationPending: false,
+      activationPending: Boolean(fsResult.activationPending),
       timedOut: Boolean(fsResult.timedOut),
     };
   }

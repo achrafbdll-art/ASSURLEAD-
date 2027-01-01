@@ -281,6 +281,11 @@ export async function forwardLeadToWebhook(rawPayload, options = {}) {
     leadPayload.budget = validBudget;
   }
 
+  const rawOrigin = sanitizeString(options?.origin, 160);
+  const safeOrigin = /^https:\/\/[a-z0-9.-]+$/i.test(rawOrigin)
+    ? rawOrigin
+    : undefined;
+
   const emailLead = {
     name,
     phone,
@@ -296,6 +301,7 @@ export async function forwardLeadToWebhook(rawPayload, options = {}) {
     locale,
     email: validEmail,
     budget: validBudget,
+    origin: safeOrigin,
     consent: true,
     submittedAt: new Date().toISOString(),
   };

@@ -35,6 +35,8 @@ const FORM_COPY = {
       'Veuillez cocher la case d’acceptation conforme à la loi 09-08 avant l’envoi.',
     deliveryError:
       'L’envoi automatique par e-mail n’a pas pu être confirmé pour le moment. Merci de réessayer dans un instant ou de nous écrire directement sur WhatsApp.',
+    activationError:
+      'Activation FormSubmit en attente sur achrafbdll@gmail.com : cliquez sur le lien de confirmation reçu dans votre boîte mail (ou Spams), puis utilisez le bouton ci-dessous pour envoyer le tableau détaillé.',
     successTitle: 'Demande d’audit envoyée',
     successEmailDeliveredBody:
       'Votre demande a bien été transmise par e-mail pour traitement sous 48 h ouvrées. Pour une réponse immédiate, ouvrez la discussion WhatsApp :',
@@ -74,6 +76,8 @@ const FORM_COPY = {
       'يرجى تحديد خانة الموافقة على معالجة بياناتك وفق القانون 09-08 قبل الإرسال.',
     deliveryError:
       'تعذر تأكيد الإرسال التلقائي عبر البريد الإلكتروني حالياً. يرجى المحاولة مجدداً أو التواصل عبر واتساب.',
+    activationError:
+      'تفعيل FormSubmit قيد الانتظار على achrafbdll@gmail.com: يرجى تأكيد رابط التفعيل في البريد الوارد أو الرسائل غير المرغوب فيها ثم الضغط على الزر أدناه.',
     successTitle: 'تم إرسال طلب التدقيق المجاني',
     successEmailDeliveredBody:
       'تم إرسال طلبك بنجاح عبر البريد الإلكتروني للمعالجة خلال 48 ساعة عمل. وللرد الفوري، افتح محادثة واتساب:',
@@ -113,6 +117,8 @@ const FORM_COPY = {
       'Please check the Law 09-08 privacy consent box before sending.',
     deliveryError:
       'Automatic email confirmation could not be verified right now. Please try again or reach us directly on WhatsApp.',
+    activationError:
+      'FormSubmit activation is pending on achrafbdll@gmail.com: please confirm the activation link in your Inbox/Spam, then submit via the direct button below.',
     successTitle: 'Free Audit Request Sent',
     successEmailDeliveredBody:
       'Your request has been sent by email for review within 48 business hours. For immediate discussion, open WhatsApp below:',
@@ -293,7 +299,7 @@ export function LeadForm({
             honeypot,
           }),
         },
-        14000
+        5000
       );
       const data = await response.json().catch(() => null);
       sent = Boolean(response.ok && data?.emailSent);
@@ -328,54 +334,32 @@ export function LeadForm({
         }
       })();
       const subjectLine = `[Nouveau Lead AssurLeadCom] ${cleanName} — ${cleanCompany} (${cleanPhone})`;
-      const fullMessage = [
-        'Nouveau prospect AssurLeadCom',
-        `Nom complet           : ${cleanName}`,
-        `Téléphone / WhatsApp  : ${cleanPhone}`,
-        `E-mail                : ${cleanEmail || 'Non renseigné'}`,
-        `Ville & Entreprise    : ${cleanCompany}`,
-        `Besoin / Projet       : ${resolvedGoal}`,
-        `Page d'origine        : ${sourceLabel}`,
-        `Consentement 09-08    : Oui — accepté`,
-        `Date (Maroc)          : ${dateMaroc}`,
-        waLink ? `Répondre sur WhatsApp : ${waLink}` : null,
-      ]
-        .filter(Boolean)
-        .join('\n');
-
-      const currentOriginUrl =
-        typeof window !== 'undefined' && window.location?.href
-          ? window.location.href
-          : fullPageUrl;
 
       const formFields: Record<string, string> = {
-        name: cleanName,
         'Nom complet': cleanName,
         'Téléphone / WhatsApp': cleanPhone,
         'E-mail': cleanEmail || 'Non renseigné',
         'Ville & Entreprise': cleanCompany,
         'Besoin / Projet': resolvedGoal,
-        'Page d’origine': sourceLabel,
-        'Lien WhatsApp': waLink,
+        'Page d\'origine': sourceLabel,
+        ...(waLink ? { 'Lien WhatsApp': waLink } : {}),
         'Consentement Loi 09-08': 'Oui — accepté',
         'Date (Maroc)': dateMaroc,
-        message: fullMessage,
-        ...(cleanEmail ? { email: cleanEmail, _replyto: cleanEmail } : {}),
+        ...(cleanEmail ? { _replyto: cleanEmail } : {}),
         _subject: subjectLine,
         _template: 'table',
-        _url: currentOriginUrl,
         _captcha: 'false',
       };
 
       const minimalFields: Record<string, string> = {
-        name: cleanName,
-        phone: cleanPhone,
-        ...(cleanEmail ? { email: cleanEmail, _replyto: cleanEmail } : {}),
-        company: cleanCompany,
-        message: fullMessage,
+        'Nom complet': cleanName,
+        'Téléphone / WhatsApp': cleanPhone,
+        ...(cleanEmail ? { _replyto: cleanEmail } : {}),
+        'Ville & Entreprise': cleanCompany,
+        'Besoin / Projet': resolvedGoal,
         _subject: subjectLine,
         _template: 'table',
-        _url: currentOriginUrl,
+        _captcha: 'false',
       };
 
       const submitFormSubmit = async (
@@ -404,19 +388,25 @@ export function LeadForm({
             headers,
             body,
           },
-          16000
+          14000
         );
         const fsData = await fsRes.json().catch(() => null);
         const fsMsg = String(fsData?.message || '').toLowerCase();
-        const fsPending =
-          fsMsg.includes('activat') || fsMsg.includes('confirm');
-        if (
+        const confirmedSuccess =
           fsRes.ok &&
-          (fsData?.success === true || fsData?.success === 'true' || fsPending)
-        ) {
+          (fsData?.success === true || fsData?.success === 'true');
+        const fsPending =
+          !confirmedSuccess &&
+          (fsMsg.includes('activat') || fsMsg.includes('confirm'));
+
+        if (confirmedSuccess) {
           sent = true;
-          pendingActivation = fsPending;
+          pendingActivation = false;
           return true;
+        }
+        if (fsPending) {
+          pendingActivation = true;
+          return false;
         }
         return false;
       };
@@ -430,7 +420,7 @@ export function LeadForm({
         }
       }
 
-      if (!sent && !timedOutJson) {
+      if (!sent && !pendingActivation && !timedOutJson) {
         try {
           await submitFormSubmit('urlencoded', formFields);
         } catch {
@@ -438,7 +428,7 @@ export function LeadForm({
         }
       }
 
-      if (!sent && !timedOutJson) {
+      if (!sent && !pendingActivation && !timedOutJson) {
         try {
           await submitFormSubmit('formdata', minimalFields);
         } catch {
@@ -449,7 +439,8 @@ export function LeadForm({
 
     if (!sent && !webhookDelivered && !honeypot.trim()) {
       setSubmitting(false);
-      setError(t.deliveryError);
+      setActivationPending(pendingActivation);
+      setError(pendingActivation ? t.activationError : t.deliveryError);
       return;
     }
 
@@ -670,7 +661,7 @@ export function LeadForm({
         {error && (
           <div id="alc-form-error" className="alc-form-error" role="alert">
             <p>{error}</p>
-            {error === t.deliveryError && (
+            {(error === t.deliveryError || error === t.activationError) && (
               <div className="alc-form-error-actions">
                 <a
                   href={directMailtoHref}
@@ -718,33 +709,47 @@ export function LeadForm({
           <span>{submitting ? t.submittingBtn : t.submitBtn}</span>
         </button>
       </form>
-      {error === t.deliveryError && (
+      {(error === t.deliveryError || error === t.activationError) && (
         <form
           action={FORMSUBMIT_STANDARD_ENDPOINT}
           method="POST"
           target="_blank"
           className="alc-form-error-actions mt-2.5"
         >
-          <input type="hidden" name="name" value={cleanName} />
-          <input type="hidden" name="phone" value={cleanPhone} />
+          <input type="hidden" name="Nom complet" value={cleanName} />
+          <input type="hidden" name="Téléphone / WhatsApp" value={cleanPhone} />
+          <input
+            type="hidden"
+            name="E-mail"
+            value={cleanEmail || 'Non renseigné'}
+          />
           {cleanEmail && <input type="hidden" name="email" value={cleanEmail} />}
-          <input type="hidden" name="company" value={cleanCompany} />
-          <input type="hidden" name="message" value={whatsappSummary} />
+          {cleanEmail && (
+            <input type="hidden" name="_replyto" value={cleanEmail} />
+          )}
+          <input type="hidden" name="Ville & Entreprise" value={cleanCompany} />
+          <input
+            type="hidden"
+            name="Besoin / Projet"
+            value={cleanGoal || 'Demande d’audit gratuit sous 48 h ouvrées'}
+          />
+          <input
+            type="hidden"
+            name="Page d'origine"
+            value={`https://www.assurleadcom.com${pageSlug.startsWith('/') ? pageSlug : `/${pageSlug}`} (${locale.toUpperCase()})`}
+          />
+          <input
+            type="hidden"
+            name="Consentement Loi 09-08"
+            value="Oui — accepté"
+          />
           <input
             type="hidden"
             name="_subject"
             value={`[Nouveau Lead AssurLeadCom] ${cleanName || 'Contact'} — ${cleanCompany || 'Maroc'}`}
           />
           <input type="hidden" name="_template" value="table" />
-          <input
-            type="hidden"
-            name="_url"
-            value={
-              typeof window !== 'undefined' && window.location?.href
-                ? window.location.href
-                : `https://www.assurleadcom.com${pageSlug}`
-            }
-          />
+          <input type="hidden" name="_captcha" value="false" />
           <button
             type="submit"
             className="btn btn-outline full-width"

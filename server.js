@@ -200,6 +200,7 @@ const server = http.createServer(async (req, res) => {
       const payload = await readJsonBody(req);
       const result = await forwardLeadToWebhook(payload, {
         clientIp: extractClientIp(req),
+        origin: req.headers?.origin,
       });
       return sendJson(res, result.status, result.body);
     } catch (err) {

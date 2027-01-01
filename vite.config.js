@@ -37,6 +37,7 @@ function leadWebhookDevPlugin() {
             const payload = raw ? JSON.parse(raw) : {};
             const result = await forwardLeadToWebhook(payload, {
               clientIp: extractClientIp(req),
+              origin: req.headers?.origin,
             });
             res.statusCode = result.status;
             res.setHeader('Content-Type', 'application/json; charset=utf-8');

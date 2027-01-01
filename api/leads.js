@@ -13,6 +13,7 @@ export default async function handler(req, res) {
         : req.body || {};
     const result = await forwardLeadToWebhook(body, {
       clientIp: extractClientIp(req),
+      origin: req.headers?.origin,
     });
     return res.status(result.status).json(result.body);
   } catch {
