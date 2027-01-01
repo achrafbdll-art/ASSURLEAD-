@@ -37,16 +37,6 @@ export interface HomePageContent {
     keywords: string;
     canonicalPath: string;
   };
-  newYear2027: {
-    headline: string;
-    message: string;
-    celebrateLabel: string;
-    celebrateAria: string;
-    ctaHero: string;
-    ctaOffers: string;
-    aria: string;
-    whatsappMessage: string;
-  };
   hero: {
     h1Line1: string;
     h1Line2: string;
@@ -190,18 +180,6 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
       keywords:
         'assurance Maroc, création site internet Casablanca, génération de leads, création site internet Maroc, référencement, AssurLeadCom',
       canonicalPath: '/',
-    },
-    newYear2027: {
-      headline: 'Meilleurs vœux pour l’an 2027',
-      message:
-        'Toute l’équipe AssurLeadCom vous souhaite une année 2027 prospère, sereine et riche en nouveaux clients.',
-      celebrateLabel: 'Célébrer 2027',
-      celebrateAria: 'Animer le bonhomme 3D et lancer les confettis 2027',
-      ctaHero: 'Découvrir nos offres 2027',
-      ctaOffers: 'Lancer mon projet 2027',
-      aria: 'Vœux de fin d’année 2027 : Meilleurs vœux pour l’an 2027',
-      whatsappMessage:
-        'Bonjour AssurLeadCom, meilleurs vœux pour 2027 ! Je souhaite échanger sur mon projet web pour 2027.',
     },
     hero: {
       h1Line1: 'Création de site web au Maroc',
@@ -628,18 +606,6 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
         'تأمين المغرب, تصميم مواقع الدار البيضاء, استقطاب العملاء, تصميم مواقع المغرب, السيو المحلي, AssurLeadCom',
       canonicalPath: '/ar',
     },
-    newYear2027: {
-      headline: 'أطيب التمنيات بمناسبة العام الجديد 2027',
-      message:
-        'فريق AssurLeadCom يتمنى لكم سنة 2027 مليئة بالنجاح والنمو الرقمي واستقطاب عملاء جدد.',
-      celebrateLabel: 'احتفل بـ 2027',
-      celebrateAria: 'تحريك الشخصية ثلاثية الأبعاد وإطلاق الألعاب الاحتفالية لعام 2027',
-      ctaHero: 'اكتشف عروض 2027',
-      ctaOffers: 'أطلق مشروعك في 2027',
-      aria: 'تهاني العام الجديد 2027: أطيب التمنيات للعام الجديد 2027',
-      whatsappMessage:
-        'مرحباً AssurLeadCom، كل عام وأنتم بخير بمناسبة 2027! أرغب في مناقشة مشروعي الرقمي لعام 2027.',
-    },
     hero: {
       h1Line1: 'تصميم مواقع الويب في المغرب',
       h1Line2: 'هندسة تجارية رقمية وتحسين محركات البحث على الصعيد الوطني',
@@ -1065,18 +1031,6 @@ export const HOME_CONTENT: Record<Locale, HomePageContent> = {
       keywords:
         'insurance Morocco, website design Casablanca, lead generation, website design Morocco, local SEO, AssurLeadCom',
       canonicalPath: '/en',
-    },
-    newYear2027: {
-      headline: 'Best wishes for the year 2027',
-      message:
-        'The AssurLeadCom team wishes your business a prosperous 2027 filled with growth and qualified leads.',
-      celebrateLabel: 'Celebrate 2027',
-      celebrateAria: 'Animate the 3D character and launch 2027 celebration confetti',
-      ctaHero: 'Explore 2027 offers',
-      ctaOffers: 'Start my 2027 project',
-      aria: 'New Year 2027 greetings: Best wishes for 2027',
-      whatsappMessage:
-        'Hello AssurLeadCom, happy New Year 2027! I would like to discuss launching my 2027 web project.',
     },
     hero: {
       h1Line1: 'Website Creation in Morocco',

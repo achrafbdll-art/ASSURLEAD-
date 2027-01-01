@@ -35,7 +35,6 @@ import {
 } from '../components/seo/jsonLd';
 import { FaqAccordion } from '../components/blocks/FaqAccordion';
 import { LeadForm } from '../components/blocks/LeadForm';
-import { NewYear2027Banner } from '../components/blocks/NewYear2027Banner';
 import { FibonacciWave3DCanvas } from '../components/visuals/FibonacciWave3DCanvas';
 import { ZelligeTechCanvas } from '../components/visuals/ZelligeTechCanvas';
 import { GoogleCircleIcon } from '../components/common/GoogleCircleIcon';
@@ -148,14 +147,6 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
           <div className="shooting-star-track track-4">
             <div className="shooting-star-meteor" />
           </div>
-        </div>
-
-        <div className="container alc-ny2027-hero-container">
-          <NewYear2027Banner
-            variant="hero"
-            locale={locale}
-            pageSlug={c.pageSlug}
-          />
         </div>
 
         <div className="container hero-grid">
@@ -449,14 +440,6 @@ export function HomePage({ locale = 'fr' }: HomePageProps) {
               <span className="nowrap-phrase">{c.offers.titlePart1}</span>{' '}
               <span className="nowrap-phrase neon">{c.offers.titlePart2}</span>
             </h2>
-          </div>
-
-          <div className="alc-ny2027-offers-wrap">
-            <NewYear2027Banner
-              variant="offers"
-              locale={locale}
-              pageSlug={c.pageSlug}
-            />
           </div>
 
           <div className="offers-grid">

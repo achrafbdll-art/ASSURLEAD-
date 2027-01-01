@@ -22,7 +22,6 @@ import {
 } from '../components/seo/jsonLd';
 import { FaqAccordion } from '../components/blocks/FaqAccordion';
 import { LeadForm } from '../components/blocks/LeadForm';
-import { NewYear2027Banner } from '../components/blocks/NewYear2027Banner';
 import { FibonacciWave3DCanvas } from '../components/visuals/FibonacciWave3DCanvas';
 import { ZelligeTechCanvas } from '../components/visuals/ZelligeTechCanvas';
 import {
@@ -295,16 +294,6 @@ export function ServiceLandingPage({
                 </span>
               </h2>
             </div>
-
-            {copy.showWhiteFriday && (
-              <div className="alc-ny2027-offers-wrap">
-                <NewYear2027Banner
-                  variant="offers"
-                  locale={locale}
-                  pageSlug={canonicalPath}
-                />
-              </div>
-            )}
 
             <div className="offers-grid">
               {offerTiers.map((tier) => (

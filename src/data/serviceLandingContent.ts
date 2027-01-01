@@ -34,7 +34,6 @@ export interface ServiceLandingCopy {
   category: ServiceLandingCategory;
   areaServed: string;
   showOffers: boolean;
-  showWhiteFriday?: boolean;
   heroBadge: string;
   breadcrumbLabel: string;
   h1: string;
@@ -83,7 +82,6 @@ interface SeedEntry {
   category: ServiceLandingCategory;
   areaServed: string;
   showOffers: boolean;
-  showWhiteFriday?: boolean;
   related: RelatedSlug[];
   fr: {
     badge: string;
@@ -366,7 +364,6 @@ const SEEDS: SeedEntry[] = [
     category: 'offer',
     areaServed: 'Maroc',
     showOffers: true,
-    showWhiteFriday: true,
     related: [
       'creation-site-web-maroc',
       'creation-site-vitrine-maroc',
@@ -2192,7 +2189,6 @@ export function getServiceLandingCopy(
     category: seed.category,
     areaServed: seed.areaServed,
     showOffers: seed.showOffers,
-    showWhiteFriday: seed.showWhiteFriday,
     heroBadge: loc.badge,
     breadcrumbLabel: loc.crumb,
     h1: loc.h1,
